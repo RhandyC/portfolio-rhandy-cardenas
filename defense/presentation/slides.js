@@ -579,15 +579,15 @@
           <p class="small mute" style="margin:6px 0 0;text-align:center"><i class="m">W</i>, the weight of each term, set by the designer</p></div>
         <div class="row" style="gap:24px;align-items:stretch">
           <div class="card col" style="flex:1 1 0;gap:10px"><h4>Classical terms ${go("b-reward", "formulas in the appendix →")}</h4>
-            <ul class="list" style="font-size:25px;gap:12px">
-              <li><b>Collision</b>, a collision in the predicted execution</li>
-              <li><b>Risk</b>, time to collision and time headway of the most critical vehicle ahead</li>
-              <li><b>Legal</b>, the relative excess over the speed limit</li>
-              <li><b>Progress</b>, the normalized speed</li>
-              <li><b>Route</b>, the lane of the itinerary, near the next exit</li></ul></div>
+            <div class="col" style="gap:12px">
+              <div class="tprow"><span class="pill"><i>R</i><sub>col</sub></span><span><b>Collision</b>, penalises a collision during the predicted maneuver or in the resulting state</span></div>
+              <div class="tprow"><span class="pill"><i>R</i><sub>risk</sub></span><span><b>Risk</b>, penalises a short time to collision or time headway to the most critical vehicle ahead</span></div>
+              <div class="tprow"><span class="pill"><i>R</i><sub>legal</sub></span><span><b>Legal</b>, penalises the excess over the speed limit</span></div>
+              <div class="tprow"><span class="pill"><i>R</i><sub>speed</sub></span><span><b>Progress</b>, rewards the speed, relative to the maximum</span></div>
+              <div class="tprow"><span class="pill"><i>R</i><sub>route</sub></span><span><b>Route</b>, penalises a lane far from the itinerary, more as the exit approaches</span></div></div></div>
           <div class="card ok col" style="flex:1 1 0;gap:18px"><h4>Operability terms, our contribution</h4>
-            <div class="tprow"><span class="pill ok"><i>R</i><sub>op</sub></span><span><b>Loss of ensured maneuvers</b>, counted with their margin</span></div>
-            <div class="tprow"><span class="pill ok"><i>R</i><sub>time</sub></span><span><b>Fallback availability</b>, a minimal risk maneuver kept within reach</span></div></div>
+            <div class="tprow"><span class="pill ok"><i>R</i><sub>op</sub></span><span><b>Operability</b>, penalises the loss of ensured maneuvers, weighted by their margin</span></div>
+            <div class="tprow"><span class="pill ok"><i>R</i><sub>time</sub></span><span><b>Fallback</b>, penalises a minimal risk maneuver that is no longer within reach</span></div></div>
         </div>` },
 
     { id: "r-op", sec: "c2", c: ["C2"], kicker: "Operability term", time: 70, steps: 1,
