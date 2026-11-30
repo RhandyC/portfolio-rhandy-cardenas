@@ -696,15 +696,11 @@
           <div class="card tight grow">${fig("fog_speed_profiles.png", "Speed profiles before the fog")}</div>
         </div></div>` },
 
-    { id: "bridge-c2", type: "bridge", sec: "c2", dark: true, kicker: "Limitation", time: 30,
-      title: "What if the perceived state is wrong?",
-      notes: "The ODD-MDP decides among ensured maneuvers and keeps a fallback reachable over the whole horizon. But it takes the perceived state as exact. Positions and speeds are noisy, the fog forecast can be wrong, and the intentions of the other drivers are hidden. The third contribution keeps the same principle under this uncertainty.",
-      html: `<div class="bridge"><div class="k">Limitation of the ODD-MDP</div>
-        <div class="q">What if the perceived state is wrong?</div>
-        <ul class="chk"><li class="y">Choice among ensured maneuvers, a fallback within reach</li>
-          <li class="n">The perceived state is taken as exact</li>
-          <li class="to">Keep capability before choice when the state is uncertain</li></ul>
-        <a class="next" data-go="sec-c3" href="#/sec-c3"><span class="cbadge solid">ODD-POMDP</span> What if the information is uncertain? →</a></div>` },
+    { id: "bridge-c2", type: "bridge", sec: "c2", dark: true, kicker: "Limitation", time: 20, steps: 1,
+      title: "What if the perceived state is not exact?",
+      notes: "The ODD-MDP takes the perceived state as exact. But positions and speeds are noisy, the fog forecast can be wrong, and the intentions of the other drivers are hidden. So we take this uncertainty into account: the ODD-POMDP.",
+      html: `<div class="bridge"><div class="q">What if the perceived state is not exact?</div>
+        <div class="bra" data-step="1">→ Take the uncertainty into account</div></div>` },
 
     // ================================================================ 5. C3 · choice under uncertainty: ODD-constrained POMDP
     { id: "sec-c3", type: "section", sec: "c3", dark: true, title: "ODD-POMDP", time: 10 },
