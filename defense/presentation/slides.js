@@ -261,7 +261,7 @@
       ch: "State of the art",
       sub: "How is the decision taken today, and where is the ODD?" },
     // ODD-aptive is the whole framework; it follows capability, then choice
-    { id: "c1", short: "Capability", n: 3, page: "sec-c1", kicker: "ODD-aptive", title: "Decisional capability", toc: "Decisional capability",
+    { id: "c1", short: "ODD-aptive", n: 3, page: "sec-c1", kicker: "ODD-aptive", title: "Decisional capability", toc: "Decisional capability",
       ch: "ODD-aptive", c: ["C1"], pubs: ["IFAC IAV 2025"], pubk: "CARDENAS2025162",
       grp: "ODD-aptive", blk: "Capability", part: "Decisional capability",
       sub: "What is the vehicle capable of doing?" },
