@@ -1036,7 +1036,7 @@ const archFinal = (over = "") => { const n = ++archN; return ARCH
         </div></div>` },
 
     { id: "b-reward", cite: ["WANG2021surrogate", "glaser2010ttctiv"], sec: "backup", kicker: "Appendix", title: "Reward terms in detail",
-      notes: "Collision: minus 1 if a collision occurs during the predicted execution or at the resulting state. Risk: for each vehicle i ahead in the ego lane, time to collision and time headway, each mapped to a risk between 0 and 1 by a piecewise-linear function: TTC from 1 to 10 seconds, TIV from 0.5 to 2 seconds. They are mixed by alpha, which grows with the closing speed: approaching a slower vehicle, TTC matters more; at similar speeds, TIV. The most critical vehicle is kept. Legal: the relative excess over the speed limit. Progress: the speed over the maximum speed. Route: the lane index from the right, amplified as the next itinerary event, an exit, approaches. The weights follow a hierarchy: collision far above all, then the fallback, operability, risk, legal and speed; they were tuned in simulation so that this order holds in the decisions.",
+      notes: "Collision: minus 1 if a collision occurs during the predicted execution or at the resulting state. Risk: for each vehicle i ahead in the ego lane, time to collision and time headway, each mapped to a risk between 0 and 1 by a piecewise-linear function: TTC from 1 to 10 seconds, TIV from 0.5 to 2 seconds. They are mixed by alpha, which grows with the closing speed: approaching a slower vehicle, TTC matters more; at similar speeds, TIV. The most critical vehicle is kept. Legal: the relative excess over the speed limit. Progress: the speed over the maximum speed. Route: the lane index from the right, amplified as the next itinerary event, an exit, approaches.",
       html: `<div class="g2 grow" style="gap:20px">
         <div class="card col" style="gap:10px"><h4>Safety</h4>
           <div class="eq" style="font-size:24px"><i>R</i><sub>collision</sub>(<i>s</i>) = −𝟙<sub>collision</sub>(<i>s</i>)</div>
@@ -1049,8 +1049,6 @@ const archFinal = (over = "") => { const n = ++archN; return ARCH
           <div class="eq" style="font-size:24px"><i>R</i><sub>speed</sub>(<i>s</i>) = <i>v</i><sub>ego</sub> / <i>v</i><sub>max</sub></div>
           <div class="eq" style="font-size:24px"><i>R</i><sub>route</sub>(<i>s</i>) = −<i>ℓ</i>(<i>s</i>) ( 1 + <i>κ</i> e<sup>−<i>θ d<sub>e</sub></i>(<i>s</i>)</sup> )</div>
           <p class="xs mute" style="margin:0"><i>ℓ</i> lane index from the right, <i>d<sub>e</sub></i> distance to the next itinerary event, <i>κ</i>, <i>θ</i> how strongly and how early it is anticipated</p>
-          <h4 style="margin-top:8px">Weights</h4>
-          <div class="eq" style="font-size:24px"><i>W</i><sub>collision</sub> ≫ <i>W</i><sub>time</sub> &gt; <i>W</i><sub>op</sub> &gt; <i>W</i><sub>risk</sub> &gt; <i>W</i><sub>legal</sub> &gt; <i>W</i><sub>speed</sub></div>
           <p class="xs mute" style="margin:0">Plus a small cost per lane change and a penalty for overtaking on the right</p></div>
         </div>` },
 
