@@ -1101,3 +1101,12 @@ ul.chk b { color: var(--navy); }
 .tprow .pill.mpill { min-width: 150px; }
 .bridge .bricon { width: 260px; height: auto; margin-bottom: 26px; }
 .fogfig { overflow: hidden; display: flex; } .fogfig figure, .fogfig > * { flex: 1; min-height: 0; margin: 0; display: flex; justify-content: center; } .fogfig img { max-height: 100%; max-width: 100%; object-fit: contain; }
+/* POMDP slide: what stays, what is new */
+.psame, .pnew { border-radius: 6px; padding: 0 3px; transition: background .4s, color .4s; }
+.psame.dim { background: rgba(31,111,178,0.16); color: #1f6fb2; }
+.psame.dim i { color: #1f6fb2; }
+.pnew.dim { background: rgba(232,145,45,0.20); color: #b86a12; }
+.pnew.dim i { color: #b86a12; }
+.tauex .tausvg { width: 230px; height: auto; flex: none; }
+.persp .psvg.half { flex: 1 1 0; max-height: 190px; }
+.persp p.pl2 { flex: none; font-size: 21px; }
