@@ -75,7 +75,7 @@
         <div class="pn" data-step="4" style="left:1210px;top:130px;width:566px;height:496px"><div class="ph"><span class="k">E4</span>Policy planner<span class="tag cho">Choice</span></div>
           <div class="e4">
             <div class="blk"><div class="sh"><span class="k">E4.1</span>Reward evaluation</div>
-              <table class="rw"><tr><td>Safety</td><td>collision, TTC / TIV risk</td><td><i>R</i><sub>col</sub>, <i>R</i><sub>risk</sub></td></tr>
+              <table class="rw"><tr><td>Safety</td><td>collision, TTC / TIV risk</td><td><i>R</i><sub>collision</sub>, <i>R</i><sub>risk</sub></td></tr>
                 <tr><td>Legal</td><td>speed limit</td><td><i>R</i><sub>legal</sub></td></tr>
                 <tr><td>Progress</td><td>driving speed</td><td><i>R</i><sub>speed</sub></td></tr>
                 <tr><td>Route</td><td>itinerary lane, next exit</td><td><i>R</i><sub>route</sub></td></tr>
@@ -154,7 +154,7 @@
       </div>`;
   // the architecture in its final state (all steps shown), for the later zoom and recap slides
   let archN = 0;
-  const REQ = `<i>R</i>(<i>s</i>) = <span class="grp"><span><i>W</i><sub>col</sub><i>R</i><sub>col</sub> + <i>W</i><sub>risk</sub><i>R</i><sub>risk</sub></span><span class="lab">safety</span></span> + <span class="grp"><span><i>W</i><sub>legal</sub><i>R</i><sub>legal</sub></span><span class="lab">legal</span></span> + <span class="grp"><span><i>W</i><sub>speed</sub><i>R</i><sub>speed</sub></span><span class="lab">progress</span></span> + <span class="grp"><span><i>W</i><sub>route</sub><i>R</i><sub>route</sub></span><span class="lab">route</span></span> + <span class="grp op"><span><span class="tm top"><i>W</i><sub>op</sub><i>R</i><sub>op</sub></span> + <span class="tm ttime"><i>W</i><sub>time</sub><i>R</i><sub>time</sub></span></span><span class="lab">operability</span></span>`;
+  const REQ = `<i>R</i>(<i>s</i>) = <span class="grp sf"><span><i>W</i><sub>collision</sub><i>R</i><sub>collision</sub> + <i>W</i><sub>risk</sub><i>R</i><sub>risk</sub></span><span class="lab">safety</span></span> + <span class="grp lg"><span><i>W</i><sub>legal</sub><i>R</i><sub>legal</sub></span><span class="lab">legal</span></span> + <span class="grp pr"><span><i>W</i><sub>speed</sub><i>R</i><sub>speed</sub></span><span class="lab">progress</span></span> + <span class="grp rt"><span><i>W</i><sub>route</sub><i>R</i><sub>route</sub></span><span class="lab">route</span></span> + <span class="grp op"><span><span class="tm top"><i>W</i><sub>op</sub><i>R</i><sub>op</sub></span> + <span class="tm ttime"><i>W</i><sub>time</sub><i>R</i><sub>time</sub></span></span><span class="lab">operability</span></span>`;
 const reqStrip = (f) => `<div class="card eqbox reqs f-${f}"><div class="eq">${REQ}</div></div>`;
 const archFinal = (over = "") => { const n = ++archN; return ARCH
     .replace('class="ar zm" data-dim="6"', 'class="ar zm dim"')
@@ -581,22 +581,22 @@ const archFinal = (over = "") => { const n = ++archN; return ARCH
       title: "Among the ensured maneuvers, the reward ranks the options",
       notes: "Among the ensured maneuvers, the reward ranks the options with five objectives: safety, legal compliance, progress, the route, and operability. The first four are classical. Collision: a penalty if a collision occurs during the predicted execution or at the resulting state. Risk: a graded measure that combines the time to collision and the time headway of the most critical vehicle in our lane. Legal: the relative excess over the speed limit. Progress: the speed, normalized. Route: the lane of the itinerary, more important as the next exit approaches. Their formulas are in the appendix. The operability terms are our contribution, and the next two slides explain them: the loss of ensured maneuvers, and the fallback availability. (1) How the weights are chosen: by priority. Collision dominates everything; then keeping a minimal risk maneuver reachable, then operability, then risk, legal compliance and progress. Progress is rewarded only when it costs nothing to safety, the fallback or the operability. They are chosen by hand and checked in simulation; a natural improvement is to learn them from driving data, for instance by inverse reinforcement learning.",
       backups: ["b-reward"],
-      html: `<div class="card eqbox" style="padding:18px 24px 12px"><div class="eq" style="font-size:31px">${REQ}</div>
+      html: `<div class="card eqbox" style="padding:18px 24px 12px"><div class="eq" style="font-size:38px">${REQ}</div>
           <p class="small mute" style="margin:6px 0 0;text-align:center"><i class="m">W</i>, the weight of each term, set by the designer</p></div>
         <div class="row" style="gap:24px;align-items:stretch">
           <div class="card col" style="flex:1 1 0;gap:10px"><h4>Classical terms ${go("b-reward", "formulas in the appendix →")}</h4>
             <div class="col" style="gap:12px">
-              <div class="tprow"><span class="pill mpill"><i>R</i><sub>col</sub></span><span><b>Collision</b>, penalises a collision during the predicted maneuver or in the resulting state</span></div>
-              <div class="tprow"><span class="pill mpill"><i>R</i><sub>risk</sub></span><span><b>Risk</b>, penalises a short time to collision or time headway to the most critical vehicle ahead</span></div>
-              <div class="tprow"><span class="pill mpill"><i>R</i><sub>legal</sub></span><span><b>Legal</b>, penalises the excess over the speed limit</span></div>
-              <div class="tprow"><span class="pill mpill"><i>R</i><sub>speed</sub></span><span><b>Progress</b>, rewards the speed, relative to the maximum</span></div>
-              <div class="tprow"><span class="pill mpill"><i>R</i><sub>route</sub></span><span><b>Route</b>, penalises a lane far from the itinerary, more as the exit approaches</span></div></div></div>
+              <div class="tprow"><span class="pill mpill sf"><i>R</i><sub>collision</sub></span><span>penalises when a collision occurs</span></div>
+              <div class="tprow"><span class="pill mpill sf"><i>R</i><sub>risk</sub></span><span>penalises critical situations, from the time to collision and the time headway</span></div>
+              <div class="tprow"><span class="pill mpill lg"><i>R</i><sub>legal</sub></span><span>penalises exceeding the speed limit</span></div>
+              <div class="tprow"><span class="pill mpill pr"><i>R</i><sub>speed</sub></span><span>rewards the speed, relative to the maximum</span></div>
+              <div class="tprow"><span class="pill mpill rt"><i>R</i><sub>route</sub></span><span>penalises a lane far from the itinerary, more as the exit approaches</span></div></div></div>
           <div class="card ok col" style="flex:1 1 0;gap:18px"><h4>Operability terms, our contribution</h4>
-            <div class="tprow"><span class="pill ok mpill"><i>R</i><sub>op</sub></span><span><b>Operability</b>, penalises the loss of ensured maneuvers, weighted by their margin</span></div>
-            <div class="tprow"><span class="pill ok mpill"><i>R</i><sub>time</sub></span><span><b>Fallback</b>, penalises a minimal risk maneuver that is no longer within reach</span></div></div>
+            <div class="tprow"><span class="pill ok mpill"><i>R</i><sub>op</sub></span><span>penalises the loss of ensured maneuvers, weighted by their margin</span></div>
+            <div class="tprow"><span class="pill ok mpill"><i>R</i><sub>time</sub></span><span>penalises when a minimal risk maneuver is no longer within reach</span></div></div>
         </div>
         <div class="card amber tight row" data-step="1" style="gap:28px;align-items:center;padding:14px 28px"><h4 style="margin:0;white-space:nowrap">Weights</h4>
-          <div class="eq" style="font-size:30px;white-space:nowrap"><i>W</i><sub>col</sub> ≫ <i>W</i><sub>time</sub> &gt; <i>W</i><sub>op</sub> &gt; <i>W</i><sub>risk</sub> &gt; <i>W</i><sub>legal</sub> &gt; <i>W</i><sub>speed</sub></div>
+          <div class="eq" style="font-size:30px;white-space:nowrap"><i>W</i><sub>collision</sub> ≫ <i>W</i><sub>time</sub> &gt; <i>W</i><sub>op</sub> &gt; <i>W</i><sub>risk</sub> &gt; <i>W</i><sub>legal</sub> &gt; <i>W</i><sub>speed</sub></div>
           <p style="margin:0;font-size:22px">Set by <b>priority</b>: safety, then fallback and operability, then progress. They could be <b>learned from driving data</b></p></div>` },
 
     { id: "r-op", sec: "c2", c: ["C2"], kicker: "Operability term", time: 70, steps: 1,
@@ -1042,7 +1042,7 @@ const archFinal = (over = "") => { const n = ++archN; return ARCH
       notes: "Collision: minus 1 if a collision occurs during the predicted execution or at the resulting state. Risk: for each vehicle i ahead in the ego lane, time to collision and time headway, each mapped to a risk between 0 and 1 by a piecewise-linear function: TTC from 1 to 10 seconds, TIV from 0.5 to 2 seconds. They are mixed by alpha, which grows with the closing speed: approaching a slower vehicle, TTC matters more; at similar speeds, TIV. The most critical vehicle is kept. Legal: the relative excess over the speed limit. Progress: the speed over the maximum speed. Route: the lane index from the right, amplified as the next itinerary event, an exit, approaches. The weights follow a hierarchy: collision far above all, then the fallback, operability, risk, legal and speed; they were tuned in simulation so that this order holds in the decisions.",
       html: `<div class="g2 grow" style="gap:20px">
         <div class="card col" style="gap:10px"><h4>Safety</h4>
-          <div class="eq" style="font-size:24px"><i>R</i><sub>col</sub>(<i>s</i>) = −𝟙<sub>col</sub>(<i>s</i>)</div>
+          <div class="eq" style="font-size:24px"><i>R</i><sub>collision</sub>(<i>s</i>) = −𝟙<sub>collision</sub>(<i>s</i>)</div>
           <div class="eq" style="font-size:24px">TTC<sub><i>i</i></sub> = <i>d<sub>i</sub></i> / (<i>v</i><sub>ego</sub> − <i>v<sub>i</sub></i>), &nbsp; TIV<sub><i>i</i></sub> = <i>d<sub>i</sub></i> / <i>v</i><sub>ego</sub> ${R("WANG2021surrogate")}</div>
           <div class="eq" style="font-size:24px"><i>α<sub>i</sub></i> = max(0, min(1, (<i>v</i><sub>ego</sub> − <i>v<sub>i</sub></i>) / <i>v</i><sub>max</sub>))</div>
           <div class="eq" style="font-size:24px"><i>R<sub>i</sub></i> = <i>α<sub>i</sub></i> <i>r</i><sub>TTC</sub>(TTC<sub><i>i</i></sub>) + (1 − <i>α<sub>i</sub></i>) <i>r</i><sub>TIV</sub>(TIV<sub><i>i</i></sub>), &nbsp; <i>R</i><sub>risk</sub> = −max<sub><i>i</i></sub> <i>R<sub>i</sub></i></div>
@@ -1053,7 +1053,7 @@ const archFinal = (over = "") => { const n = ++archN; return ARCH
           <div class="eq" style="font-size:24px"><i>R</i><sub>route</sub>(<i>s</i>) = −<i>ℓ</i>(<i>s</i>) ( 1 + <i>κ</i> e<sup>−<i>θ d<sub>e</sub></i>(<i>s</i>)</sup> )</div>
           <p class="xs mute" style="margin:0"><i>ℓ</i> lane index from the right, <i>d<sub>e</sub></i> distance to the next itinerary event, <i>κ</i>, <i>θ</i> how strongly and how early it is anticipated</p>
           <h4 style="margin-top:8px">Weights</h4>
-          <div class="eq" style="font-size:24px"><i>W</i><sub>col</sub> ≫ <i>W</i><sub>time</sub> &gt; <i>W</i><sub>op</sub> &gt; <i>W</i><sub>risk</sub> &gt; <i>W</i><sub>legal</sub> &gt; <i>W</i><sub>speed</sub></div>
+          <div class="eq" style="font-size:24px"><i>W</i><sub>collision</sub> ≫ <i>W</i><sub>time</sub> &gt; <i>W</i><sub>op</sub> &gt; <i>W</i><sub>risk</sub> &gt; <i>W</i><sub>legal</sub> &gt; <i>W</i><sub>speed</sub></div>
           <p class="xs mute" style="margin:0">Plus a small cost per lane change and a penalty for overtaking on the right</p></div>
         </div>` },
 
