@@ -1048,3 +1048,17 @@ ul.chk b { color: var(--navy); }
 .tauex .pts { display: grid; grid-template-columns: repeat(5, 26px); gap: 8px; flex: none; }
 .tauex .pt { width: 26px; height: 26px; border-radius: 50%; display: block; }
 .tauex .pt.ok { background: var(--ok); } .tauex .pt.bad { background: var(--bad); }
+/* perspectives with schematic figures */
+.persp { gap: 22px; grid-template-rows: 1fr 1fr; min-height: 0; }
+.persp .card { gap: 10px; padding: 16px 22px; min-height: 0; }
+.persp h4 { margin: 0; display: flex; align-items: center; gap: 12px; font-size: 22px; text-transform: none; letter-spacing: 0; color: var(--navy); }
+.persp p { margin: 0; font-size: 23px; line-height: 1.35; flex: 1; }
+.persp .psvg { flex: 0 0 46%; height: 100%; max-height: 230px; }
+.num-badge.sm { width: 34px; height: 34px; font-size: 18px; flex: none; }
+.psvg text { font-family: "Montserrat", sans-serif; }
+.psvg .pt { font-size: 15px; font-weight: 700; fill: var(--mute); letter-spacing: 0.06em; text-transform: uppercase; }
+.psvg .pl { font-size: 17px; font-weight: 700; fill: var(--navy); }
+.psvg .ps { font-size: 13px; font-weight: 600; fill: #33404f; }
+.psvg .px { font-size: 12px; font-weight: 700; }
+.psvg .mu { fill: var(--mute); }
+.psvg .pm { font-family: "Cambria Math", serif; font-style: italic; font-size: 20px; }
