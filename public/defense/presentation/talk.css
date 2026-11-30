@@ -1030,3 +1030,18 @@ ul.chk ul li { position: relative; padding-left: 40px; }
 ul.chk b { color: var(--navy); }
 .lim.sum .o { font-size: 1.45em; line-height: 0.9; font-family: "Cambria Math", "STIX Two Math", serif; }
 .lim.sum .u { margin-top: 2px; }
+/* reward: our contribution in colour, reminder strip on the operability slides */
+.grp.op > span:first-child, .grp.op > span:first-child i, .grp.op > span:first-child sub { color: var(--ok); }
+.reqs { padding: 8px 20px 6px; }
+.reqs .eq { font-size: 23px; }
+.reqs .grp .lab { font-size: 11px; }
+.reqs .grp:not(.op), .reqs .grp:not(.op) + * { opacity: 1; }
+.reqs .grp:not(.op) > span:first-child { opacity: 0.45; }
+.reqs.f-op .ttime, .reqs.f-time .top { opacity: 0.45; }
+.reqs.f-op .top, .reqs.f-time .ttime { background: rgba(30,140,60,0.14); border-radius: 8px; padding: 0 6px; box-shadow: 0 0 0 2px var(--ok); }
+.pill.mpill { font-family: "Cambria Math", "STIX Two Math", serif; font-size: 22px; font-weight: 400; text-transform: none; letter-spacing: 0; }
+.pill.mpill i { font-style: italic; }
+.pill.mpill sub { font-size: 0.7em; vertical-align: -0.3em; margin-left: 1px; }
+.pill.mpill { display: inline-block; text-align: center; line-height: 1.5; padding-top: 2px; padding-bottom: 2px; }
+.reqs .eq { font-size: 27px; }
+.reqs.f-op .top, .reqs.f-time .ttime { padding: 2px 8px 6px; }

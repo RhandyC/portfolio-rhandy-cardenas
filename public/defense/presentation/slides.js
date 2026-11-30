@@ -154,7 +154,9 @@
       </div>`;
   // the architecture in its final state (all steps shown), for the later zoom and recap slides
   let archN = 0;
-  const archFinal = (over = "") => { const n = ++archN; return ARCH
+  const REQ = `<i>R</i>(<i>s</i>) = <span class="grp"><span><i>W</i><sub>col</sub><i>R</i><sub>col</sub> + <i>W</i><sub>risk</sub><i>R</i><sub>risk</sub></span><span class="lab">safety</span></span> + <span class="grp"><span><i>W</i><sub>legal</sub><i>R</i><sub>legal</sub></span><span class="lab">legal</span></span> + <span class="grp"><span><i>W</i><sub>speed</sub><i>R</i><sub>speed</sub></span><span class="lab">progress</span></span> + <span class="grp"><span><i>W</i><sub>route</sub><i>R</i><sub>route</sub></span><span class="lab">route</span></span> + <span class="grp op"><span><span class="tm top"><i>W</i><sub>op</sub><i>R</i><sub>op</sub></span> + <span class="tm ttime"><i>W</i><sub>time</sub><i>R</i><sub>time</sub></span></span><span class="lab">operability</span></span>`;
+const reqStrip = (f) => `<div class="card eqbox reqs f-${f}"><div class="eq">${REQ}</div></div>`;
+const archFinal = (over = "") => { const n = ++archN; return ARCH
     .replace('class="ar zm" data-dim="6"', 'class="ar zm dim"')
     .replace('class="ov" data-dim="1"', 'class="ov dim"')
     .replace(/ data-step="\d+"/g, "")
@@ -575,27 +577,28 @@
       title: "Among the ensured maneuvers, the reward ranks the options",
       notes: "Among the ensured maneuvers, the reward ranks the options with five objectives: safety, legal compliance, progress, the route, and operability. The first four are classical. Collision: a penalty if a collision occurs during the predicted execution or at the resulting state. Risk: a graded measure that combines the time to collision and the time headway of the most critical vehicle in our lane. Legal: the relative excess over the speed limit. Progress: the speed, normalized. Route: the lane of the itinerary, more important as the next exit approaches. Their formulas are in the appendix. The operability terms are our contribution, and the next two slides explain them: the loss of ensured maneuvers, and the fallback availability.",
       backups: ["b-reward"],
-      html: `<div class="card eqbox" style="padding:18px 24px 12px"><div class="eq" style="font-size:31px"><i>R</i>(<i>s</i>) = <span class="grp"><span><i>W</i><sub>col</sub><i>R</i><sub>col</sub> + <i>W</i><sub>risk</sub><i>R</i><sub>risk</sub></span><span class="lab">safety</span></span> + <span class="grp"><span><i>W</i><sub>legal</sub><i>R</i><sub>legal</sub></span><span class="lab">legal</span></span> + <span class="grp"><span><i>W</i><sub>speed</sub><i>R</i><sub>speed</sub></span><span class="lab">progress</span></span> + <span class="grp"><span><i>W</i><sub>route</sub><i>R</i><sub>route</sub></span><span class="lab">route</span></span> + <span class="grp op"><span><i>W</i><sub>op</sub><i>R</i><sub>op</sub> + <i>W</i><sub>time</sub><i>R</i><sub>time</sub></span><span class="lab">operability</span></span></div>
+      html: `<div class="card eqbox" style="padding:18px 24px 12px"><div class="eq" style="font-size:31px">${REQ}</div>
           <p class="small mute" style="margin:6px 0 0;text-align:center"><i class="m">W</i>, the weight of each term, set by the designer</p></div>
         <div class="row" style="gap:24px;align-items:stretch">
           <div class="card col" style="flex:1 1 0;gap:10px"><h4>Classical terms ${go("b-reward", "formulas in the appendix →")}</h4>
             <div class="col" style="gap:12px">
-              <div class="tprow"><span class="pill"><i>R</i><sub>col</sub></span><span><b>Collision</b>, penalises a collision during the predicted maneuver or in the resulting state</span></div>
-              <div class="tprow"><span class="pill"><i>R</i><sub>risk</sub></span><span><b>Risk</b>, penalises a short time to collision or time headway to the most critical vehicle ahead</span></div>
-              <div class="tprow"><span class="pill"><i>R</i><sub>legal</sub></span><span><b>Legal</b>, penalises the excess over the speed limit</span></div>
-              <div class="tprow"><span class="pill"><i>R</i><sub>speed</sub></span><span><b>Progress</b>, rewards the speed, relative to the maximum</span></div>
-              <div class="tprow"><span class="pill"><i>R</i><sub>route</sub></span><span><b>Route</b>, penalises a lane far from the itinerary, more as the exit approaches</span></div></div></div>
+              <div class="tprow"><span class="pill mpill"><i>R</i><sub>col</sub></span><span><b>Collision</b>, penalises a collision during the predicted maneuver or in the resulting state</span></div>
+              <div class="tprow"><span class="pill mpill"><i>R</i><sub>risk</sub></span><span><b>Risk</b>, penalises a short time to collision or time headway to the most critical vehicle ahead</span></div>
+              <div class="tprow"><span class="pill mpill"><i>R</i><sub>legal</sub></span><span><b>Legal</b>, penalises the excess over the speed limit</span></div>
+              <div class="tprow"><span class="pill mpill"><i>R</i><sub>speed</sub></span><span><b>Progress</b>, rewards the speed, relative to the maximum</span></div>
+              <div class="tprow"><span class="pill mpill"><i>R</i><sub>route</sub></span><span><b>Route</b>, penalises a lane far from the itinerary, more as the exit approaches</span></div></div></div>
           <div class="card ok col" style="flex:1 1 0;gap:18px"><h4>Operability terms, our contribution</h4>
-            <div class="tprow"><span class="pill ok"><i>R</i><sub>op</sub></span><span><b>Operability</b>, penalises the loss of ensured maneuvers, weighted by their margin</span></div>
-            <div class="tprow"><span class="pill ok"><i>R</i><sub>time</sub></span><span><b>Fallback</b>, penalises a minimal risk maneuver that is no longer within reach</span></div></div>
+            <div class="tprow"><span class="pill ok mpill"><i>R</i><sub>op</sub></span><span><b>Operability</b>, penalises the loss of ensured maneuvers, weighted by their margin</span></div>
+            <div class="tprow"><span class="pill ok mpill"><i>R</i><sub>time</sub></span><span><b>Fallback</b>, penalises a minimal risk maneuver that is no longer within reach</span></div></div>
         </div>` },
 
     { id: "r-op", sec: "c2", c: ["C2"], kicker: "Operability term", time: 70, steps: 1,
       title: "Loss of ensured maneuvers, counted with their margin",
       notes: "The first operability term. It penalizes the share of actions that are lost. Each ensured action counts with its margin, w_a, between 0 and 1. The margin of an action is the one of its most constrained skill: 1 when every skill is in its preferred region, the strategic margin m seen before, and 0 on the capability boundary. So an action about to be lost counts less than one that is comfortably ensured. (1) Three cases. Full operability with margin: every action counts fully, the penalty is 0. Partial operability, or actions close to their boundary: the penalty is between 0 and minus 1. Loss of operability: no ensured action, the penalty is minus 1. With m equal to 1 for every skill, every ensured action counts 1, and the term simply counts the ensured actions. The term makes the planner prefer states where many maneuvers remain ensured, and far from their boundary.",
-      html: `<div class="row grow" style="gap:24px;align-items:stretch">
+      html: `${reqStrip("op")}
+        <div class="row grow" style="gap:24px;align-items:stretch">
         <div class="card col" style="flex:1.15 1 0;gap:18px;justify-content:center">
-          <div class="eq" style="font-size:44px;text-align:center"><i>R</i><sub>op</sub>(<i>s</i>) = −( 1 − <span class="fr"><span>1</span><span>|<i>A</i>|</span></span> Σ<sub><i>a</i> ∈ ${Aens()}</sub> <i>w<sub>a</sub></i>(<i>s</i>) )</div>
+          <div class="eq" style="font-size:44px;text-align:center"><i>R</i><sub>op</sub>(<i>s</i>) = −( 1 − <span class="fr"><span>1</span><span>|<i>A</i>|</span></span> <span class="lim sum"><span class="o">∑</span><span class="u"><i>a</i> ∈ ${Aens()}</span></span> <i>w<sub>a</sub></i>(<i>s</i>) )</div>
           <div class="mgdef" style="font-size:25px"><em>|<i>A</i>|</em><span>number of actions</span>
             <em>${Aens()}</em><span>actions ensured in the state <i>s</i></span>
             <em><i>w<sub>a</sub></i>(<i>s</i>) ∈ [0, 1]</em><span>margin of the action <i>a</i>, from its most constrained skill</span></div>
@@ -612,7 +615,8 @@
       title: "Fallback availability, a minimal risk maneuver kept within reach",
       notes: "The second operability term, the fail-operational property made explicit. Each predicted state s is reached at a time t_pred(s) from now. The indicator 1_MRM(s) equals 1 if a minimal risk maneuver is reachable from s, that is, if the MRM is ensured there. T_thr is the time from which the planner requires an MRM to remain reachable. The bracket plus keeps only the positive part. (1) Read it on the timeline. Before T_thr, no penalty, whatever happens. After T_thr, a state from which an MRM is reachable is not penalized either. A state without a reachable MRM is penalized, and more as it is further beyond T_thr. So the planner prefers the plans that keep a fallback open up to the end of the horizon, before it becomes urgent. (2) This is the idea of the introduction: the vehicle does not fall back by default, it keeps operating and keeps a way to a minimal risk condition open. Two mechanisms act together: the filter excludes what is not ensured, and the reward prefers the plans that keep margin and an MRM within reach.",
       backups: ["b-fallback", "b-mrm"],
-      html: `<div class="row grow" style="gap:24px;align-items:stretch">
+      html: `${reqStrip("time")}
+        <div class="row grow" style="gap:24px;align-items:stretch">
         <div class="col" style="flex:1.1 1 0;gap:18px">
           <div class="card col" style="gap:14px">
             <div class="eq" style="font-size:40px;text-align:center"><i>R</i><sub>time</sub>(<i>s</i>) = −[ <i>t</i><sub>pred</sub>(<i>s</i>) − <i>T</i><sub>thr</sub> ]<sub>+</sub> ( 1 − 𝟙<sub>MRM</sub>(<i>s</i>) )</div>
@@ -1225,7 +1229,7 @@
             <div class="eq" style="font-size:30px;text-align:center"><i>w<sub>k</sub></i>(<i>s</i>) = min(1, <span class="fr"><span><i>ρ<sub>k</sub></i>(<i>s</i>) − 1</span><span><i>m<sub>k</sub></i> − 1</span></span>)</div>
             <p class="small" style="margin:0">0 on the boundary, 1 in the preferred region<br><i class="m">w<sub>a</sub></i> = min<sub><i class="m">k</i></sub> <i class="m">w<sub>k</sub></i>, the most constrained skill</p></div>
           <div class="card tight col grow" data-step="3" style="gap:8px"><h4>In the reward, not a second boundary</h4>
-            <div class="eq" style="font-size:28px;text-align:center"><i>R</i><sub>op</sub>(<i>s</i>) = −( 1 − <sup>1</sup>⁄<sub>|<i>A</i>|</sub> Σ<sub><i>a</i> ∈ ${Aens()}</sub> <i>w<sub>a</sub></i>(<i>s</i>) )</div>
+            <div class="eq" style="font-size:28px;text-align:center"><i>R</i><sub>op</sub>(<i>s</i>) = −( 1 − <sup>1</sup>⁄<sub>|<i>A</i>|</sub> <span class="lim sum"><span class="o">∑</span><span class="u"><i>a</i> ∈ ${Aens()}</span></span> <i>w<sub>a</sub></i>(<i>s</i>) )</div>
             <p class="small" style="margin:0">The planner slows down before the boundary<br>No maneuver is removed</p></div>
         </div></div>` },
 
