@@ -420,7 +420,7 @@ const archFinal = (over = "") => { const n = ++archN; return ARCH
           <div class="mcol capc" data-step="1" data-dim="3"><h4>Ability and skills</h4><div class="card tight col"><div class="mimg"><img src="${F}rw_ability_graph.png" alt="Ability graph for an ACC behavior"></div><p>Ability and skill graphs ${R("reschka2015ability")}</p></div></div>
           <div class="mcol capc" data-step="1" data-dim="3"><h4>Restricted domain</h4><div class="card tight col"><div class="mimg"><img src="${F}rw_rod.png" alt="Restricted operational domain"></div><p>Restricted operational domain ${R("colwell_automated_2018")}</p></div></div>
           <div class="mres2 d" data-step="2"><span>✓ Long-term</span><span>✓ Model-based</span><span>✓ Uncertainty-aware</span></div>
-          <div class="mres2 c" data-step="3"><span>✓ Modular</span><span>✓ Bottom-up, extended skill by skill</span></div>
+          <div class="mres2 c" data-step="3"><span>✓ Modular</span><span>✓ Bottom-up</span></div>
         </div>` },
 
     // ================================================================ 3. C1 · capability: the architecture and the MCE, illustrated by its animations
