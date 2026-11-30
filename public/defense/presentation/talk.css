@@ -1113,3 +1113,7 @@ ul.chk b { color: var(--navy); }
 .mdpdefs { grid-template-columns: auto 1fr; row-gap: 8px; }
 .mdpdefs .eq { font-size: 27px; }
 .mdpdefs .dd { font-family: Montserrat, sans-serif; font-size: 18px; color: var(--mute); margin-top: 1px; font-style: normal; }
+.mdpdefs .hin { border-radius: 6px; padding: 0 4px; transition: background .4s, box-shadow .4s; }
+.mdpdefs .hin.dim { background: rgba(30,140,60,0.14); box-shadow: 0 0 0 2px var(--ok); }
+.slide .mdpdefs .hin[data-dim].dim { opacity: 1; }
+.innum { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--ok); color: #fff; font: 700 15px Montserrat, sans-serif; margin-left: 6px; vertical-align: super; }
