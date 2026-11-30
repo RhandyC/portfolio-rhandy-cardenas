@@ -682,7 +682,7 @@
       title: "Anticipating fog on the prototype vehicle",
       notes: "The same anticipation, now on the real prototype on the CTA2 track, with a virtual fog zone. The electronic horizon announces the fog; the question is when to slow down. ODD-aptive adapts before reaching the fog, while the lane change is still ensured, instead of reacting at the boundary. The message is qualitative: the decision anticipates the loss of capability on a real vehicle.",
       // v3, without pauses: one part; the presenter pauses it (K or the scene bar) where wanted
-      video: { src: V + "vil_fog.mp4?v=3", parts: [[10.0, "Anticipating fog on the prototype vehicle"]] } },
+      video: { src: V + "vil_fog.mp4?v=3", parts: [[20.0, "Anticipating fog on the prototype vehicle"]] } },
 
     { id: "fog-a", sec: "c2", c: ["C2", "C4"], kicker: "Scenario 1: reduced visibility · configuration A", time: 60,
       title: "With four steps, no MRM before the fog in 100 of 100 runs",
