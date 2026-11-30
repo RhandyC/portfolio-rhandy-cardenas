@@ -378,6 +378,18 @@
     // ================================================================ 2. fundamentals and state of the art
     { id: "sec-sota", type: "section", sec: "sota", dark: true, title: "Fundamentals and state of the art", time: 10 },
 
+    { id: "sota-need", cite: ["fail2022Stolte"], sec: "sota", kicker: "State of the art · the need", time: 60, steps: 3,
+      title: "What does a fail-operational system need?",
+      notes: "What do we need? A fail-operational system: it keeps an acceptable level of operation despite degradations or changing conditions. Here the perception is reduced, and the vehicle drives on, with fewer capabilities. For that it needs three things. (1) Understand the context. (2) Know how the context affects its capabilities. (3) Take it into its decisions, not only at time t, but also ahead. So I looked at the literature in two parts: how vehicles decide, and how they assess their capability.",
+      html: `<div class="card row" style="gap:34px;align-items:center;padding:20px 30px">
+          <img src="${F}failop_f.png" alt="Fail-operational: the vehicle drives on at a reduced speed, with fewer capabilities" style="width:560px;border-radius:10px">
+          <div class="col" style="gap:10px"><h4 style="margin:0">Fail-operational ${R("fail2022Stolte")}</h4><p style="margin:0;font-size:32px">Keep an <b>acceptable level of operation</b> despite degradations or changing conditions</p></div></div>
+        <div class="chain need3">
+          <div class="st" data-step="1"><span class="n">1</span><span><b>Understand</b> the context</span></div><div class="ar2" data-step="2">→</div>
+          <div class="st" data-step="2"><span class="n">2</span><span>Know how it affects the vehicle's <b>capabilities</b></span></div><div class="ar2" data-step="3">→</div>
+          <div class="st" data-step="3"><span class="n">3</span><span>Take it into the <b>decision</b>, now and ahead</span></div>
+        </div>` },
+
     { id: "levels", cite: ["michon1985critical", "donges2015behaviormodels"], sec: "sota", kicker: "State of the art · decision levels", time: 50,
       title: "We decide at the tactical level, which maneuver and when",
       notes: "Three decision levels after Michon. Strategic: the route, over hours to minutes. Tactical: which maneuver, and when, from a minute to a second. Operational: the trajectory and its control, below the second. We work at the tactical level, over ADAS features already validated.",
@@ -389,40 +401,32 @@
           <div class="card tight"><h3 style="margin:0;color:var(--mute)">Operational · the control</h3></div>
         </div></div>` },
 
-    { id: "methods", cite: ["olsson2016BT", "hubmann2018uncertainty", "chen2025intention", "yang2021humanlike", "xu2022combinedlearning"], sec: "sota", kicker: "State of the art · tactical decision-making", time: 60,
+    { id: "methods", cite: ["olsson2016BT", "hubmann2018uncertainty", "chen2025intention", "yang2021humanlike"], sec: "sota", kicker: "State of the art · tactical decision-making", time: 60, steps: 1,
       title: "How do existing methods decide?",
-      notes: "Four families, one example each. Rule-based: here a behavior tree, explicit and explainable, but limited to the cases that were encoded. Probabilistic: here POMDPs, which handle uncertainty and long horizons, such as sensor noise and the unknown intentions of others, at a computational cost. Learning-based: here a neural network trained to decide like a human driver; it scales, but it is a black box with no guarantee. Hybrid: learning corrected by rules when it goes wrong. What is missing in all of them: none asks whether the vehicle remains capable of executing its decision, now and ahead.",
-      html: `<div class="g2 grow mth">
-          ${[["sota_rule_bt.png", "Rule-based", "A behavior tree", R("olsson2016BT")],
-             ["sota_prob_pomdp.png", "Probabilistic", "POMDPs under uncertainty", R("hubmann2018uncertainty", "chen2025intention")],
-             ["sota_learn_mlp.png", "Learning-based", "A neural network that decides", R("yang2021humanlike")],
-             ["sota_hybrid_rl_rule.png", "Hybrid", "Learning, corrected by rules", R("xu2022combinedlearning")]]
-            .map(([f, k, t, r]) => `<div class="card tight col"><div class="mimg"><img src="${F}${f}" alt="${k}: ${t}"></div><p><b>${k}</b> · ${t} ${r}</p></div>`).join("")}
+      notes: "First, how vehicles decide. Three families, one example each. Rule-based: here a behavior tree, explicit and explainable, but limited to the cases that were encoded. Probabilistic: here POMDPs, which handle uncertainty and plan over a horizon. Learning-based: a neural network trained to decide like a human driver; it scales, but it is a black box with no guarantee. (1) What we need is a long-term decision, and a modular one, to build a general framework where capability can enter the model. This is why we take the probabilistic family, the MDP and the POMDP.",
+      html: `<div class="g3 grow mth m3">
+          ${[["sota_rule_bt.png", "Rule-based", "A behavior tree", R("olsson2016BT"), ""],
+             ["sota_prob_pomdp.png", "Probabilistic", "POMDPs under uncertainty", R("hubmann2018uncertainty", "chen2025intention"), ' data-dim="1"'],
+             ["sota_learn_mlp.png", "Learning-based", "A neural network that decides", R("yang2021humanlike"), ""]]
+            .map(([f, k, t, r, d]) => `<div class="card tight col"${d}><div class="mimg"><img src="${F}${f}" alt="${k}: ${t}"></div><p><b>${k}</b> · ${t} ${r}</p>${d ? '<span class="pill ok" data-step="1" style="align-self:center">Long-term and modular</span>' : ""}</div>`).join("")}
         </div>`,
       backups: ["b-learning"] },
 
-    { id: "rw-c1", cite: ["cardenas2025context_aware", "reschka2015ability", "colwell_automated_2018", "pior2020behaviorbased", "ulbrich2015pomdp", "charmet2024monitoring", "salvi2022fuzzy"], sec: "sota", c: ["C1"], kicker: "Related work · capability assessment", time: 70,
+    { id: "rw-c1", cite: ["reschka2015ability", "ulbrich2015pomdp", "colwell_automated_2018", "pior2020behaviorbased", "iso2023iso34503"], sec: "sota", c: ["C1"], kicker: "Related work · capability assessment", time: 60, steps: 1,
       title: "How is the capability of the vehicle assessed today?",
-      notes: "Three families. Ability and skill graphs decompose a behavior into skills with a level of performance, and have been used to trigger a lane change or not. The restricted operational domain removes the maneuvers that a lost capability no longer supports. The arbitration graph checks every function against the ODD before deciding. Monitoring estimates the time to exit the ODD. All of them assess the current state, and adapt once a condition is detected. The MCE assesses each maneuver, in the predicted states too.",
+      notes: "Second, how the vehicle knows what it can do. Ability and skill graphs decompose a behavior into skills with a level of performance, and have been used to trigger a lane change or not. The restricted operational domain removes the maneuvers that a lost capability no longer supports. The arbitration graph checks every function against the ODD before deciding. (1) The structure we take is the ODD: one taxonomy, with several attributes, to describe the context and link it to the capabilities.",
       html: `<div class="g3 grow">
           <div class="card tight col" style="gap:6px">${fig("rw_ability_graph.png", "Ability graph for an ACC behavior")}<h4 style="margin:0;text-align:center">Ability graphs ${R("reschka2015ability", "ulbrich2015pomdp")}</h4></div>
           <div class="card tight col" style="gap:6px">${fig("rw_rod.png", "Restricted Operational Domain")}<h4 style="margin:0;text-align:center">Restricted domain ${R("colwell_automated_2018")}</h4></div>
           <div class="card tight col" style="gap:6px">${fig("rw_arbitration_graph.png", "Arbitration graph")}<h4 style="margin:0;text-align:center">Arbitration graph ${R("pior2020behaviorbased")}</h4></div>
         </div>
-        <div class="card bad"><h3 style="margin:0">The current state only, then react ${R("charmet2024monitoring", "salvi2022fuzzy", "cardenas2025context_aware")}</h3></div>` },
+        <div class="card ok" data-step="1"><h3 style="margin:0">The ODD gives the structure, one taxonomy, several attributes ${R("iso2023iso34503")}</h3></div>` },
 
-    { id: "positioning", cite: ["cardenas2025context_aware"], sec: "sota", kicker: "Positioning", time: 75,
+    { id: "positioning", cite: ["cardenas2025context_aware"], sec: "sota", kicker: "Positioning", time: 75, steps: 4,
       title: "What is missing in the state of the art?",
-      notes: "The four gaps identified at the end of the survey, published in IEEE Transactions on Intelligent Vehicles in 2025. For each, what exists, what is missing, and the contribution that addresses it. Each badge links to its part.",
+      notes: "Putting it together: what we need, what exists, what is missing. (1) The context enriches the risk assessment, but not what the vehicle is able to do. (2) Capabilities are assessed in the current state only; they must be assessed in the future states too. (3) When ODD dimensions are considered, some cases exist, but one dimension at a time. (4) MDPs and POMDPs decide over a horizon, but capability is not in the model. Each gap is addressed by one contribution. These gaps come from our survey in IEEE Transactions on Intelligent Vehicles, 2025.",
       backups: ["b-learning"],
-      html: `<div class="g2 grow">
-        ${[["Long-term, sequential decisions", "MDPs and POMDPs plan sequences", "Most methods pick one maneuver at a time", ["C2", "C3"]],
-           ["Capability in future states", "Skill graphs and restricted domains", "Current state only, reactive", ["C1", "C2"]],
-           ["Situation awareness enriched by the ODD", "ODD monitoring, time to exit", "Scene described, capability not assessed", ["C1"]],
-           ["Interdependent ODD dimensions", "Each dimension monitored", "One dimension at a time", ["C1"]]]
-          .map(([t, y, n, cs], j) => `<div class="card col" style="gap:28px;padding:30px 44px;justify-content:center"><div class="row" style="align-items:center;gap:22px"><div class="num-badge" style="width:64px;height:64px;font-size:30px;flex:none">${j + 1}</div><h3 style="margin:0;font-size:40px">${t}</h3></div>
-            <div class="row" style="align-items:center;gap:12px;padding-left:86px">${cs.map((c) => `<a class="cbadge ink" data-go="sec-${c.toLowerCase()}" href="#/sec-${c.toLowerCase()}">${({ C1: "Decisional capability", C2: "ODD-MDP", C3: "ODD-POMDP", C4: "Validation" })[c]}</a>`).join("")}</div></div>`).join("")}
-        </div>
+      html: `<div class="gaps grow"><div class="gh"><span>Need</span><span>Exists</span><span>Missing</span><span></span></div><div class="gr" data-step="1"><b>Understand the context</b><span>Context enriches the <b>risk</b></span><span class="ms">Not what the vehicle <b>can do</b></span><span class="cs"><a class="cbadge ink" data-go="sec-c1" href="#/sec-c1">Decisional capability</a></span></div><div class="gr" data-step="2"><b>Know its capability</b><span>Skill graphs, restricted domains</span><span class="ms"><b>Current state only</b>, not future states</span><span class="cs"><a class="cbadge ink" data-go="sec-c1" href="#/sec-c1">Decisional capability</a><a class="cbadge ink" data-go="sec-c2" href="#/sec-c2">ODD-MDP</a></span></div><div class="gr" data-step="3"><b>Use the ODD</b><span>ODD dimensions monitored</span><span class="ms"><b>One dimension</b> at a time</span><span class="cs"><a class="cbadge ink" data-go="sec-c1" href="#/sec-c1">Decisional capability</a></span></div><div class="gr" data-step="4"><b>Decide ahead</b><span>MDP / POMDP over a horizon</span><span class="ms">Capability <b>not in the model</b></span><span class="cs"><a class="cbadge ink" data-go="sec-c2" href="#/sec-c2">ODD-MDP</a><a class="cbadge ink" data-go="sec-c3" href="#/sec-c3">ODD-POMDP</a></span></div></div>
         <p class="xs mute" style="margin:0;text-align:right">Gaps identified in our survey ${R("cardenas2025context_aware")}</p>` },
 
     // ================================================================ 3. C1 · capability: the architecture and the MCE, illustrated by its animations

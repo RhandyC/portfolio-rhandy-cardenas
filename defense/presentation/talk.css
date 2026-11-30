@@ -983,3 +983,19 @@ ol.nums.concl li span { font-size: 28px; color: var(--mute); font-weight: 600; m
 .ck.big { width: 96px; height: 96px; border-radius: 50%; background: var(--ok); color: #fff; display: grid; place-items: center; font-size: 56px; font-weight: 700; font-family: "Segoe UI Symbol", "Segoe UI", Arial, sans-serif; }
 .lcsk.skr .nx { margin-left: 0; }
 .bridge .bra { font-size: 44px; font-weight: 700; color: var(--amber); }
+
+/* state of the art: needs, three methods, gaps table */
+.chain.need3 .st { font-size: 28px; padding: 22px 24px; }
+.chain.need3 .ar2 { font-size: 40px; width: 50px; }
+.mth.m3 { grid-template-rows: 1fr; }
+.mth .card[data-dim] { transition: box-shadow .4s; }
+.mth .card[data-dim].dim { box-shadow: 0 0 0 6px var(--ok); }
+.gaps { display: flex; flex-direction: column; gap: 14px; justify-content: center; }
+.gaps .gh, .gaps .gr { display: grid; grid-template-columns: 1fr 1.25fr 1.25fr 0.9fr; gap: 20px; align-items: center; }
+.gaps .gh { padding: 0 26px; font-size: 20px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--mute); }
+.gaps .gr { background: #fff; border-radius: 14px; box-shadow: 0 6px 18px rgba(6,54,105,0.06); padding: 20px 26px; font-size: 26px; line-height: 1.3; }
+.gaps .gr > b { color: var(--navy); font-size: 28px; }
+.gaps .gr .ms { color: var(--bad); }
+.gaps .gr .ms b { color: var(--bad); }
+.gaps .gr .cs { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
+.gaps .cbadge.ink, .cbadge.ink { color: var(--navy); border-color: var(--navy); }
