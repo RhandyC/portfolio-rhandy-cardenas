@@ -161,6 +161,22 @@
     .replace(/ data-until="1"/g, ' style="display:none"')
     .replace(/(id="|#)ar([A-Z])-([a-z])/g, `$1ar$2-$3${n}`)
     .replace(/<\/div>\s*$/, over + "</div>"); };
+  // RSS schematic: start positions, travel during response and braking, final positions (ghosts)
+  const rssFig = (adapt) => {
+    const car = (x, c, g) => `<rect x="${x}" y="87" width="60" height="26" rx="7" fill="${g ? "none" : c}" stroke="${c}" stroke-width="3"${g ? ' stroke-dasharray="6 4" opacity="0.8"' : ""}/>`;
+    const bar = (x1, x2, y, c, t) => `<rect x="${x1}" y="${y}" width="${x2 - x1}" height="20" rx="4" fill="${c}"/><text x="${(x1 + x2) / 2}" y="${y + 15}" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">${t}</text>`;
+    const brk = (x1, x2, y, t) => `<path d="M${x1} ${y - 7}V${y + 7}M${x2} ${y - 7}V${y + 7}M${x1} ${y}H${x2}" stroke="#063669" stroke-width="2.5" fill="none"/><text x="${(x1 + x2) / 2}" y="${y + 26}" text-anchor="middle" font-size="19" fill="#063669">${t}</text>`;
+    const rG = adapt ? 410 : 432, fG = adapt ? 560 : 500;
+    return `<svg viewBox="0 0 640 222" style="width:100%;height:auto;display:block;font-family:Montserrat,sans-serif" aria-hidden="true">
+      <rect x="0" y="70" width="640" height="60" fill="#e6ebf1" rx="6"/>
+      ${bar(310, fG + 60, 22, "#7d8a9c", adapt ? "front slows down to <tspan font-style='italic'>R v</tspan><tspan font-size='11' font-style='italic'>f</tspan>" : "front brakes, <tspan font-style='italic'>b</tspan><tspan font-size='11'>max</tspan>, until it stops")}
+      ${car(20, "#063669")}${car(250, "#7d8a9c")}${car(rG, "#063669", 1)}${car(fG, "#7d8a9c", 1)}
+      <text x="50" y="62" text-anchor="middle" font-size="19" font-style="italic" fill="#063669">v<tspan font-size="13" dy="4">r</tspan></text>
+      <text x="280" y="62" text-anchor="middle" font-size="19" font-style="italic" fill="#4a5668">v<tspan font-size="13" dy="4">f</tspan></text>
+      ${bar(80, 152, 144, "#f2a900", "ρ")}${bar(152, rG + 60, 144, "#063669", adapt ? "brakes, <tspan font-style='italic'>b</tspan><tspan font-size='11'>min</tspan>, to <tspan font-style='italic'>R v</tspan><tspan font-size='11' font-style='italic'>f</tspan>" : "brakes, <tspan font-style='italic'>b</tspan><tspan font-size='11'>min</tspan>")}
+      ${brk(80, 250, 186, adapt ? "<tspan font-style='italic'>d</tspan><tspan font-size='13' dy='4'>req</tspan>" : "<tspan font-style='italic'>d</tspan><tspan font-size='13' dy='4'>min</tspan><tspan font-size='13' dy='-12'>RSS</tspan>")}
+      ${adapt ? brk(rG + 60, fG, 186, "<tspan font-style='italic'>T</tspan><tspan font-size='13' dy='4'>IV</tspan><tspan dy='-4' font-style='italic'> R v</tspan><tspan font-size='13' dy='4' font-style='italic'>f</tspan>") : `<text x="${(rG + 60 + fG) / 2}" y="212" text-anchor="middle" font-size="16" fill="#1e8a3c" font-weight="700">no collision</text>`}
+    </svg>`; };
   const fig = (src, alt, h) => `<div class="fig" style="${h ? `height:${h}px` : "flex:1 1 0"}"><img src="${F}${src}" alt="${alt}"></div>`;
   const go = (id, text) => `<a class="go" data-go="${id}" href="#/${id}">${text}</a>`;
   const Uens = (s = "S") => `<i>U</i><sub>ens</sub>(<i>${s}</i>)`;
@@ -289,6 +305,11 @@
 
     // ================================================================ 1. introduction: the ODD, monitored but not decided, the problem, the idea and the question, the aim, the contributions
     { id: "sec-intro", type: "section", sec: "intro", dark: true, title: "Introduction", time: 10 },
+    { id: "v-intro", th: "When perception fails", type: "video", sec: "intro", time: 30,
+      title: "When the vehicle does not perceive enough",
+      notes: "Real cases. A robotaxi in Phoenix meets a flooded road: it goes back and forth, it does not know what to do. Another one, in Dallas, drives into the water. And in fog, the driving assistance hands control back to the driver, suddenly. In every case, the context reduced what the vehicle can perceive, and the system had no plan for it. This is the question of this thesis: how to keep deciding safely when the context degrades. Sources: The Weather Network and Storyful, 2026; Tesla Driver, YouTube, 2019.",
+      video: { src: V + "intro_visibility.mp4", parts: [[0.0, "A flooded road, the robotaxi does not know what to do"], [6.8, "It ends up in the water"], [14.4, "In fog, the assistance hands back control"]], end: 21.2 } },
+
 
     { id: "odd", cite: ["mercedes2019drivepilot", "sae2021taxonomy", "nhtsa2021odd"], th: "The ODD", sec: "intro", kicker: "Motivation · what is the ODD?", time: 75, steps: 2,
       title: "Where is an automated vehicle designed to operate?",
@@ -453,7 +474,7 @@
     { id: "v-mce", type: "video", sec: "c1", c: ["C1"], time: 60,
       title: "The Maneuver Capability Estimator (MCE)",
       notes: "Skill graphs per maneuver, evaluation in S_i, one skill lost (partial operability), a shared skill lost (MRM required), traceability back to the context.",
-      video: { src: A + "mce.mp4", parts: [[0.0, "Each maneuver relies on its own skill graph"], [12.5, "A maneuver is ensured when all its skills are fulfilled"], [21.0, "A change of context affects only the maneuvers that need the skill"], [32.5, "A shared skill is lost: every maneuver that needs it is lost"], [44.5, "Every loss is traced back to a change of context"]] } },
+      video: { src: A + "mce.mp4", parts: [[0.0, "Each maneuver relies on its own skill graph"], [12.5, "A maneuver is ensured when all its skills are fulfilled"], [21.0, "A change of context affects only the maneuvers that need the skill"], [32.5, "A shared skill is lost: every maneuver that needs it is lost"]], end: 44.5 } },
 
     { id: "lc-example", cite: ["CARDENAS2025162"], sec: "c1", c: ["C1"], kicker: "Practical case", time: 50,
       title: "Let's apply it to a practical case, the lane change",
@@ -478,21 +499,23 @@
       html: `<div class="row grow" style="gap:22px;align-items:stretch">
         <div class="card col" style="flex:1 1 0;gap:12px"><h4 style="margin:0">RSS, a measure of a safe distance ${R("shwartz2017RSS")}</h4>
           <p style="margin:0;font-size:25px">The rear vehicle never hits the front one, even if it <b>brakes until it stops</b></p>
-          <div class="eq" style="font-size:34px;text-align:center;margin:6px 0"><i>d</i><sub>min</sub><sup>RSS</sup> = [ <i>v<sub>r</sub> ρ</i> + ½ <i>a</i><sub>max</sub><i>ρ</i><sup>2</sup> + <span class="fr"><span>(<i>v<sub>r</sub></i> + <i>ρ a</i><sub>max</sub>)<sup>2</sup></span><span>2 <i>b</i><sub>min</sub></span></span> − <span class="fr"><span><i>v<sub>f</sub></i><sup>2</sup></span><span>2 <i>b</i><sub>max</sub></span></span> ]<sub>+</sub></div>
+          <div class="eq" style="font-size:32px;text-align:center;margin:6px 0"><i>d</i><sub>min</sub><sup>RSS</sup>(<i>v<sub>r</sub></i>&thinsp;, <i>v<sub>f</sub></i>&thinsp;) = [ <i>v<sub>r</sub> ρ</i> + ½ <i>a</i><sub>max</sub><i>ρ</i><sup>2</sup> + <span class="fr"><span>(<i>v<sub>r</sub></i> + <i>ρ a</i><sub>max</sub>)<sup>2</sup></span><span>2 <i>b</i><sub>min</sub></span></span> − <span class="fr"><span><i>v<sub>f</sub></i><sup>2</sup></span><span>2 <i>b</i><sub>max</sub></span></span> ]<sub>+</sub></div>
           <div class="lgd one"><span class="s"><i>v<sub>r</sub></i>, <i>v<sub>f</sub></i></span><span>speeds of the rear and front vehicles</span><span class="s"><i>ρ</i></span><span>response time of the rear vehicle</span><span class="s"><i>a</i><sub>max</sub></span><span>its maximum acceleration while responding</span><span class="s"><i>b</i><sub>min</sub></span><span>its minimum braking afterwards</span><span class="s"><i>b</i><sub>max</sub></span><span>maximum braking of the front vehicle</span><span class="s">[ · ]<sub>+</sub></span><span>never negative</span></div>
-          <p class="small" style="margin:auto 0 0;color:var(--bad)">A worst case, too restrictive to regulate or to change lane</p></div>
+          <div style="margin-top:auto">${rssFig(false)}</div>
+          <p class="small" style="margin:0;color:var(--bad)">A worst case, too restrictive to regulate or to change lane</p></div>
         <div class="card ok col" data-step="1" style="flex:1.1 1 0;gap:12px"><h4 style="margin:0">Our adaptation, the required range ${R("CARDENAS2025162")}</h4>
           <p style="margin:0;font-size:25px">The front vehicle <b>slows down</b>, then a <b>time gap</b> remains</p>
-          <div class="eq" style="font-size:28px;margin:6px 0"><i>d</i><sub>req</sub> = <span class="cases"><span><i>T</i><sub>IV</sub> <i>R v<sub>f</sub></i> + <i>d</i><sub>min</sub><sup>RSS</sup>(<i>v<sub>r</sub></i> − <i>R v<sub>f</sub></i>, (1 − <i>R</i>) <i>v<sub>f</sub></i>)<small>if <i>v<sub>r</sub></i> + <i>ρ a</i><sub>max</sub> ≥ <i>R v<sub>f</sub></i></small></span><span><i>T</i><sub>IV</sub> (<i>v<sub>r</sub></i> + <i>ρ a</i><sub>max</sub>)<small>otherwise</small></span></span></div>
-          <div class="lgd one"><span class="s"><i>R</i></span><span>fraction of its speed the front vehicle keeps</span><span class="s"><i>T</i><sub>IV</sub></span><span>time gap kept at the end</span></div>
-          <div class="card navy tight" data-step="2" style="margin-top:auto"><p style="margin:0;font-size:25px">The skill holds when the <b>available</b> perception range covers <i class="m">d</i><sub>req</sub> in zones A, B and C</p></div></div>
+          <div class="eq" style="font-size:28px;margin:6px 0"><i>d</i><sub>req</sub>(<i>v<sub>r</sub></i>&thinsp;, <i>v<sub>f</sub></i>&thinsp;) = <span class="cases"><span><i>T</i><sub>IV</sub> <i>R v<sub>f</sub></i> + <i>d</i><sub>min</sub><sup>RSS</sup>(<i>v<sub>r</sub></i> − <i>R v<sub>f</sub></i>&thinsp;, (1 − <i>R</i>) <i>v<sub>f</sub></i>&thinsp;)<small>if <i>v<sub>r</sub></i> + <i>ρ a</i><sub>max</sub> ≥ <i>R v<sub>f</sub></i></small></span><span><i>T</i><sub>IV</sub> (<i>v<sub>r</sub></i> + <i>ρ a</i><sub>max</sub>)<small>otherwise</small></span></span></div>
+          <div class="lgd one"><span class="s"><i>R</i></span><span>fraction of its speed the front vehicle keeps</span><span class="s"><i>T</i><sub>IV</sub></span><span>time gap kept at the end</span><span class="s"><i>d</i><sub>min</sub><sup>RSS</sup>(·,·)</span><span>RSS with speeds relative to <i>R v<sub>f</sub></i></span></div>
+          ${rssFig(true)}
+          <div class="card navy tight" data-step="2" style="margin-top:auto"><p style="margin:0;font-size:24px">The skill holds when the <b>available</b> perception range covers <i class="m">d</i><sub>req</sub> in zones A, B and C</p></div></div>
         </div>` },
 
     { id: "v-window", type: "video", sec: "c1", c: ["C1"], time: 45,
       title: "From the zones to the margin",
-      notes: "Three quick steps. (1) The lane change is ensured when the perception envelope covers the three zones A, B and C; their length comes from the RSS-based requirement. (2) The perception envelope is reduced: it can be rain, occlusions, a sensor failure. Zones A and B are no longer covered, the lane change is lost; Keep Lane, which only needs zone C, remains ensured at a lower speed. (3) Zoom on the operating point: it is ensured, but on the edge, m equal to 1. Slowing down moves it away from the boundary: the available range becomes larger than the required one by a factor m1, then m2. This is the strategic margin m, d_PE at least m times d_req of v_ego, set by the designer; the largest value is reached when stopped. There are other skills, not shown here. How fast, which maneuver and when: that is the decision, the next part.",
+      notes: "Three quick steps. (1) The lane change is ensured when the perception envelope covers the three zones A, B and C; their length comes from the RSS-based requirement. (2) The perception envelope is reduced by the context, for example rain or fog. Zones A and B are no longer covered, the lane change is lost; Keep Lane, which only needs zone C, remains ensured at a lower speed. (3) Zoom on the operating point: it is ensured, but on the edge, m equal to 1. Slowing down moves it away from the boundary: the available range becomes larger than the required one by a factor m1, then m2. This is the strategic margin m, d_PE at least m times d_req of v_ego, set by the designer; the largest value is reached when stopped. There are other skills, not shown here. How fast, which maneuver and when: that is the decision, the next part.",
       backups: ["smargin"],
-      video: { src: A + "window_short.mp4?v=2", parts: [[0.0, "Three zones must be covered"], [5.0, "Less perception, fewer ensured maneuvers"], [10.5, "Ensured, but how far from the boundary?"]], end: 18.0 } },
+      video: { src: A + "window_short.mp4?v=3", parts: [[0.0, "Three zones must be covered"], [5.0, "Less perception, fewer ensured maneuvers"], [10.5, "Ensured, but how far from the boundary?"]], end: 18.0 } },
 
     { id: "bridge-c1", type: "bridge", sec: "c1", dark: true, kicker: "Limitation", time: 30,
       title: "Ensured now, but what about the states the decision leads to?",
