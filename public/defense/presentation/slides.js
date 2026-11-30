@@ -297,7 +297,7 @@ const archFinal = (over = "") => { const n = ++archN; return ARCH
       notes: "Good morning. Thank you to the members of the jury for being here, and in particular to the two reviewers. This thesis was carried out under a CIFRE agreement between Heudiasyc at UTC and Ampère, Renault Group. Its question: how can a vehicle keep taking correct decisions while its operating conditions change.",
       html: `<div class="ttl"><div class="left"><div class="main"><div class="lbl">Doctoral thesis defense</div>
         <h1>Fail-operational decision-making for intelligent vehicles</h1><div class="rule"></div>
-        <div class="author">Rhandy Cardenas</div>
+        <div class="author">Rhandy Pablo Cardenas Curo</div>
         <div class="aff">Heudiasyc, UMR CNRS 7253 · Université de technologie de Compiègne<br>Renault Group, Ampère</div>
         <div class="date">1 December 2026 · Centre d’innovation, Compiègne</div></div>
         <div class="logos"><img class="hds" src="${F}logo_heudiasyc.png" alt="Heudiasyc"><img class="utc" src="${F}logo_utc.png" alt="Université de technologie de Compiègne"><img class="cnrs" src="${F}logo_cnrs.png" alt="CNRS"><img class="rg" src="${F}logo_renault.png" alt="Renault Group"></div></div>
@@ -1366,7 +1366,7 @@ const archFinal = (over = "") => { const n = ++archN; return ARCH
     `<a data-go="${b.id}"><b>A${j + 1}</b><span>${b.title}</span></a>`).join("")}</div></div>`;
 
   window.TALK = {
-    footer: "Rhandy Cardenas  ·  Fail-operational decision-making for intelligent vehicles",
+    footer: "Rhandy Pablo Cardenas Curo  ·  Fail-operational decision-making for intelligent vehicles",
     sections, slides, backups, bib: BIB, bibnum: NUM, refpage,
   };
 })();
