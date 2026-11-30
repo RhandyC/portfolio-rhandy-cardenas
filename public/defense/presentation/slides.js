@@ -643,11 +643,11 @@ const archFinal = (over = "") => { const n = ++archN; return ARCH
 
     { id: "setup", cite: ["renault2022cta", "ipgCarMaker"], sec: "c2", c: ["C4"], kicker: "Experimental platform", time: 50,
       title: "The same planner, from simulation to a real prototype",
-      notes: "Three loops that progressively replace simulated elements by real ones: software-in-the-loop, everything simulated in IPG CarMaker; vehicle-in-the-loop, a real vehicle on a test track with virtual traffic; and the real vehicle. The results that follow come from the software-in-the-loop, except the overtaking and the fog on the prototype, which are vehicle-in-the-loop. In both, ODD-aptive runs unchanged. The prototype is a Mégane E-Tech; it cannot be shown for confidentiality reasons, so this is a reference image of the model. The tests ran on the CTA2 track of the Centre Technique d'Aubevoye, Renault Group, in Normandy.",
+      notes: "Two loops: software-in-the-loop, everything simulated in IPG CarMaker; and vehicle-in-the-loop, a real vehicle on a test track with virtual traffic. The results that follow come from the software-in-the-loop, except the overtaking and the fog on the prototype, which are vehicle-in-the-loop. In both, ODD-aptive runs unchanged. The prototype is a Mégane E-Tech; it cannot be shown for confidentiality reasons, so this is a reference image of the model. The tests ran on the CTA2 track of the Centre Technique d'Aubevoye, Renault Group, in Normandy.",
       html: `<div class="row grow">
         <div class="card col" style="flex:1.05 1 0;gap:14px">${fig("v_cycle.png", "Validation loops")}
-          <div class="row" style="gap:10px;flex-wrap:wrap;justify-content:center">
-            <span class="pill line"><b>SIL</b> · software-in-the-loop</span><span class="pill line"><b>VIL</b> · vehicle-in-the-loop</span><span class="pill line">Real vehicle</span></div></div>
+          <div class="row" style="gap:22px;justify-content:center">
+            <span class="pill line" style="font-size:26px;padding:8px 20px;border-color:#22a04b;color:#22a04b"><b>SIL</b> · software-in-the-loop</span><span class="pill line" style="font-size:26px;padding:8px 20px;border-color:#1aa3dd;color:#1688bb"><b>VIL</b> · vehicle-in-the-loop</span></div></div>
         <div class="col" style="flex:1 1 0;gap:16px">
           <div class="card tight col" style="flex:1.15 1 0;gap:8px;min-height:0"><div style="flex:1;min-height:0;display:flex;justify-content:center"><img src="${F}cta_test_track.png" alt="Aerial view of the Centre Technique d'Aubevoye" style="height:100%;max-width:100%;object-fit:contain;border-radius:10px"></div>
             <p class="xs mute" style="margin:0;text-align:center">CTA test track, Aubevoye ${R("renault2022cta")}</p></div>
