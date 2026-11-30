@@ -517,14 +517,14 @@
       backups: ["smargin"],
       video: { src: A + "window_short.mp4?v=3", parts: [[0.0, "Three zones must be covered"], [5.0, "Less perception, fewer ensured maneuvers"], [10.5, "Ensured, but how far from the boundary?"]], end: 18.0 } },
 
-    { id: "bridge-c1", type: "bridge", sec: "c1", dark: true, kicker: "Limitation", time: 30,
-      title: "Ensured now, but what about the states the decision leads to?",
-      notes: "The MCE answers a question about one state. A decision is a sequence: a maneuver ensured now can lead to a state where nothing is ensured, as in the problem shown at the start. This is the second contribution.",
-      html: `<div class="bridge"><div class="k">Limitation of the assessment alone</div>
-        <div class="q">Ensured now, but what about the states the decision leads to?</div>
-        <ul class="chk"><li class="y">The MCE tells which maneuvers are ensured, in any state</li>
-          <li class="n">Ensured now can lead to no fallback later, ${go("v-problem-a", "as in the problem")}</li></ul>
-        <a class="next" data-go="sec-c2" href="#/sec-c2"><span class="cbadge solid">ODD-MDP</span> Which sequence of ensured maneuvers to choose? →</a></div>` },
+    { id: "lc-recap", sec: "c1", c: ["C1"], kicker: "Recap", time: 25, steps: 2,
+      title: "Every skill holds, the lane change is ensured",
+      notes: "A short recap. We have just seen one Sense skill of the lane change, the vehicles in zones A, B and C. (1) The other skills, the lane markings, the prediction, the interaction, are evaluated the same way, each with its own condition. (2) When all of them hold, the lane change is ensured. If one fails, it is not. Now, which maneuver to choose, and when: the ODD-MDP.",
+      html: `<div class="row grow" style="gap:40px;align-items:center">
+        <div class="col grow" style="gap:14px;justify-content:center"><div class="card tight lcsk skr"><span class="pill">Sense</span><span><b>Vehicles</b> in zones A, B and C</span> <span class="pill amber nx">just seen</span><span class="ck">✓</span></div><div class="card tight lcsk skr"><span class="pill">Sense</span><span><b>Lane markings</b> of the target lane</span><span class="ck" data-step="1">✓</span></div><div class="card tight lcsk skr"><span class="pill">Think</span><span><b>Prediction</b> of every vehicle</span><span class="ck" data-step="1">✓</span></div><div class="card tight lcsk skr"><span class="pill">Think</span><span><b>Interaction</b> in fluid traffic</span><span class="ck" data-step="1">✓</span></div><div class="card tight lcsk skr"><span class="pill">Act</span><span>Assumed fulfilled</span><span class="ck" data-step="1">✓</span></div></div>
+        <div class="skar" data-step="2">⇒</div>
+        <div class="card ok skres" data-step="2"><span class="ck big">✓</span><b>Lane change</b><span>ensured</span></div>
+        </div>` },
 
     // ================================================================ 4. C2 · choice: ODD-constrained MDP
     { id: "sec-c2", type: "section", sec: "c2", dark: true, title: "ODD-MDP", time: 10 },
