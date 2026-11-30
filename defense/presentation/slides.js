@@ -759,27 +759,30 @@
       notes: "A practical case, in simulation. The vehicle estimates the intention of the others: the arrow shows it. Use case 1, a cut-in: the car behind the truck is about to cut in, but has not moved yet. Some particles hold the cut-in; the planner evaluates each future with its consequences, and changes lane before the car does. Use case 2, a vehicle entering the highway: the ego vehicle leaves room for it.",
       video: { src: V + "intentions_sim.mp4", parts: [[0.0, "A cut-in, and a vehicle entering the highway"]] } },
 
-    { id: "r-forecast", sec: "c3", c: ["C3", "C4"], kicker: "Example · uncertain fog forecast", time: 50,
-      title: "Despite forecast errors, the ODD-POMDP passes the fog in 19 of 20 runs",
-      notes: "The fog starts up to 150 m before or after the announced point. When it is denser than announced, the ODD-MDP arrives too fast and loses Keep Lane. The ODD-POMDP slows down progressively and passes every dense case. The cost is one precautionary MRM in a lighter fog.",
+    { id: "r-forecast", sec: "c3", c: ["C3", "C4"], kicker: "Example · wrong fog forecast", time: 60,
+      title: "With a wrong forecast, the ODD-POMDP passes the fog in 93 of 100 runs",
+      notes: "The real fog starts earlier, or is denser, than the electronic horizon announced. 100 runs per planner, same seeds. The ODD-MDP trusts the forecast: it arrives too fast in half of the runs, loses Keep Lane and ends with an MRM, so it drives through the fog in 47 runs. The ODD-POMDP keeps several hypotheses on the fog: it is at a safe speed at the fog entry in every run, and passes in 93. No collision for either planner, and similar gaps and braking. The price of this caution is time: 13.7 seconds lost against an ideal driver, instead of 10.4. Ideal driver: always at the top speed the real visibility allows. Brackets give the worst run.",
       backups: ["b-conf"],
-      html: `<div class="row grow">
-        <div class="col grow">
-          <table class="tbl"><tr><th>Real fog</th><th>Planner</th><th class="c">Passed</th><th class="c">MRM</th></tr>
-            <tr><td rowspan="2"><b>All 20 seeds</b></td><td>ODD-MDP</td><td class="c">10</td><td class="c">10</td></tr>
-            <tr class="hl"><td>ODD-POMDP</td><td class="c"><b>19</b></td><td class="c">1</td></tr>
-            <tr class="sep"><td rowspan="2"><b>Denser (11)</b></td><td>ODD-MDP</td><td class="c">1</td><td class="c">10</td></tr>
-            <tr class="hl"><td>ODD-POMDP</td><td class="c"><b>11</b></td><td class="c">0</td></tr>
-            <tr class="sep"><td rowspan="2"><b>Lighter (9)</b></td><td>ODD-MDP</td><td class="c">9</td><td class="c">0</td></tr>
-            <tr class="hl"><td>ODD-POMDP</td><td class="c">8</td><td class="c">1</td></tr></table>
-          <div class="g2">
-            <div class="card tight stat"><span class="v bad" style="font-size:40px">+27.5 km/h</span><span class="l">ODD-MDP, largest excess over the admissible speed</span></div>
-            <div class="card tight stat"><span class="v ok" style="font-size:40px">0 runs</span><span class="l">ODD-POMDP above the admissible speed · no collision</span></div>
+      html: `<p style="margin:0;font-size:27px">Real fog earlier or denser than announced · 100 runs per planner</p>
+        <div class="row grow" style="align-items:center">
+        <div class="card col" style="flex:0.8 1 0;justify-content:center;gap:26px"><h4 style="margin:0">Outcome of the 100 runs</h4>
+          <div class="sbars">
+            <div class="sb"><b>ODD-MDP</b><div class="sbt"><span class="pass" style="flex:47">47</span><span class="mrm" style="flex:53">53</span></div></div>
+            <div class="sb hl"><b>ODD-POMDP</b><div class="sbt"><span class="pass" style="flex:93">93</span><span class="mrm" style="flex:7">7</span></div></div>
           </div>
-        </div>
-        <div class="card col" style="flex:0.95 1 0">${fig("forecast_run.png", "Seed 8: real fog after the announced point")}
-          <p class="xs mute">Seed 8, fog later and denser than announced<br>ODD-POMDP enters at 73 km/h · ODD-MDP at 92 km/h, then MRM</p></div>
-        </div>` },
+          <div class="sleg"><span><i class="pass"></i>Through the fog</span><span><i class="mrm"></i>Stops (MRM)</span></div></div>
+        <div class="col" style="flex:1.2 1 0;gap:10px">
+          <table class="tbl"><tr><th>Mean <span class="mute" style="font-weight:400">[worst run]</span></th><th class="c">ODD-MDP</th><th class="c">ODD-POMDP</th></tr>
+            <tr class="hl"><td><b>Drives through the fog</b></td><td class="c">47 % <span class="xs mute">(37–57)</span></td><td class="c"><b style="color:var(--ok)">93 %</b> <span class="xs mute">(86–97)</span></td></tr>
+            <tr><td>Safe speed at fog entry</td><td class="c">50 %</td><td class="c"><b style="color:var(--ok)">100 %</b></td></tr>
+            <tr><td>Time lost vs. an ideal driver</td><td class="c">10.4 [17.4] s</td><td class="c">13.7 [22.3] s</td></tr>
+            <tr><td>Collisions</td><td class="c">0</td><td class="c">0</td></tr>
+            <tr><td>Minimum time to collision</td><td class="c">23.0 [9.6] s</td><td class="c">31.3 [8.8] s</td></tr>
+            <tr><td>Shortest time gap</td><td class="c">1.45 [0.62] s</td><td class="c">1.47 [0.71] s</td></tr>
+            <tr><td>Hardest braking</td><td class="c">1.8 [6.0] m/s²</td><td class="c">2.0 [6.0] m/s²</td></tr></table>
+          <p class="xs mute" style="margin:0">(·) 95 % interval · ideal driver: top speed the real visibility allows · same seeds for both planners</p>
+          <div class="card ok" style="margin-top:8px"><h3 style="margin:0">Reasoning on a belief doubles the passes, for about 3 s more</h3></div>
+        </div></div>` },
 
     { id: "sec-concl", type: "section", sec: "concl", dark: true, title: "Conclusion and perspectives", time: 10 },
 
@@ -1067,8 +1070,8 @@
           <tr class="sep"><td><b>Highway exit</b></td><td>Exits taken</td><td>ODD-aptive</td><td class="c">100 / 100</td><td class="c">96 – 100 %</td></tr>
           <tr class="sep"><td rowspan="2"><b>Noisy perception</b></td><td rowspan="2">Right lane and operable</td><td>ODD-MDP</td><td class="c">85 / 100</td><td class="c">76 – 91 %</td></tr>
           <tr class="hl"><td>ODD-POMDP</td><td class="c">94 / 100</td><td class="c">87 – 98 %</td></tr>
-          <tr class="sep"><td rowspan="2"><b>Forecast errors</b></td><td rowspan="2">Fog passed</td><td>ODD-MDP</td><td class="c">10 / 20</td><td class="c">27 – 73 %</td></tr>
-          <tr class="hl"><td>ODD-POMDP</td><td class="c">19 / 20</td><td class="c">75 – 100 %</td></tr></table>
+          <tr class="sep"><td rowspan="2"><b>Wrong fog forecast</b></td><td rowspan="2">Fog passed</td><td>ODD-MDP</td><td class="c">47 / 100</td><td class="c">37 – 57 %</td></tr>
+          <tr class="hl"><td>ODD-POMDP</td><td class="c">93 / 100</td><td class="c">86 – 97 %</td></tr></table>
         <p class="small mute" style="margin:0">Exact Clopper–Pearson intervals. Both planners run on the same seeds, so a paired test would be sharper.</p>` },
 
     { id: "b-takeover", cite: ["kuehn2017takeover", "sae2021taxonomy"], sec: "backup", kicker: "Appendix", title: "Driver takeover and automation levels",

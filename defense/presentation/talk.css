@@ -1012,3 +1012,12 @@ ol.nums.concl li span { font-size: 28px; color: var(--mute); font-weight: 600; m
 .mth.m4 .mres { text-align: center; font-size: 24px; font-weight: 700; border-radius: 12px; padding: 8px 12px; }
 .mth.m4 .mres.ok { grid-column: 2; color: var(--ok); background: rgba(46,160,90,0.10); }
 .mth.m4 .mres.bad { grid-column: 3 / 5; color: var(--bad); background: rgba(200,50,50,0.08); }
+/* stacked outcome bars */
+.sbars { display: flex; flex-direction: column; gap: 30px; }
+.sb { display: grid; grid-template-columns: 190px 1fr; align-items: center; gap: 16px; }
+.sb > b { font-size: 26px; color: var(--navy); text-align: right; }
+.sbt { display: flex; height: 92px; gap: 3px; border-radius: 10px; overflow: hidden; }
+.sbt span { display: flex; align-items: center; justify-content: center; color: #fff; font-size: 34px; font-weight: 800; min-width: 0; }
+.sbt .pass, .sleg i.pass { background: var(--ok); } .sbt .mrm, .sleg i.mrm { background: var(--deg); }
+.sleg { display: flex; gap: 28px; justify-content: center; font-size: 22px; }
+.sleg i { display: inline-block; width: 22px; height: 22px; border-radius: 4px; margin-right: 8px; vertical-align: -3px; }
