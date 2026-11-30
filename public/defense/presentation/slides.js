@@ -771,9 +771,9 @@ const archFinal = (over = "") => { const n = ++archN; return ARCH
 
     { id: "sec-concl", type: "section", sec: "concl", dark: true, title: "Conclusion and perspectives", time: 10 },
 
-    { id: "evidence", sec: "concl", kicker: "Conclusion", time: 75,
+    { id: "evidence", sec: "concl", kicker: "Conclusion", time: 90, steps: 1,
       title: "Contributions of this thesis",
-      notes: "To conclude, the contributions of this thesis. First, the ODD-aptive architecture, a tactical decision-making framework for fail-operational vehicles, built on one principle: capability precedes choice. Second, the Maneuver Capability Estimator: a definition of the decisional capability of a maneuver, assessed with Sense, Think and Act skills, in the current state and in the predicted ones. Third, the ODD-constrained MDP, where only ensured maneuvers are considered, with a reward function oriented to operability, keeping margins and a fallback within reach. Fourth, its extension to partial observability, the ODD-constrained POMDP, solved online with an ODD-constrained POMCP: an action is ensured for a share tau of the particles. Fifth, a validation methodology, with the scenarios of reduced visibility, highway exit and forecast errors, in simulation and on a prototype vehicle in the loop.",
+      notes: "To conclude, the contributions of this thesis. First, the ODD-aptive architecture, a tactical decision-making framework for fail-operational vehicles, built on one principle: capability precedes choice. Second, the Maneuver Capability Estimator: a definition of the decisional capability of a maneuver, assessed with Sense, Think and Act skills, in the current state and in the predicted ones. Third, the ODD-constrained MDP, where only ensured maneuvers are considered, with a reward function oriented to operability, keeping margins and a fallback within reach. Fourth, its extension to partial observability, the ODD-constrained POMDP, solved online with an ODD-constrained POMCP: an action is ensured for a share tau of the particles. Fifth, a validation methodology, with the scenarios of reduced visibility, highway exit and forecast errors, in simulation and on a prototype vehicle in the loop. (1) Three figures to close, over the whole simulation campaign. 96 percent of the runs stay operable, without MRM or ODD exit, against 62 percent for a planner that looks one step ahead, over three scenarios of 100 runs; in the fog cases alone, 95 against 43 percent, and 11 percent for a classical IDM plus MOBIL driver. No collision in 1200 runs. And the MCE filter pays off where it matters: outside the degradation it prunes almost nothing, but inside the fog about two thirds fewer states are built at each decision.",
       html: `<ul class="chk grow">
           <li>Proposition of the <b>ODD-aptive architecture</b> for fail-operational tactical decision-making,</li>
           <li>Proposition of the <b>Maneuver Capability Estimator (MCE)</b>,
@@ -784,7 +784,12 @@ const archFinal = (over = "") => { const n = ++archN; return ARCH
           <li>Proposition of a <b>validation methodology</b> for ODD-aptive decision-making,
             <ul><li>simulation scenarios: reduced visibility, highway exit, uncertain forecast,</li>
               <li>experimentation on a prototype vehicle, in the loop.</li></ul></li>
-        </ul>` },
+        </ul>
+        <div class="g3 headl" data-step="1" style="gap:20px">
+          <div class="card tight stat"><span class="v ok" style="font-size:46px">96 % <span style="font-size:26px;color:var(--mute)">vs 62 %</span></span><span class="l">runs that stay operable, ODD-aptive against a one-step planner, 300 runs</span></div>
+          <div class="card tight stat"><span class="v" style="font-size:46px">0</span><span class="l">collisions in 1200 runs</span></div>
+          <div class="card tight stat"><span class="v ok" style="font-size:46px">≈ 2/3</span><span class="l">fewer states explored inside the fog, thanks to the MCE</span></div>
+        </div>` },
 
     { id: "perspectives", cite: ["kuhn2021introspective", "rabiee2023introspective", "alshiekh2018shielding", "krasowski2020safe", "kuehn2017takeover", "krajewski2018highd"], sec: "concl", kicker: "Perspectives", time: 60,
       title: "Perspectives",
