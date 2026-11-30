@@ -666,14 +666,14 @@ const archFinal = (over = "") => { const n = ++archN; return ARCH
 
     { id: "v-vil", type: "video", scrub: true, sec: "c2", c: ["C4"], time: 95,
       title: "Long-term overtaking on the prototype vehicle",
-      notes: "A real vehicle executing the decisions, with virtual traffic. Multiple overtaking: two cars and a truck close to each other. A planner that looks only at the next maneuver would return to the right lane after each vehicle. The long-term plan sees that a return would be followed shortly by a new lane change, so the vehicle keeps the left lane and passes the whole group in one sequence, then returns.",
-      video: { src: V + "vil_multi.mp4", parts: [[0.0, "Multiple overtaking, one sequence past the whole group"]] } },
+      notes: "A real vehicle executing the decisions, with virtual traffic. A long-term policy, a sequence of maneuvers, makes the overtaking more efficient. Multiple overtaking: two cars and a truck close to each other. A planner that looks only at the next maneuver would return to the right lane after each vehicle. The long-term plan sees that a return would be followed shortly by a new lane change, so the vehicle keeps the left lane and passes the whole group in one sequence, then returns.",
+      video: { src: V + "vil_multi.mp4?v=2", parts: [[0.0, "Multiple overtaking, one sequence past the whole group"]] } },
 
     { id: "v-vil-fog", type: "video", scrub: true, sec: "c2", c: ["C2", "C4"], time: 85,
       title: "Anticipating fog on the prototype vehicle",
       notes: "The same anticipation, now on the real prototype on the CTA2 track, with a virtual fog zone. The electronic horizon announces the fog; the question is when to slow down. ODD-aptive adapts before reaching the fog, while the lane change is still ensured, instead of reacting at the boundary. The message is qualitative: the decision anticipates the loss of capability on a real vehicle.",
       // v3, without pauses: one part; the presenter pauses it (K or the scene bar) where wanted
-      video: { src: V + "vil_fog.mp4?v=3", parts: [[20.0, "Anticipating fog on the prototype vehicle"]] } },
+      video: { src: V + "vil_fog.mp4?v=4", parts: [[20.0, "Anticipating fog on the prototype vehicle"]] } },
 
     { id: "fog-a", sec: "c2", c: ["C2", "C4"], kicker: "Scenario 1: reduced visibility · configuration A", time: 60,
       title: "With four steps, no MRM before the fog in 100 of 100 runs",
