@@ -786,17 +786,20 @@
 
     { id: "sec-concl", type: "section", sec: "concl", dark: true, title: "Conclusion and perspectives", time: 10 },
 
-    { id: "evidence", sec: "concl", kicker: "Conclusion", time: 75, steps: 1,
-      title: "From monitoring the ODD to deciding with the vehicle's capability",
-      notes: "The problem. The ODD is defined, but the context keeps evolving, and monitoring only reacts: a sequence of decisions, each one valid, can lead the vehicle to a state where no fallback remains. (1) What this work achieved. First, assessing what the vehicle is capable of doing, with the Maneuver Capability Estimator and its Sense, Think and Act skills, in the current state and in the predicted ones. Second, bringing this capability into the decision, with a model-based approach, the ODD-MDP: only ensured maneuvers are considered, and the reward keeps margins and a fallback within reach. Third, the same principle under uncertainty, with the ODD-POMDP: an action is ensured for a share tau of the particles. And this was validated in simulation and on a prototype vehicle, in the loop.",
-      html: `<div class="card bad col" style="gap:8px;padding:26px 40px"><span class="xs" style="letter-spacing:.08em;text-transform:uppercase;color:var(--mute);font-weight:700">The problem</span>
-          <p style="margin:0;font-size:30px">The ODD is defined, but monitoring only <b>reacts</b>, a sequence of valid decisions can leave <b>no fallback</b></p></div>
-        <ol class="nums concl grow" data-step="1">
-          <li><b>Assess what the vehicle can do</b><span>the Maneuver Capability Estimator, with Sense, Think and Act skills</span></li>
-          <li><b>Bring it into the decision</b><span>a model-based ODD-MDP, only ensured maneuvers, a fallback within reach</span></li>
-          <li><b>Under uncertainty</b><span>the ODD-POMDP, ensured for a share <i class="m">τ</i> of the particles</span></li>
-          <li><b>Validated</b><span>in simulation and on a prototype vehicle</span></li>
-        </ol>` },
+    { id: "evidence", sec: "concl", kicker: "Conclusion", time: 75,
+      title: "Contributions of this thesis",
+      notes: "To conclude, the contributions of this thesis. First, the ODD-aptive architecture, a tactical decision-making framework for fail-operational vehicles, built on one principle: capability precedes choice. Second, the Maneuver Capability Estimator: a definition of the decisional capability of a maneuver, assessed with Sense, Think and Act skills, in the current state and in the predicted ones. Third, the ODD-constrained MDP, where only ensured maneuvers are considered, with a reward function oriented to operability, keeping margins and a fallback within reach. Fourth, its extension to partial observability, the ODD-constrained POMDP, solved online with an ODD-constrained POMCP: an action is ensured for a share tau of the particles. Fifth, a validation methodology, with the scenarios of reduced visibility, highway exit and forecast errors, in simulation and on a prototype vehicle in the loop.",
+      html: `<ul class="chk grow">
+          <li>Proposition of the <b>ODD-aptive architecture</b> for fail-operational tactical decision-making,</li>
+          <li>Proposition of the <b>Maneuver Capability Estimator (MCE)</b>,
+            <ul><li>definition of the decisional capability of a maneuver,</li>
+              <li>assessment through Sense, Think and Act skills, in current and predicted states,</li></ul></li>
+          <li>Formulation of the <b>ODD-constrained MDP</b>, with an operability-oriented reward function,</li>
+          <li>Extension to partial observability with the <b>ODD-constrained POMDP</b>, solved online,</li>
+          <li>Proposition of a <b>validation methodology</b> for ODD-aptive decision-making,
+            <ul><li>simulation scenarios: reduced visibility, highway exit, uncertain forecast,</li>
+              <li>experimentation on a prototype vehicle, in the loop.</li></ul></li>
+        </ul>` },
 
     { id: "perspectives", sec: "concl", kicker: "Perspectives", time: 50,
       title: "Perspectives",
