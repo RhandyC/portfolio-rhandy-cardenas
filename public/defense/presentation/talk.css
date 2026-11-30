@@ -794,7 +794,7 @@ cite.cref:hover { opacity: 1; text-decoration: underline; text-underline-offset:
 .tpair figcaption { font-size: 19px; color: var(--mute); text-align: center; }
 .tpair .tpa { font-size: 46px; font-weight: 700; color: var(--navy); }
 .tprow { display: flex; align-items: flex-start; gap: 14px; font-size: 22px; line-height: 1.35; }
-.tprow .pill { flex: none; min-width: 84px; justify-content: center; font-size: 18px; }
+.tprow .pill { flex: none; min-width: 112px; justify-content: center; font-size: 18px; }
 .cpch { display: flex; flex-direction: column; align-items: center; gap: 4px; color: var(--navy); text-align: center; }
 .cpch span { font-size: 24px; font-weight: 500; color: var(--mute); }
 .cpch b { font-size: 40px; font-weight: 800; }
