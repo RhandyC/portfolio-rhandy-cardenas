@@ -338,7 +338,7 @@ const archFinal = (over = "") => { const n = ++archN; return ARCH
             </div><p class="xs mute" style="margin:10px 0 0">NHTSA ${R("nhtsa2021odd")}</p></div>
         </div></div>` },
 
-    { id: "context", cite: ["cardenas2025context_aware", "charmet2024monitoring", "nhtsa2021odd"], th: "Monitored, not decided", sec: "intro", kicker: "Motivation · how the ODD is used today", time: 75, steps: 4,
+    { id: "context", cite: ["cardenas2025context_aware", "charmet2024monitoring"], th: "Monitored, not decided", sec: "intro", kicker: "Motivation · how the ODD is used today", time: 75, steps: 4,
       title: "The ODD is defined, but the context keeps evolving",
       notes: "Now the ODD is defined, even if it is a demanding task. The difficulty is that the context does not stay fixed. Along one route, the context keeps changing: a highway exit, road works, missing lane markings, a tunnel, a traffic jam, a curve, rain expected ahead. The ODD, fixed by design, does not change. What changes is the operational domain, OD, the current conditions; staying in the ODD means keeping the OD inside it, now and on the route ahead. (1) Today, the ODD is mostly monitored, for instance by estimating the time before leaving it, with isolated condition checks and margins, but it rarely enters the decision process itself: decisions are taken without checking that the vehicle will be able to manage them, and the limit is noticed once it is crossed, with an abrupt deactivation, an emergency stop or, for a fleet, a suspended service. (2) What is needed is to anticipate the fallback strategies, before the context degrades. (3) Two fallback strategies exist: a minimal risk maneuver, where the system itself stops the vehicle, in its lane or on the hard shoulder; or a takeover, where the human retakes control. (4) This work ensures the first one: a minimal risk maneuver kept reachable along the route.",
       html: `<div class="row grow" style="gap:24px">
@@ -346,10 +346,10 @@ const archFinal = (over = "") => { const n = ++archN; return ARCH
         <div class="col grow" style="justify-content:center;gap:16px;min-width:0">
           <div class="card accent tight"><h3 style="margin:0">Context evolves during the whole itinerary</h3></div>
           <div class="card bad tight" data-step="1"><h3 style="margin:0">Today: Monitor, then react ${R("charmet2024monitoring")}</h3></div>
-          <div class="card ok tight fbneed" data-step="2"><h3 style="margin:0">Needed: Anticipate the fallback strategies ${R("nhtsa2021odd")}</h3></div>
+          <div class="card ok tight fbneed" data-step="2"><h3 style="margin:0">Needed: Anticipate the fallback strategies</h3></div>
           <div class="fbs" data-step="3">
-            <div class="fbo mrm" data-dim="4"><span class="fba">⬇</span><div class="fbv"><video src="${V}fb_mrm.mp4" autoplay muted loop playsinline></video><span class="fbsrc">Source: Lexus, Emergency Driving Stop System</span></div><p><b>Minimal risk maneuver</b>, stop in the lane or on the hard shoulder</p><span class="pill ok fbp">Ensured in this work</span></div>
-            <div class="fbo tko" data-dim="4"><span class="fba">⬇</span><div class="fbv"><video src="${V}fb_takeover.mp4" autoplay muted loop playsinline></video><span class="fbsrc">Source: Mercedes-Benz DRIVE PILOT, Planet Car News</span></div><p><b>Takeover</b>, the human retakes control</p></div>
+            <div class="fbo mrm" data-dim="4"><span class="fba">⬇</span><div class="fbv"><video src="${V}fb_mrm_anim.mp4" autoplay muted loop playsinline></video></div><p><b>Minimal risk maneuver</b></p><span class="pill ok fbp">Considered in this work</span></div>
+            <div class="fbo tko" data-dim="4"><span class="fba">⬇</span><div class="fbv"><video src="${V}fb_takeover_anim.mp4" autoplay muted loop playsinline></video></div><p><b>Takeover</b></p></div>
           </div>
         </div></div>` },
 
