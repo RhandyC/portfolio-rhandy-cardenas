@@ -404,18 +404,18 @@ const archFinal = (over = "") => { const n = ++archN; return ARCH
           <div class="card tight"><h3 style="margin:0;color:var(--mute)">Operational · the control</h3></div>
         </div></div>` },
 
-    { id: "methods", cite: ["olsson2016BT", "Hwang2022RLhsm", "kamrani2020applying", "hubmann2018uncertainty", "chen2025intention", "reschka2015ability", "bussemaker2014SensingRF", "colwell_automated_2018", "pior2020behaviorbased"], sec: "sota", kicker: "State of the art · decision and capability", time: 90, steps: 2,
+    { id: "methods", cite: ["olsson2016BT", "Hwang2022RLhsm", "hubmann2018uncertainty", "reschka2015ability", "colwell_automated_2018"], sec: "sota", kicker: "State of the art · decision and capability", time: 90, steps: 3,
       title: "How do vehicles decide, and know what they can do?",
-      notes: "Two questions, two examples each. How the vehicle decides: rule-based, with behavior trees or state machines, explicit but limited to the encoded cases; probabilistic, with MDPs and POMDPs, which plan over a horizon under uncertainty. How it knows what it can do: ability and skill graphs, or the perception coverage a maneuver requires; and restricted domains, where a lost capability removes maneuvers, or functions are checked against the ODD before arbitration. (1) We need a long-term and modular decision, so we take the probabilistic family. (2) But capability is assessed in the current state only, one condition at a time, and it is not inside the decision model. This is what our contributions address. A learning-based family exists too; why we do not use it is in the appendix.",
+      notes: "First, how the vehicle decides. Rule-based approaches, behavior trees or state machines like this one for a highway merge, are explicit but limited to the cases that were encoded. Probabilistic approaches, MDPs and POMDPs, plan over a horizon and represent the uncertainty, here the unknown intentions at an intersection. (1) Second, how the vehicle knows what it can do. Ability and skill graphs decompose a behavior into skills with a level of performance. The restricted operational domain removes the maneuvers that a lost capability no longer supports. (2) What we take for a fail-operational decision. From the probabilistic family: a long-term, model-based decision that is aware of uncertainty. (3) From the capability side: a modular representation, built bottom-up, skill by skill, so it can be extended. A learning-based family exists too; why we do not use it is in the appendix.",
       backups: ["b-learning"],
-      html: `<div class="mth m4 grow">
-          <div class="mh d">How it decides</div><div class="mh c">How it knows its capability</div>
-          ${[["Rule-based", "", [["sota_rule_bt.png", "Behavior tree", R("olsson2016BT")], ["sota_rule_fsm.png", "State machine", R("Hwang2022RLhsm")]]],
-             ["Probabilistic", ' data-dim="1"', [["sota_prob_mdp.jpg", "MDP", R("kamrani2020applying")], ["sota_prob_pomdp.png", "POMDP", R("hubmann2018uncertainty", "chen2025intention")]]],
-             ["Ability and skills", ' data-dim="2"', [["rw_ability_graph.png", "Ability graph", R("reschka2015ability")], ["sota_cap_coverage.png", "Required coverage", R("bussemaker2014SensingRF")]]],
-             ["Restricted domain", ' data-dim="2"', [["rw_rod.png", "Restricted domain", R("colwell_automated_2018")], ["rw_arbitration_graph.png", "Functions vs ODD", R("pior2020behaviorbased")]]]]
-            .map(([k, d, ex]) => `<div class="mcol${d.includes('"2"') ? " capc" : ""}"${d}><h4>${k}</h4>${ex.map(([f, t, r]) => `<div class="card tight col"><div class="mimg"><img src="${F}${f}" alt="${k}: ${t}"></div><p>${t} ${r}</p></div>`).join("")}</div>`).join("")}
-          <div class="mres ok" data-step="1">✓ Long-term and modular</div><div class="mres bad" data-step="2">✗ Current state only, outside the decision</div>
+      html: `<div class="mth m5 grow">
+          <div class="mh d">How it decides</div><div class="mh c" data-step="1">How it knows its capability</div>
+          <div class="mcol"><h4>Rule-based</h4><div class="card tight col"><div class="mimg"><img src="${F}sota_rule_fsm_left.png" alt="State machine for a highway merge"></div><p>Behavior trees ${R("olsson2016BT")}, state machines ${R("Hwang2022RLhsm")}</p></div></div>
+          <div class="mcol" data-dim="2"><h4>Probabilistic</h4><div class="card tight col"><div class="mimg"><img src="${F}sota_prob_pomdp_left.png" alt="POMDP at an intersection with unknown intentions"></div><p>MDP, POMDP ${R("hubmann2018uncertainty")}</p></div></div>
+          <div class="mcol capc" data-step="1" data-dim="3"><h4>Ability and skills</h4><div class="card tight col"><div class="mimg"><img src="${F}rw_ability_graph.png" alt="Ability graph for an ACC behavior"></div><p>Ability and skill graphs ${R("reschka2015ability")}</p></div></div>
+          <div class="mcol capc" data-step="1" data-dim="3"><h4>Restricted domain</h4><div class="card tight col"><div class="mimg"><img src="${F}rw_rod.png" alt="Restricted operational domain"></div><p>Restricted operational domain ${R("colwell_automated_2018")}</p></div></div>
+          <div class="mres2 d" data-step="2"><span>✓ Long-term</span><span>✓ Model-based</span><span>✓ Uncertainty-aware</span></div>
+          <div class="mres2 c" data-step="3"><span>✓ Modular</span><span>✓ Bottom-up, extended skill by skill</span></div>
         </div>` },
 
     // ================================================================ 3. C1 · capability: the architecture and the MCE, illustrated by its animations
