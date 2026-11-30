@@ -1117,3 +1117,13 @@ ul.chk b { color: var(--navy); }
 .mdpdefs .hin.dim { background: rgba(30,140,60,0.14); box-shadow: 0 0 0 2px var(--ok); }
 .slide .mdpdefs .hin[data-dim].dim { opacity: 1; }
 .innum { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--ok); color: #fff; font: 700 15px Montserrat, sans-serif; margin-left: 6px; vertical-align: super; }
+/* ensured maneuver inside a belief: scattered particles, then coloured against the capability boundary */
+.tauex .tausvg2 { width: 300px; height: auto; flex: none; }
+.tausvg2 .capz { fill: #e9f4ec; }
+.tausvg2 .capb { fill: none; stroke: #1e8c3c; stroke-width: 2.5; stroke-dasharray: 6 4; }
+.tausvg2 .capl { font: 700 12px Montserrat, sans-serif; fill: #1e8c3c; }
+.tausvg2 circle { fill: #8b96a3; opacity: 0; transform-box: fill-box; transform-origin: center; transform: scale(0.2); transition: opacity .35s, transform .35s, fill .5s; }
+.tausvg2.dim circle { opacity: 1; transform: scale(1); }
+.tausvg2 .pts.dim .pin { fill: #1e8c3c; }
+.tausvg2 .pts.dim .pout { fill: #c82828; }
+.fsicon { width: 34px; height: 34px; flex: none; }
