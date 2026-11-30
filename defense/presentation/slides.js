@@ -448,16 +448,20 @@ const archFinal = (over = "") => { const n = ++archN; return ARCH
           <p class="small mute" style="margin:0"><i>U</i><sub>ens</sub>(<i>S</i>), the maneuvers ensured in the state <i>S</i></p>
         </div></div>` },
 
-    { id: "dcap", sec: "c1", c: ["C1"], kicker: "Decisional capability", time: 60, steps: 2,
+    { id: "dcap", sec: "c1", c: ["C1"], kicker: "Decisional capability", time: 70, steps: 3, cite: ["iso2023iso34503"],
       title: "How are the conditions evaluated?",
-      notes: "We have maneuvers, and an operational domain made of conditions. How are these conditions evaluated? A discrete condition is a binary evaluation, true or false. A continuous one needs more detail: whether it is acceptable depends on the state of the vehicle and of the traffic. (1) Our proposal is the decisional capability: is the vehicle able to decide correctly, for a maneuver, in a given operational domain? It is assessed before the choice. (2) To answer it, we use the Sense, Think, Act paradigm, and each maneuver is split into skills. Sense skills: do I perceive everything I need? Think skills: can I interpret everything I need? Act skills: do I have everything I need to execute the action?",
-      html: `<div class="g2">
-          <div class="card col" style="gap:10px"><h4>Discrete conditions</h4><p style="margin:0;font-size:30px">A <b>binary</b> evaluation, true or false</p></div>
-          <div class="card col" style="gap:10px"><h4>Continuous conditions</h4><p style="margin:0;font-size:30px">Need <b>more detail</b>, they depend on the vehicle and the traffic</p></div>
+      notes: "The ODD is a space of conditions: the Cartesian product of the operational constraints C1 to Cn, each one given by the ODD taxonomy. A condition can be Boolean, for instance lane markings present or not, or continuous, for instance the visibility. (1) Today, a condition is evaluated against the taxonomy: inside its admissible values, or not. We want to go further: whether a visibility of 80 m is acceptable depends on the maneuver, the speed and the traffic. (2) Our proposal is the decisional capability: is the vehicle able to decide correctly, for a maneuver, in a given operational domain? It is assessed before the choice. (3) To answer it, we use the Sense, Think, Act paradigm, and each maneuver is split into skills. Sense skills: do I perceive everything I need? Think skills: can I interpret everything I need? Act skills: do I have everything I need to execute the action?",
+      html: `<div class="card row" style="gap:40px;align-items:center;padding:20px 36px">
+          <div class="eq" style="font-size:40px;white-space:nowrap"><i>X</i><sub>ODD</sub> = <i>C</i><sub>1</sub> × <i>C</i><sub>2</sub> × ⋯ × <i>C<sub>n</sub></i></div>
+          <div class="col" style="gap:6px"><p style="margin:0;font-size:25px">Each condition <i class="m">C<sub>i</sub></i> comes from the ODD taxonomy ${R("iso2023iso34503")}</p>
+            <p style="margin:0;font-size:25px"><b>Boolean</b>, lane markings present or not · <b>continuous</b>, the visibility</p></div></div>
+        <div class="g2" data-step="1" style="gap:24px">
+          <div class="card col bad" style="gap:6px"><h4 style="margin:0">Today</h4><p style="margin:0;font-size:28px">Inside the admissible values of the taxonomy, or not</p></div>
+          <div class="card col accent" style="gap:6px"><h4 style="margin:0">Needed</h4><p style="margin:0;font-size:28px">More detail, acceptable for <b>which maneuver</b>, at which speed, in which traffic?</p></div>
         </div>
-        <div class="card navy rq" data-step="1" style="padding:28px 54px"><span class="xs" style="opacity:.8;letter-spacing:.08em;text-transform:uppercase">Our proposal · decisional capability</span>
-          <div class="quote" style="font-size:38px;margin-top:6px">Is the vehicle able to <b>decide correctly</b> in this operational domain?</div></div>
-        <div class="col" data-step="2" style="gap:14px"><h4 style="margin:0">Sense, Think, Act · each maneuver splits into skills</h4>
+        <div class="card navy rq" data-step="2" style="padding:22px 54px"><span class="xs" style="opacity:.8;letter-spacing:.08em;text-transform:uppercase">Our proposal · decisional capability</span>
+          <div class="quote" style="font-size:36px;margin-top:6px">Is the vehicle able to <b>decide correctly</b> in this operational domain?</div></div>
+        <div class="col" data-step="3" style="gap:14px"><h4 style="margin:0">Sense, Think, Act · each maneuver splits into skills</h4>
           <div class="g3">
           <div class="card col" style="justify-content:center;gap:8px"><span class="pill" style="align-self:flex-start;font-size:22px">Sense</span><p style="margin:0;font-size:28px">Do I <b>perceive</b> everything needed?</p></div>
           <div class="card col" style="justify-content:center;gap:8px"><span class="pill" style="align-self:flex-start;font-size:22px">Think</span><p style="margin:0;font-size:28px">Can I <b>interpret</b> everything needed?</p></div>
@@ -745,27 +749,22 @@ const archFinal = (over = "") => { const n = ++archN; return ARCH
 
     { id: "r-forecast", sec: "c3", c: ["C3", "C4"], kicker: "Example · wrong fog forecast", time: 60,
       title: "With a wrong forecast, the ODD-POMDP passes the fog in 93 of 100 runs",
-      notes: "The real fog starts earlier, or is denser, than the electronic horizon announced. 100 runs per planner, same seeds. The ODD-MDP trusts the forecast: it arrives too fast in half of the runs, loses Keep Lane and ends with an MRM, so it drives through the fog in 47 runs. The ODD-POMDP keeps several hypotheses on the fog: it is at a safe speed at the fog entry in every run, and passes in 93. No collision for either planner, and similar gaps and braking. The price of this caution is time: 13.7 seconds lost against an ideal driver, instead of 10.4. Ideal driver: always at the top speed the real visibility allows. Brackets give the worst run.",
+      notes: "The situation. The electronic horizon announces a fog bank, but the real fog starts earlier, or is denser, than announced. 100 runs per planner, same seeds. The ODD-MDP takes the forecast as exact: in half of the runs it arrives too fast, loses Keep Lane and ends with an MRM, so it drives through the fog in 47 runs. The ODD-POMDP keeps several hypotheses on where the fog starts and how dense it is, 32 particles, and keeps an action only if it is ensured for 90 percent of them. It is more conservative: it slows down earlier, and drives through the fog in 93 runs. No collision for either planner. The price is computation: about 300 ms per decision for the ODD-POMDP, against about 25 ms for the ODD-MDP.",
       backups: ["b-conf"],
-      html: `<p style="margin:0;font-size:27px">Real fog earlier or denser than announced · 100 runs per planner</p>
-        <div class="row grow" style="align-items:center">
-        <div class="card col" style="flex:0.8 1 0;justify-content:center;gap:26px"><h4 style="margin:0">Outcome of the 100 runs</h4>
-          <div class="sbars">
-            <div class="sb"><b>ODD-MDP</b><div class="sbt"><span class="pass" style="flex:47">47</span><span class="mrm" style="flex:53">53</span></div></div>
-            <div class="sb hl"><b>ODD-POMDP</b><div class="sbt"><span class="pass" style="flex:93">93</span><span class="mrm" style="flex:7">7</span></div></div>
-          </div>
-          <div class="sleg"><span><i class="pass"></i>Through the fog</span><span><i class="mrm"></i>Stops (MRM)</span></div></div>
-        <div class="col" style="flex:1.2 1 0;gap:10px">
-          <table class="tbl"><tr><th>Mean <span class="mute" style="font-weight:400">[worst run]</span></th><th class="c">ODD-MDP</th><th class="c">ODD-POMDP</th></tr>
-            <tr class="hl"><td><b>Drives through the fog</b></td><td class="c">47 % <span class="xs mute">(37–57)</span></td><td class="c"><b style="color:var(--ok)">93 %</b> <span class="xs mute">(86–97)</span></td></tr>
-            <tr><td>Safe speed at fog entry</td><td class="c">50 %</td><td class="c"><b style="color:var(--ok)">100 %</b></td></tr>
-            <tr><td>Time lost vs. an ideal driver</td><td class="c">10.4 [17.4] s</td><td class="c">13.7 [22.3] s</td></tr>
-            <tr><td>Collisions</td><td class="c">0</td><td class="c">0</td></tr>
-            <tr><td>Minimum time to collision</td><td class="c">23.0 [9.6] s</td><td class="c">31.3 [8.8] s</td></tr>
-            <tr><td>Shortest time gap</td><td class="c">1.45 [0.62] s</td><td class="c">1.47 [0.71] s</td></tr>
-            <tr><td>Hardest braking</td><td class="c">1.8 [6.0] m/s²</td><td class="c">2.0 [6.0] m/s²</td></tr></table>
-          <p class="xs mute" style="margin:0">(·) 95 % interval · ideal driver: top speed the real visibility allows · same seeds for both planners</p>
-          <div class="card ok" style="margin-top:8px"><h3 style="margin:0">Reasoning on a belief doubles the passes, for about 3 s more</h3></div>
+      html: `<div class="row grow" style="gap:24px;align-items:stretch">
+        <div class="card col" style="flex:1.05 1 0;gap:12px;justify-content:center"><h4 style="margin:0">The fog comes earlier, or denser, than announced</h4>
+          <img src="${F}forecast_situation.png" alt="The electronic horizon announces a fog further ahead than the real one" style="width:100%;border-radius:12px"></div>
+        <div class="col" style="flex:0.95 1 0;gap:18px">
+          <div class="card col" style="gap:22px;justify-content:center;flex:1"><h4 style="margin:0">Drives through the fog, 100 runs</h4>
+            <div class="sbars">
+              <div class="sb"><b>ODD-MDP</b><div class="sbt"><span class="pass" style="flex:47">47</span><span class="mrm" style="flex:53">53</span></div></div>
+              <div class="sb hl"><b>ODD-POMDP</b><div class="sbt"><span class="pass" style="flex:93">93</span><span class="mrm" style="flex:7">7</span></div></div>
+            </div>
+            <div class="sleg"><span><i class="pass"></i>Through the fog</span><span><i class="mrm"></i>Stops (MRM)</span></div></div>
+          <div class="card ok tight"><h3 style="margin:0">Several hypotheses on the fog, an earlier slowdown</h3></div>
+          <div class="row" style="gap:16px">
+            <div class="card tight stat grow"><span class="v" style="font-size:36px">≈ 25 ms</span><span class="l">ODD-MDP, per decision</span></div>
+            <div class="card tight stat grow"><span class="v" style="font-size:36px">≈ 300 ms</span><span class="l">ODD-POMDP, per decision</span></div></div>
         </div></div>` },
 
     { id: "sec-concl", type: "section", sec: "concl", dark: true, title: "Conclusion and perspectives", time: 10 },
