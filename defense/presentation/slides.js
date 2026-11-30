@@ -577,9 +577,9 @@ const archFinal = (over = "") => { const n = ++archN; return ARCH
             <li><b>ODD-compliant by construction</b></li>
             <li><b>Fast</b>, the MCE prunes the tree</li></ul></div>
         </div>` },
-    { id: "reward", sec: "c2", c: ["C2"], kicker: "Reward function", time: 50,
+    { id: "reward", sec: "c2", c: ["C2"], kicker: "Reward function", time: 120, steps: 1,
       title: "Among the ensured maneuvers, the reward ranks the options",
-      notes: "Among the ensured maneuvers, the reward ranks the options with five objectives: safety, legal compliance, progress, the route, and operability. The first four are classical. Collision: a penalty if a collision occurs during the predicted execution or at the resulting state. Risk: a graded measure that combines the time to collision and the time headway of the most critical vehicle in our lane. Legal: the relative excess over the speed limit. Progress: the speed, normalized. Route: the lane of the itinerary, more important as the next exit approaches. Their formulas are in the appendix. The operability terms are our contribution, and the next two slides explain them: the loss of ensured maneuvers, and the fallback availability.",
+      notes: "Among the ensured maneuvers, the reward ranks the options with five objectives: safety, legal compliance, progress, the route, and operability. The first four are classical. Collision: a penalty if a collision occurs during the predicted execution or at the resulting state. Risk: a graded measure that combines the time to collision and the time headway of the most critical vehicle in our lane. Legal: the relative excess over the speed limit. Progress: the speed, normalized. Route: the lane of the itinerary, more important as the next exit approaches. Their formulas are in the appendix. The operability terms are our contribution, and the next two slides explain them: the loss of ensured maneuvers, and the fallback availability. (1) How the weights are chosen: by priority. Collision dominates everything; then keeping a minimal risk maneuver reachable, then operability, then risk, legal compliance and progress. Progress is rewarded only when it costs nothing to safety, the fallback or the operability. They are chosen by hand and checked in simulation; a natural improvement is to learn them from driving data, for instance by inverse reinforcement learning.",
       backups: ["b-reward"],
       html: `<div class="card eqbox" style="padding:18px 24px 12px"><div class="eq" style="font-size:31px">${REQ}</div>
           <p class="small mute" style="margin:6px 0 0;text-align:center"><i class="m">W</i>, the weight of each term, set by the designer</p></div>
@@ -594,7 +594,10 @@ const archFinal = (over = "") => { const n = ++archN; return ARCH
           <div class="card ok col" style="flex:1 1 0;gap:18px"><h4>Operability terms, our contribution</h4>
             <div class="tprow"><span class="pill ok mpill"><i>R</i><sub>op</sub></span><span><b>Operability</b>, penalises the loss of ensured maneuvers, weighted by their margin</span></div>
             <div class="tprow"><span class="pill ok mpill"><i>R</i><sub>time</sub></span><span><b>Fallback</b>, penalises a minimal risk maneuver that is no longer within reach</span></div></div>
-        </div>` },
+        </div>
+        <div class="card amber tight row" data-step="1" style="gap:28px;align-items:center;padding:14px 28px"><h4 style="margin:0;white-space:nowrap">Weights</h4>
+          <div class="eq" style="font-size:30px;white-space:nowrap"><i>W</i><sub>col</sub> ≫ <i>W</i><sub>time</sub> &gt; <i>W</i><sub>op</sub> &gt; <i>W</i><sub>risk</sub> &gt; <i>W</i><sub>legal</sub> &gt; <i>W</i><sub>speed</sub></div>
+          <p style="margin:0;font-size:22px">Set by <b>priority</b>: safety, then fallback and operability, then progress. They could be <b>learned from driving data</b></p></div>` },
 
     { id: "r-op", sec: "c2", c: ["C2"], kicker: "Operability term", time: 70, steps: 1,
       title: "Loss of ensured maneuvers, counted with their margin",
