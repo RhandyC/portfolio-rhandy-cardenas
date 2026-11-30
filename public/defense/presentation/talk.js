@@ -29,7 +29,8 @@
   // ---------------------------------------------------------------- helpers
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const label = (s) => s.main ? `${s.i + 1}` : (s.type === "bindex" ? "A" : `A${s.i - MAIN.length}`);
-  const fullLabel = (s) => s.main ? `${s.i + 1} / ${MAIN.length}` : label(s);
+  const NCOUNT = MAIN.filter((x) => !x.nocount).length;   // publications and thanks are not counted
+  const fullLabel = (s) => s.main ? (s.nocount ? "" : `${s.i + 1} / ${NCOUNT}`) : label(s);
   const isVideo = (s) => s.type === "video";
   const nSteps = (s) => isVideo(s) ? s.video.parts.length : (s.steps || 0);
   const secSlides = (sec) => ALL.filter((s) => s.sec === sec && s.type !== "section");
@@ -79,7 +80,7 @@
       `<button type="button" data-cmd="next" title="Next (→)" aria-label="Next">${ICON.next}</button>` +
       `<button type="button" class="cmtbtn" data-cmd="comments" title="Comments (C)" aria-label="Comments">${ICON.cmt}<span class="cnt"></span></button>` +
       `<span class="num">${num}</span></div></div>` +
-      (s.main ? `<div class="progress"><i style="width:${((s.i + 1) / MAIN.length * 100).toFixed(2)}%"></i></div>` : "");
+      (s.main ? `<div class="progress"><i style="width:${(Math.min(1, (s.i + 1) / NCOUNT) * 100).toFixed(2)}%"></i></div>` : "");
   }
 
   function tocHTML(onSec) {
