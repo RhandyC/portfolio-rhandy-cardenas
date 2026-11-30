@@ -348,8 +348,8 @@ const archFinal = (over = "") => { const n = ++archN; return ARCH
           <div class="card bad tight" data-step="1"><h3 style="margin:0">Today: Monitor, then react ${R("charmet2024monitoring")}</h3></div>
           <div class="card ok tight fbneed" data-step="2"><h3 style="margin:0">Needed: Anticipate the fallback strategies</h3></div>
           <div class="fbs" data-step="3">
-            <div class="fbo mrm" data-dim="4"><span class="fba">⬇</span><div class="fbv"><video src="${V}fb_mrm_anim.mp4" autoplay muted loop playsinline></video></div><p><b>Minimal risk maneuver</b></p><span class="pill ok fbp">Considered in this work</span></div>
-            <div class="fbo tko" data-dim="4"><span class="fba">⬇</span><div class="fbv"><video src="${V}fb_takeover_anim.mp4" autoplay muted loop playsinline></video></div><p><b>Takeover</b></p></div>
+            <div class="fbo mrm" data-dim="4"><span class="fba">⬇</span><div class="fbv"><video src="${V}fb_mrm_anim.mp4?v=2" autoplay muted loop playsinline></video></div><p><b>Minimal risk maneuver</b></p><span class="pill ok fbp">Considered in this work</span></div>
+            <div class="fbo tko" data-dim="4"><span class="fba">⬇</span><div class="fbv"><video src="${V}fb_takeover_real.mp4" autoplay muted loop playsinline></video><span class="fbsrc">Source: Mercedes-Benz DRIVE PILOT, Planet Car News</span></div><p><b>Takeover</b></p></div>
           </div>
         </div></div>` },
 
