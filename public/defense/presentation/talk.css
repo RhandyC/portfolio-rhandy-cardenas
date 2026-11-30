@@ -1127,3 +1127,4 @@ ul.chk b { color: var(--navy); }
 .tausvg2 .pts.dim .pin { fill: #1e8c3c; }
 .tausvg2 .pts.dim .pout { fill: #c82828; }
 .fsicon { width: 34px; height: 34px; flex: none; }
+.fbo p { text-align: center; font-size: 24px; } .fbo video { object-position: center; }
