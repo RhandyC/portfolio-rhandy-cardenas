@@ -1110,3 +1110,6 @@ ul.chk b { color: var(--navy); }
 .tauex .tausvg { width: 230px; height: auto; flex: none; }
 .persp .psvg.half { flex: 1 1 0; max-height: 190px; }
 .persp p.pl2 { flex: none; font-size: 21px; }
+.mdpdefs { grid-template-columns: auto 1fr; row-gap: 8px; }
+.mdpdefs .eq { font-size: 27px; }
+.mdpdefs .dd { font-family: Montserrat, sans-serif; font-size: 18px; color: var(--mute); margin-top: 1px; font-style: normal; }
