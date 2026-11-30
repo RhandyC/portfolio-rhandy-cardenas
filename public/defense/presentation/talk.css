@@ -1099,3 +1099,5 @@ ul.chk b { color: var(--navy); }
 .grp.rt > span:first-child, .grp.rt > span:first-child * { color: #7b3fa0; } .grp.rt .lab { border-color: #7b3fa0; color: #7b3fa0; }
 .pill.mpill.sf { background: #c0392b; } .pill.mpill.lg { background: #c27c0e; } .pill.mpill.pr { background: #1f6fb2; } .pill.mpill.rt { background: #7b3fa0; }
 .tprow .pill.mpill { min-width: 150px; }
+.bridge .bricon { width: 260px; height: auto; margin-bottom: 26px; }
+.fogfig { overflow: hidden; display: flex; } .fogfig figure, .fogfig > * { flex: 1; min-height: 0; margin: 0; display: flex; justify-content: center; } .fogfig img { max-height: 100%; max-width: 100%; object-fit: contain; }

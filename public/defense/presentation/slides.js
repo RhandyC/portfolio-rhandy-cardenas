@@ -677,24 +677,22 @@ const archFinal = (over = "") => { const n = ++archN; return ARCH
 
     { id: "fog-a", sec: "c2", c: ["C2", "C4"], kicker: "Scenario 1: reduced visibility · configuration A", time: 60,
       title: "With four steps, no MRM before the fog in 100 of 100 runs",
-      notes: "Configuration A. With one step, the set speed stays at 130 km/h until about 170 m before the fog and every run ends with an MRM. With four steps, the deceleration starts before the 300 m ramp: the vehicle reacts to the forecast degradation, not to the observed one. No collision in the 400 runs. The margin lowers the entry speed without a second boundary.",
+      notes: "Configuration A, without traffic: the fog is about 2.5 km ahead and the perception range drops from 200 to 50 m. The reference planner looks one step ahead, 3.5 s; ODD-aptive four steps, 14 s. With one step, the set speed stays at 130 km/h until about 170 m before the fog and every run ends with an MRM. With four steps, the deceleration starts more than 450 m before the fog: the vehicle reacts to the forecast degradation, not to the observed one. With 50 m of visibility, the boundary allows at most about 95 km/h inside the fog: with m equal to 1 the vehicle enters at 94, just below it; the strategic margin lowers the entry speed, 79 with m equal to 1.2 and 70 with 1.5. No collision in the 400 runs. Values are the mean and, in brackets, the range over the 100 runs.",
       backups: ["b-margin", "b-conf"],
-      html: `<div class="row grow">
-        <div class="card col tight" style="flex:0.42 1 0">${fig("fog_config_a.png", "Fog scenario, configuration A")}</div>
-        <div class="col grow">
-          <div class="card small tight">Fog ≈ 2.5 km ahead, range 200 → 50 m, no traffic<br>Reference <b>one step</b> (3.5 s) · ODD-aptive <b>four steps</b> (14 s)</div>
-          <table class="tbl"><tr><th>Planner</th><th class="c">Runs without MRM</th><th class="c">First deceleration before the fog</th><th class="c">Speed at fog entry</th></tr>
-            <tr><td>Reference, one step</td><td class="c badt"><b style="color:var(--bad)">0 / 100</b></td><td class="c">170 m (139–191)</td><td class="c">MRM at ≈ 115 km/h</td></tr>
+      html: `<div class="col grow" style="gap:18px">
+          <table class="tbl"><tr><th>Planner, strategic margin <i class="m">m</i></th><th class="c">Runs without MRM</th><th class="c">First deceleration before the fog</th><th class="c">Speed at fog entry</th></tr>
+            <tr><td>Reference, <i class="m">m</i> = 1</td><td class="c badt"><b style="color:var(--bad)">0 / 100</b></td><td class="c">170 m (139–191)</td><td class="c">MRM at ≈ 115 km/h</td></tr>
             <tr class="hl"><td>ODD-aptive, <i class="m">m</i> = 1</td><td class="c"><b style="color:var(--ok)">100 / 100</b></td><td class="c">456 m (446–464)</td><td class="c">94.4 km/h (93.7–94.9)</td></tr>
             <tr class="hl"><td>ODD-aptive, <i class="m">m</i> = 1.2</td><td class="c"><b style="color:var(--ok)">100 / 100</b></td><td class="c">455 m (446–466)</td><td class="c">78.7 km/h (77.5–79.4)</td></tr>
             <tr class="hl"><td>ODD-aptive, <i class="m">m</i> = 1.5</td><td class="c"><b style="color:var(--ok)">100 / 100</b></td><td class="c">478 m (470–488)</td><td class="c">70.1 km/h (68.8–72.3)</td></tr></table>
-          <div class="card tight grow">${fig("fog_speed_profiles.png", "Speed profiles before the fog")}</div>
-        </div></div>` },
+          <div class="card tight grow fogfig" style="min-height:0">${fig("fog_speed_profiles.png", "Speed profiles before the fog")}</div>
+          <p class="xs mute" style="margin:0;text-align:right">Mean (range) over 100 runs</p>
+        </div>` },
 
     { id: "bridge-c2", type: "bridge", sec: "c2", dark: true, kicker: "Limitation", time: 20, steps: 1,
-      title: "What if the perceived state is not exact?",
+      title: "What if the information is uncertain?",
       notes: "The ODD-MDP takes the perceived state as exact. But positions and speeds are noisy, the fog forecast can be wrong, and the intentions of the other drivers are hidden. So we take this uncertainty into account: the ODD-POMDP.",
-      html: `<div class="bridge"><div class="q">What if the perceived state is not exact?</div>
+      html: `<div class="bridge"><svg class="bricon" viewBox="0 -22 220 142" aria-hidden="true"><path d="M10 105 C60 105 70 20 110 20 C150 20 160 105 210 105" fill="none" stroke="#fbb515" stroke-width="5"/><line x1="10" y1="108" x2="210" y2="108" stroke="#ffffff" stroke-opacity=".5" stroke-width="3"/><circle cx="70" cy="92" r="6" fill="#ffffff" opacity="0.5"/><circle cx="92" cy="70" r="6" fill="#ffffff" opacity="0.75"/><circle cx="110" cy="62" r="6" fill="#ffffff" opacity="0.95"/><circle cx="128" cy="74" r="6" fill="#ffffff" opacity="0.8"/><circle cx="150" cy="94" r="6" fill="#ffffff" opacity="0.5"/><circle cx="101" cy="84" r="6" fill="#ffffff" opacity="0.7"/><circle cx="121" cy="88" r="6" fill="#ffffff" opacity="0.7"/><text x="110" y="14" text-anchor="middle" fill="#fbb515" font-size="26" font-weight="700" font-family="Montserrat, sans-serif">?</text></svg><div class="q">What if the information is uncertain?</div>
         <div class="bra" data-step="1">→ Take the uncertainty into account</div></div>` },
 
     // ================================================================ 5. C3 · choice under uncertainty: ODD-constrained POMDP
