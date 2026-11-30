@@ -1,0 +1,6 @@
+<!doctype html><html><body><pre id="o"></pre>
+<script src="slides.js"></script>
+<script>
+const S=(window.TALK.slides||[]).map(s=>({id:s.id,type:s.type||"",steps:s.steps||0,parts:s.video?s.video.parts.map(p=>p[0]):null,end:s.video?(s.video.end||null):null}));
+document.getElementById('o').textContent=JSON.stringify(S);
+</script></body></html>
