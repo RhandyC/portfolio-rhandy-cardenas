@@ -745,7 +745,7 @@ const archFinal = (over = "") => { const n = ++archN; return ARCH
 
     { id: "r-forecast", sec: "c3", c: ["C3", "C4"], kicker: "Example · wrong fog forecast", time: 90, steps: 2,
       title: "With a wrong forecast, the ODD-POMDP passes the fog in 93 of 100 runs",
-      notes: "The situation. The electronic horizon announces a fog bank, but the real fog starts earlier, or is denser, than announced. The ODD-MDP takes the forecast as exact. The ODD-POMDP keeps 32 hypotheses on where the fog starts and how dense it is, corrected on board with the measured visibility. (1) The threshold tau sets how cautious the planner is: the highest speed at which Keep Lane stays ensured, before the announced fog. With tau equal to 0.5, almost as the exact forecast; with 0.9, the slowdown starts earlier; with 1, earlier still and lower, too conservative. We chose 0.9. (2) Results over 100 runs per planner, same seeds. The ODD-MDP arrives too fast in half of the runs and ends with an MRM: it drives through the fog in 47 runs. The ODD-POMDP slows down earlier and drives through the fog in 93. No collision for either planner.",
+      notes: "The situation. The electronic horizon announces a fog bank, but the real fog starts earlier, or is denser, than announced. The ODD-MDP takes the forecast as exact. The ODD-POMDP keeps 32 hypotheses on where the fog starts and how dense it is, corrected on board with the measured visibility. (1) The threshold tau sets how cautious the planner is: the highest speed at which Keep Lane stays ensured, before the announced fog. With tau equal to 0.5, almost as the exact forecast; with 0.9, the slowdown starts earlier; with 1, earlier still and lower, too conservative. We chose 0.9. (2) Results over 100 runs per planner, same seeds. The ODD-MDP arrives too fast in half of the runs and ends with an MRM: it drives through the fog in 47 runs. The ODD-POMDP slows down earlier and drives through the fog in 93. No collision for either planner. Why: the ODD-MDP enters the real fog at about 90 km/h whatever its density, since it trusts the forecast. The ODD-POMDP adapts: about 68 km/h when the fog is denser than announced, 86 when it is lighter. Almost all the difference comes from the denser fogs: the ODD-MDP crosses 4 of 54, the ODD-POMDP 54 of 54. The ODD-POMDP starts slowing down 500 to 700 m before the real fog.",
       backups: ["r-forecast-tau", "b-conf"],
       html: `<div class="row grow" style="gap:22px;align-items:stretch">
         <div class="col" style="flex:1.1 1 0;gap:16px;min-height:0">
@@ -755,12 +755,17 @@ const archFinal = (over = "") => { const n = ++archN; return ARCH
             <div style="flex:1;min-height:0;display:flex;justify-content:center"><img src="${F}admissible_speed.png" alt="Highest speed with Keep Lane ensured before the announced fog, exact forecast and three thresholds" style="max-width:100%;max-height:100%;object-fit:contain"></div></div>
         </div>
         <div class="col" data-step="2" style="flex:0.9 1 0;gap:16px">
-          <div class="card col" style="gap:20px;justify-content:center;flex:1"><h4 style="margin:0">Drives through the fog, 100 runs</h4>
+          <div class="card col" style="gap:14px;justify-content:center;flex:1"><h4 style="margin:0">Drives through the fog, 100 runs</h4>
             <div class="sbars">
               <div class="sb"><b>ODD-MDP</b><div class="sbt"><span class="pass" style="flex:47">47</span><span class="mrm" style="flex:53">53</span></div></div>
               <div class="sb hl"><b>ODD-POMDP</b><div class="sbt"><span class="pass" style="flex:93">93</span><span class="mrm" style="flex:7">7</span></div></div>
             </div>
             <div class="sleg"><span><i class="pass"></i>Through the fog</span><span><i class="mrm"></i>Stops (MRM)</span></div></div>
+          <div class="card col tight" style="gap:8px"><h4 style="margin:0">Speed at the real fog entry, mean</h4>
+            <table class="tbl" style="font-size:22px"><tr><th>Real fog</th><th class="c">ODD-MDP</th><th class="c">ODD-POMDP</th></tr>
+              <tr><td>Denser than announced</td><td class="c">90.8 km/h</td><td class="c"><b style="color:var(--ok)">68.3 km/h</b></td></tr>
+              <tr><td>Lighter than announced</td><td class="c">90.1 km/h</td><td class="c">86.1 km/h</td></tr>
+              <tr class="hl"><td><b>All runs</b></td><td class="c">90.5 km/h</td><td class="c"><b>76.5 km/h</b></td></tr></table></div>
           <div class="card ok tight"><h3 style="margin:0">32 hypotheses on the fog, <i class="m">τ</i> = 0.9, an earlier slowdown</h3></div>
         </div></div>` },
 
