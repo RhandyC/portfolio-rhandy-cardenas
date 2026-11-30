@@ -312,7 +312,7 @@ const archFinal = (over = "") => { const n = ++archN; return ARCH
     { id: "v-intro", th: "When perception fails", type: "video", sec: "intro", time: 30,
       title: "When the vehicle does not perceive enough",
       notes: "Real cases. A robotaxi in Phoenix meets a flooded road: it goes back and forth, it does not know what to do. Another one, in Dallas, drives into the water. And in fog, the driving assistance hands control back to the driver, suddenly. In every case, the context reduced what the vehicle can perceive, and the system had no plan for it. This is the question of this thesis: how to keep deciding safely when the context degrades. Sources: The Weather Network and Storyful, 2026; Tesla Driver, YouTube, 2019.",
-      video: { src: V + "intro_visibility.mp4", parts: [[0.0, "A flooded road, the robotaxi does not know what to do"], [6.8, "It ends up in the water"], [14.4, "In fog, the assistance hands back control"]], end: 21.2 } },
+      video: { src: V + "intro_visibility.mp4?v=2", parts: [[0.0, "A flooded road, the robotaxi does not know what to do, and ends up in the water"], [15.0, "In fog, the assistance hands back control"]], end: 21.9 } },
 
 
     { id: "odd", cite: ["mercedes2019drivepilot", "sae2021taxonomy", "nhtsa2021odd"], th: "The ODD", sec: "intro", kicker: "Motivation · what is the ODD?", time: 75, steps: 2,
