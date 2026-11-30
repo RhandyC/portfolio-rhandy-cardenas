@@ -266,7 +266,7 @@
       grp: "ODD-aptive", blk: "Capability", part: "Decisional capability",
       sub: "What is the vehicle capable of doing?" },
     { id: "c2", short: "ODD-MDP", n: 3, page: "sec-c2", kicker: "ODD-aptive · Decision-making", title: "ODD-MDP", toc: "Decision-making · ODD-MDP",
-      ch: "ODD-aptive · Decision-making", c: ["C2"], pubs: ["IEEE IV 2025"], pubk: "11097482",
+      ch: "ODD-aptive · Decision-making", c: ["C2"], pubk: "11097482",
       grp: "ODD-aptive", blk: "Choice", part: "Decision-making", partSub: "What is the best decision to execute?",
       sub: "Which sequence of ensured maneuvers?" },
     { id: "c3", short: "ODD-POMDP", n: 3, page: "sec-c3", kicker: "ODD-aptive · Decision-making", title: "ODD-POMDP", toc: "Decision-making · ODD-POMDP",
