@@ -1045,3 +1045,6 @@ ul.chk b { color: var(--navy); }
 .pill.mpill { display: inline-block; text-align: center; line-height: 1.5; padding-top: 2px; padding-bottom: 2px; }
 .reqs .eq { font-size: 27px; }
 .reqs.f-op .top, .reqs.f-time .ttime { padding: 2px 8px 6px; }
+.tauex .pts { display: grid; grid-template-columns: repeat(5, 26px); gap: 8px; flex: none; }
+.tauex .pt { width: 26px; height: 26px; border-radius: 50%; display: block; }
+.tauex .pt.ok { background: var(--ok); } .tauex .pt.bad { background: var(--bad); }
