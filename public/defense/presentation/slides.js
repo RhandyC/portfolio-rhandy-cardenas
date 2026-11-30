@@ -527,7 +527,7 @@
       html: `<div class="row" style="gap:24px">
           <div class="card col" style="flex:0.78 1 0;gap:10px"><h4>Why an MDP ${R("bellman1957MDP")}</h4><ul class="chk small" style="gap:10px">
             <li class="y">Sequential decisions over a horizon</li>
-            <li class="y">Uncertain transitions, extends to partial observability (${go("sec-c3", "C3")})</li>
+            <li class="y">Uncertain transitions, extends to partial observability</li>
             <li class="y">Maneuvers form a discrete set of actions</li>
 </ul></div>
           <div class="card grow defs">
@@ -537,7 +537,7 @@
             <span class="pill ok">Capability</span><div class="eq"><span class="hrw"><i>g</i>(<i>s</i>)<span class="hrwon" data-step="1"></span></span> = ${Aens()} ⊆ <i>A</i> &nbsp;<span class="xs mute" style="font-family:Montserrat,sans-serif">the MCE, in every predicted state</span></div>
           </div></div>
         <div class="card bellman">
-          <div class="eq big"><i>V</i>*(<i>s</i>) = <span class="lim"><span class="o hcho">max</span><span class="u hcap"><i>a</i> ∈ ${Aens()}</span></span> [ <span class="hrw"><i>R</i>(<i>s</i>, <i>a</i>)<span class="hrwon" data-step="1"></span></span> + <i>γ</i> Σ<sub><i>s</i>′</sub> <i>P</i>(<i>s</i>′ | <i>s</i>, <i>a</i>) <i>V</i>*(<i>s</i>′) ]
+          <div class="eq big"><i>V</i>*(<i>s</i>) = <span class="lim"><span class="o hcho">max</span><span class="u hcap"><i>a</i> ∈ ${Aens()}</span></span> [ <span class="hrw"><i>R</i>(<i>s</i>, <i>a</i>)<span class="hrwon" data-step="1"></span></span> + <i>γ</i> <span class="lim sum"><span class="o">∑</span><span class="u"><i>s</i>′ ∈ <i>S</i></span></span> <i>P</i>(<i>s</i>′ | <i>s</i>, <i>a</i>) <i>V</i>*(<i>s</i>′) ]
             <span style="display:inline-block;width:60px"></span><i>π</i>*(<i>s</i>) = <span class="lim"><span class="o hcho">argmax</span><span class="u hcap"><i>a</i> ∈ ${Aens()}</span></span> <i>Q</i>*(<i>s</i>, <i>a</i>)</div>
           <div class="legend"><span><i class="sw cho"></i><b>Choice</b> over the whole horizon</span><span><i class="sw cap"></i><b>Capability</b>, only ensured maneuvers</span></div></div>
         <div class="takeaway"><b>ODD-compliant by construction</b> ${R("11097482")}</div>` },
@@ -563,7 +563,7 @@
           <div class="tprow"><span class="pill ok">OD</span><span>Read ahead from the electronic horizon</span></div>
           <p class="xs mute" style="margin:0">The MCE checks every predicted state</p></div>
         <div class="card col" style="flex:0.95 1 0;gap:12px"><h4>Value iteration on the tree ${R("bellman1957dynamic")}</h4>
-          <div class="eqbox" style="text-align:left"><div class="eq" style="font-size:28px"><i>V</i>(<i>s</i>) ← max<sub><i>a</i> ∈ ${Aens()}</sub> [ <i>R</i>(<i>s</i>, <i>a</i>) + <i>γ</i> Σ<sub><i>s</i>′</sub> <i>P</i>(<i>s</i>′ | <i>s</i>, <i>a</i>) <i>V</i>(<i>s</i>′) ]</div>
+          <div class="eqbox" style="text-align:left"><div class="eq" style="font-size:28px"><i>V</i>(<i>s</i>) ← max<sub><i>a</i> ∈ ${Aens()}</sub> [ <i>R</i>(<i>s</i>, <i>a</i>) + <i>γ</i> <span class="lim sum"><span class="o">∑</span><span class="u"><i>s</i>′ ∈ <i>S</i></span></span> <i>P</i>(<i>s</i>′ | <i>s</i>, <i>a</i>) <i>V</i>(<i>s</i>′) ]</div>
             <div class="eq" style="font-size:28px"><i>a<sub>t</sub></i> = argmax<sub><i>a</i> ∈ ${Aens("s<sub>0</sub>")}</sub> <i>Q</i>(<i>s</i><sub>0</sub>, <i>a</i>)</div></div>
           <h4 style="margin-top:4px">Why value iteration</h4>
           <ul class="list" style="font-size:24px;gap:12px">

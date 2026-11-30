@@ -1028,3 +1028,5 @@ ul.chk li::before { content: "✔"; position: absolute; left: 0; color: var(--ok
 ul.chk ul { list-style: none; margin: 10px 0 0 40px; padding: 0; display: flex; flex-direction: column; gap: 6px; font-size: 27px; color: #33404f; }
 ul.chk ul li { position: relative; padding-left: 40px; }
 ul.chk b { color: var(--navy); }
+.lim.sum .o { font-size: 1.45em; line-height: 0.9; font-family: "Cambria Math", "STIX Two Math", serif; }
+.lim.sum .u { margin-top: 2px; }
