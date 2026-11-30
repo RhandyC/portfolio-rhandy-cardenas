@@ -255,7 +255,7 @@
   const sections = [
     { id: "intro", short: "Intro", n: 1, page: "sec-intro", kicker: "Introduction", title: "Introduction", toc: "Introduction",
       ch: "Introduction",
-      thread: ["The ODD", "Monitored, not decided", "The problem", "The idea", "The aim", "The contributions"],
+      thread: ["The ODD", "Monitored, not decided", "The problem", "The idea", "The aim"],
       sub: "As conditions change, can the vehicle keep deciding safely?" },
     { id: "sota", short: "State of the art", n: 2, page: "sec-sota", kicker: "State of the art", title: "State of the art", toc: "State of the art",
       ch: "State of the art",
@@ -371,11 +371,6 @@
       title: "Fail-operational decision-making",
       notes: "What we want instead: anticipate, then decide. The vehicle looks further ahead and avoids the future states that lead to an ODD exit. (next) This is fail-operational decision-making: the vehicle foresees the changes of its context and adapts proactively, before the rain, instead of reacting once it is there. It stays operational, keeping safety and comfort, avoids a disengagement, and a fallback maneuver always remains ensured.",
       video: { src: A + "problem.mp4?v=7", parts: [[16.0, "Anticipate, then decide"], [22.8, "Fail-operational decision-making"]] } },
-
-    { id: "contrib", cite: ["CARDENAS2025162", "11097482"], th: "The contributions", type: "outline", sec: "intro", kicker: "Contributions and outline", time: 60,
-      title: "Outline",
-      notes: "How we get there. Four contributions, one principle: capability precedes choice. Each one answers a question. The first three are the method, each illustrated with its animations; the fourth is the validation of all of them, in simulation and on a prototype vehicle. Each line links to its part.",
- },
 
     // ================================================================ 2. fundamentals and state of the art
     { id: "sec-sota", type: "section", sec: "sota", dark: true, title: "Fundamentals and state of the art", time: 10 },
@@ -824,7 +819,7 @@
     { id: "thanks", type: "thanks", sec: "concl", dark: true, title: "Thank you", time: 0,
       notes: "Thank you. I am ready for your questions.",
       html: `<video class="bg" muted playsinline preload="none" data-src="${V}fog.mp4" data-start="81" aria-hidden="true"></video><div class="stand"><div class="big">Thank you</div><div class="rule"></div><div class="sub">Questions and discussion</div>
-        <div class="links"><a data-go="contrib">Contributions</a><a data-go="evidence">Evidence</a><a data-go="bindex">Appendix</a></div></div>` },
+        <div class="links"><a data-go="agenda">Outline</a><a data-go="evidence">Contributions</a><a data-go="bindex">Appendix</a></div></div>` },
   ];
 
   // ================================================================ appendix
