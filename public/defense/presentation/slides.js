@@ -743,24 +743,28 @@ const archFinal = (over = "") => { const n = ++archN; return ARCH
       notes: "A practical case, in simulation. The vehicle estimates the intention of the others: the arrow shows it. Use case 1, a cut-in: the car behind the truck is about to cut in, but has not moved yet. Some particles hold the cut-in; the planner evaluates each future with its consequences, and changes lane before the car does. Use case 2, a vehicle entering the highway: the ego vehicle leaves room for it.",
       video: { src: V + "intentions_sim.mp4", parts: [[0.0, "A cut-in, and a vehicle entering the highway"]] } },
 
-    { id: "r-forecast", sec: "c3", c: ["C3", "C4"], kicker: "Example · wrong fog forecast", time: 60,
+    { id: "r-forecast", sec: "c3", c: ["C3", "C4"], kicker: "Example · wrong fog forecast", time: 90, steps: 2,
       title: "With a wrong forecast, the ODD-POMDP passes the fog in 93 of 100 runs",
-      notes: "The situation. The electronic horizon announces a fog bank, but the real fog starts earlier, or is denser, than announced. 100 runs per planner, same seeds. The ODD-MDP takes the forecast as exact: in half of the runs it arrives too fast, loses Keep Lane and ends with an MRM, so it drives through the fog in 47 runs. The ODD-POMDP keeps several hypotheses on where the fog starts and how dense it is, 32 particles, and keeps an action only if it is ensured for 90 percent of them. It is more conservative: it slows down earlier, and drives through the fog in 93 runs. No collision for either planner. The price is computation: about 300 ms per decision for the ODD-POMDP, against about 25 ms for the ODD-MDP.",
-      backups: ["b-conf"],
-      html: `<div class="row grow" style="gap:24px;align-items:stretch">
-        <div class="card col" style="flex:1.05 1 0;gap:12px;justify-content:center"><h4 style="margin:0">The fog comes earlier, or denser, than announced</h4>
-          <img src="${F}forecast_situation.png" alt="The electronic horizon announces a fog further ahead than the real one" style="width:100%;border-radius:12px"></div>
-        <div class="col" style="flex:0.95 1 0;gap:18px">
-          <div class="card col" style="gap:22px;justify-content:center;flex:1"><h4 style="margin:0">Drives through the fog, 100 runs</h4>
+      notes: "The situation. The electronic horizon announces a fog bank, but the real fog starts earlier, or is denser, than announced. The ODD-MDP takes the forecast as exact. The ODD-POMDP keeps 32 hypotheses on where the fog starts and how dense it is, corrected on board with the measured visibility. (1) The threshold tau sets how cautious the planner is: the highest speed at which Keep Lane stays ensured, before the announced fog. With tau equal to 0.5, almost as the exact forecast; with 0.9, the slowdown starts earlier; with 1, earlier still and lower, too conservative. We chose 0.9. (2) Results over 100 runs per planner, same seeds. The ODD-MDP arrives too fast in half of the runs and ends with an MRM: it drives through the fog in 47 runs. The ODD-POMDP slows down earlier and drives through the fog in 93. No collision for either planner. The price is computation: about 300 ms per decision against about 25 ms.",
+      backups: ["r-forecast-tau", "b-conf"],
+      html: `<div class="row grow" style="gap:22px;align-items:stretch">
+        <div class="col" style="flex:1.1 1 0;gap:16px;min-height:0">
+          <div class="card col tight" style="gap:8px"><h4 style="margin:0">The fog comes earlier, or denser, than announced</h4>
+            <img src="${F}forecast_situation.png" alt="The electronic horizon announces a fog further ahead than the real one" style="width:100%;border-radius:10px"></div>
+          <div class="card col tight grow" data-step="1" style="gap:6px;min-height:0"><h4 style="margin:0">Highest speed with Keep Lane ensured, for each <i class="m" style="text-transform:none">τ</i></h4>
+            <div style="flex:1;min-height:0;display:flex;justify-content:center"><img src="${F}admissible_speed.png" alt="Highest speed with Keep Lane ensured before the announced fog, exact forecast and three thresholds" style="max-width:100%;max-height:100%;object-fit:contain"></div></div>
+        </div>
+        <div class="col" data-step="2" style="flex:0.9 1 0;gap:16px">
+          <div class="card col" style="gap:20px;justify-content:center;flex:1"><h4 style="margin:0">Drives through the fog, 100 runs</h4>
             <div class="sbars">
               <div class="sb"><b>ODD-MDP</b><div class="sbt"><span class="pass" style="flex:47">47</span><span class="mrm" style="flex:53">53</span></div></div>
               <div class="sb hl"><b>ODD-POMDP</b><div class="sbt"><span class="pass" style="flex:93">93</span><span class="mrm" style="flex:7">7</span></div></div>
             </div>
             <div class="sleg"><span><i class="pass"></i>Through the fog</span><span><i class="mrm"></i>Stops (MRM)</span></div></div>
-          <div class="card ok tight"><h3 style="margin:0">Several hypotheses on the fog, an earlier slowdown</h3></div>
+          <div class="card ok tight"><h3 style="margin:0">32 hypotheses on the fog, <i class="m">τ</i> = 0.9, an earlier slowdown</h3></div>
           <div class="row" style="gap:16px">
-            <div class="card tight stat grow"><span class="v" style="font-size:36px">≈ 25 ms</span><span class="l">ODD-MDP, per decision</span></div>
-            <div class="card tight stat grow"><span class="v" style="font-size:36px">≈ 300 ms</span><span class="l">ODD-POMDP, per decision</span></div></div>
+            <div class="card tight stat grow"><span class="v" style="font-size:34px">≈ 25 ms</span><span class="l">ODD-MDP, per decision</span></div>
+            <div class="card tight stat grow"><span class="v" style="font-size:34px">≈ 300 ms</span><span class="l">ODD-POMDP, per decision</span></div></div>
         </div></div>` },
 
     { id: "sec-concl", type: "section", sec: "concl", dark: true, title: "Conclusion and perspectives", time: 10 },
