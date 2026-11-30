@@ -10,6 +10,157 @@
   const A = "../../videos/defense/";        // animations of the defense page
   const V = "video/";                       // use-case videos
   const F = "fig/";
+  const ARCH = `<div class="ar zm" data-dim="6">
+        <div class="ov" data-dim="1">
+        <div class="frm" style="left:0;top:0;width:340px;height:712px"><span class="frt">Input preparation</span></div>
+        <div class="pn" style="left:14px;top:40px;width:312px;height:160px"><div class="ph"><span class="k">A</span>Context sources</div>
+          <div class="pb"><div><b>Perception &amp; localization</b><div class="t">cameras · LiDAR · radar · GNSS</div></div><div><b>V2X</b> <span class="t">vehicles, infrastructure</span></div><div><b>Digital map</b> <span class="t">road topology</span></div></div></div>
+        <div class="pn" style="left:14px;top:238px;width:312px;height:92px"><div class="ph"><span class="k">B</span>World model</div><div class="pb">Fusion, tracking, context update</div></div>
+        <div class="pn" style="left:14px;top:368px;width:312px;height:334px"><div class="ph"><span class="k">C</span>State representation</div>
+          <div class="pb ctr"><div class="eqs"><i>𝒮</i> = OD × <i>p</i><sub>ego</sub> × {<i>p<sub>i</sub></i>}</div><div class="t">Operational domain (OD)</div><img src="${F}arch_od.jpg" alt="Operational domain: weather, road type, speed limit" style="width:270px"><div class="t">Dynamic scenario, ego and other vehicles</div><img src="${F}arch_scen.jpg" alt="Ego vehicle and surrounding vehicles" style="width:228px"></div></div>
+        <div class="pn" style="left:0;top:752px;width:340px;height:100px"><div class="ph"><span class="k">G</span>Input environment</div><img class="cover" src="${F}arch_env.jpg" alt="Highway traffic"></div>
+
+        <div class="pn" style="left:430px;top:0;width:940px;height:196px"><div class="ph"><span class="k">D</span>Strategic layer<span class="s">Mission and route planning at the road-network level</span></div>
+          <div class="pb row"><img src="${F}arch_city.jpg" alt="Route on a city map" style="width:640px;height:107px;border-radius:8px"><div class="rp"><b>Route plan <i>𝓡</i></b><ul><li>Road segments</li><li>Upcoming exit</li><li>Destination</li></ul></div></div></div>
+
+        <div class="pn tac" style="left:430px;top:262px;width:940px;height:447px"><div class="ph"><span class="k">E</span>Tactical layer<span class="s">Maneuver decisions with ensured maneuver capabilities</span><span class="tag">Contribution</span></div></div>
+
+        <div class="pn" style="left:1460px;top:262px;width:332px;height:447px"><div class="ph"><span class="k">F</span>Operational layer</div></div>
+        <div class="pn sb" style="left:1474px;top:304px;width:304px;height:164px"><div class="ph"><span class="k">F1</span>ADAS features selector</div><img src="${F}arch_adas.png" alt="ACC, LCA, SALC and MRM execution" style="width:288px;margin:6px 6px 0"></div>
+        <div class="pn sb" style="left:1474px;top:498px;width:304px;height:96px"><div class="ph"><span class="k">F2</span>Trajectory planner</div><img src="${F}arch_traj.jpg" alt="Reference trajectory" style="width:288px;margin:2px 6px 0"></div>
+        <div class="pn sb" style="left:1474px;top:622px;width:304px;height:78px"><div class="ph"><span class="k">F3</span>Low-level control</div><div class="pb ctr" style="justify-content:center;flex:1;padding:4px 8px">Lateral and longitudinal control</div></div>
+
+        <svg class="wires" viewBox="0 0 1792 852" aria-hidden="true">
+          <defs><marker id="arA-n" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#063669"/></marker></defs>
+          <g marker-end="url(#arA-n)">
+            <path class="w" d="M170 200 V234"/><path class="w" d="M170 330 V364"/>
+            <path class="w" d="M326 284 H392 V100 H426"/>
+            <path class="w" d="M326 520 H426"/><path class="w" d="M900 196 V258"/>
+            <path class="w" d="M1370 380 H1470"/>
+            <path class="w" d="M1626 468 V494"/><path class="w" d="M1626 594 V618"/>
+            <path class="w" d="M1626 700 V806 H344"/><path class="w" d="M170 752 V716"/>
+          </g>
+          <text class="vl" transform="translate(381 192) rotate(-90)" text-anchor="middle">Map + ego pose</text>
+        </svg>
+        <div class="sig" style="left:182px;top:207px">Observations</div>
+        <div class="sig" style="left:182px;top:331px;font-size:13.5px;line-height:1.15">Integrated world<br>representation</div>
+        <div class="sig" style="left:346px;top:466px">Current<br>state <i>s</i><sub>0</sub></div>
+        <div class="sig" style="left:914px;top:214px">Route plan <i>𝓡</i></div>
+        <div class="sig zh" style="left:1080px;top:344px;width:282px;text-align:right">Current action <i>a<sub>t</sub></i> = (<i>m<sub>t</sub></i>, <i>θ<sub>t</sub></i>)</div>
+        <div class="sig" style="left:1634px;top:471px;font-size:13.5px">Selected feature + <i>θ<sub>t</sub></i></div>
+        <div class="sig" style="left:1634px;top:597px;font-size:13.5px">Reference trajectory <i>T</i></div>
+        <div class="sig" style="left:1180px;top:778px">Control commands <i>u<sub>t</sub></i></div>
+        <div class="sig" style="left:182px;top:722px">Measurements</div>
+        </div>
+        <div class="q" data-until="1" style="left:430px;top:372px;width:940px"><div class="qm">?</div><div class="qt">Which maneuver, and when?</div></div>
+
+        <div class="dt">
+        <div class="pn after" data-step="1" style="left:110px;top:386px;width:552px;height:240px"><div class="ph"><span class="k">E2</span>Planning horizon builder<span class="s">states (MDP) · beliefs (POMDP)</span></div></div>
+
+        <div class="pn" data-step="2" style="left:110px;top:96px;width:552px;height:240px"><div class="ph"><span class="k">E1</span>Maneuver Capability Estimator<span class="tag cap">Monitoring</span></div>
+          <div class="mce">
+            <div><h5>Sense</h5><span class="sk l">Sense skill 1</span><span class="sk b">Sense skill 2</span><span class="sk k">Sense skill 3</span></div>
+            <div><h5>Think</h5><span class="sk l">Think skill 1</span><span class="sk b">Think skill 2</span><span class="sk k">Think skill 3</span></div>
+            <div><h5>Act</h5><span class="sk b">Act skill 1</span><span class="sk l">Act skill 2</span><span class="sk k">Act skill 3</span></div>
+          </div>
+          <div class="lg"><span class="sk k sw"></span>KL requires <span class="sk l sw"></span>LCL requires · ensured if all its skills hold in <i>s<sub>i</sub></i></div></div>
+
+        <div class="pn mg" data-step="4" style="left:760px;top:96px;width:400px;height:240px"><div class="ph"><span class="k"><i>𝓜</i></span>MDP / POMDP with ensured maneuvers</div>
+          <div class="pb"><ul class="ls"><li>States <i>s<sub>i</sub></i>, or beliefs <i>b<sub>i</sub></i>, up to horizon <i>H</i></li><li>Actions restricted to <i>A</i><sub>ens</sub>(<i>s<sub>i</sub></i>)</li><li>Predicted transitions (<i>s<sub>i</sub></i>, <i>a</i>, <i>s′</i>)</li></ul><div class="t" style="margin-top:4px"><b class="mgt">Capability enters the model</b> before the policy is optimized</div></div></div>
+
+        <div class="pn" data-step="3" style="left:760px;top:430px;width:400px;height:196px"><div class="ph"><span class="k">E3</span>State predictor<span class="s">+ electronic horizon (V2X)</span></div>
+          <div class="e3"><figure><img src="${F}arch_e3in.jpg" alt="Input state and lane change to the left"><figcaption>state <i>s<sub>i</sub></i> + maneuver <i>a</i></figcaption></figure><span class="ar1">→</span><figure><img src="${F}arch_e3out.jpg" alt="Predicted state"><figcaption>predicted state <i>s′</i></figcaption></figure></div>
+          <div class="eqs" style="text-align:center;font-size:19px"><i>s′</i> = <i>f</i>(<i>s<sub>i</sub></i>, <i>a</i>), &nbsp;<i>a</i> ∈ <i>A</i><sub>ens</sub>(<i>s<sub>i</sub></i>)</div></div>
+
+        <div class="pn" data-step="4" style="left:1210px;top:130px;width:566px;height:496px"><div class="ph"><span class="k">E4</span>Policy planner<span class="tag cho">Choice</span></div>
+          <div class="e4">
+            <div class="blk"><div class="sh"><span class="k">E4.1</span>Reward evaluation</div>
+              <table class="rw"><tr><td>Safety</td><td>collision, TTC / TIV risk</td><td><i>R</i><sub>col</sub>, <i>R</i><sub>risk</sub></td></tr>
+                <tr><td>Legal</td><td>speed limit</td><td><i>R</i><sub>legal</sub></td></tr>
+                <tr><td>Progress</td><td>driving speed</td><td><i>R</i><sub>speed</sub></td></tr>
+                <tr><td>Route</td><td>itinerary lane, next exit</td><td><i>R</i><sub>route</sub></td></tr>
+                <tr><td>Operability</td><td>ensured maneuvers, MRM</td><td><i>R</i><sub>op</sub>, <i>R</i><sub>time</sub></td></tr></table>
+              <div class="eqs" style="text-align:center;margin-top:6px"><i>R</i>(<i>s</i>) = Σ<sub><i>k</i></sub> <i>W<sub>k</sub></i> <i>R<sub>k</sub></i>(<i>s</i>)</div></div>
+            <div class="blk"><div class="sh"><span class="k">E4.2</span>Solver</div>
+              <div class="eqs" style="font-size:20px;text-align:center"><i>V</i>(<i>s</i>) = max<sub><i>a</i> ∈ <i>A</i><sub>ens</sub>(<i>s</i>)</sub> [ <i>R</i>(<i>s</i>, <i>a</i>) + <i>γ</i> Σ<sub><i>s′</i></sub> <i>P</i>(<i>s′</i> | <i>s</i>, <i>a</i>) <i>V</i>(<i>s′</i>) ]</div>
+              <div class="t" style="text-align:center">value iteration (MDP) · Monte Carlo tree search (POMDP)</div>
+              <div class="cpc1">max over <i>A</i><sub>ens</sub>(<i>s</i>) only, <b>capability precedes choice</b></div></div>
+            <div class="po">Policy <i>π</i></div>
+          </div></div>
+
+        <div class="outc" data-step="5" style="left:110px;top:660px;width:1340px;height:176px">
+          <div class="o1"><div class="ot">A sequence of maneuvers</div><div class="eqs big"><i>π</i>(<i>s</i><sub>0</sub>) = <i>A</i><sub>1</sub> → <i>A</i><sub>2</sub> → <i>A</i><sub>3</sub></div><div class="t">here keep lane → change left → change right</div></div>
+          <img src="${F}arch_pol.jpg" alt="Sequence KL, LCL, LCR" style="width:540px;border-radius:8px">
+          <div class="o3"><b>Only <i>A</i><sub>1</sub> is executed</b><div class="t">then the plan is rebuilt from the new state (receding horizon)</div></div></div>
+
+        <svg class="wires" viewBox="0 0 1792 852" aria-hidden="true">
+          <defs><marker id="arB-n" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#063669"/></marker>
+          <marker id="arB-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10z" fill="#a8237e"/></marker></defs>
+          <g transform="translate(-118 0)">
+            <g data-step="5"><path class="w am" d="M290 535 L470 490 L640 522 L724 522"/></g>
+            <g class="after" data-step="1"><path class="w" d="M124 535 H258" marker-end="url(#arB-n)"/>
+              <g class="nd"><circle cx="290" cy="535" r="28"/><text class="nt" x="290" y="537">s₀</text></g></g>
+            <g data-step="2">
+              <path class="w" d="M380 384 V340" marker-end="url(#arB-n)"/>
+              <path class="w" d="M640 338 V382" marker-end="url(#arB-n)"/>
+              <path class="w" d="M317 528 L444 497" marker-end="url(#arB-n)"/>
+              <path class="w" d="M316 546 L444 581" marker-end="url(#arB-n)"/>
+              <path class="w bad" d="M300 562 L321 603"/><text class="xx" x="325" y="613">✕</text>
+              <text class="el" x="366" y="503">KL</text><text class="el" x="384" y="586">LCL</text><text class="el bad" x="250" y="606">LCR</text>
+            </g>
+            <g data-step="3">
+              <path class="w" d="M780 470 H874" marker-end="url(#arB-n)"/>
+              <path class="w" d="M878 590 H784" marker-end="url(#arB-n)"/>
+              <path class="w" d="M492 486 L616 472" marker-end="url(#arB-n)"/>
+              <path class="w" d="M491 497 L617 517" marker-end="url(#arB-n)"/>
+              <path class="w" d="M492 588 L616 584" marker-end="url(#arB-n)"/>
+              <path class="w bad" d="M486 603 L540 613"/><text class="xx" x="546" y="620">✕</text>
+              <text class="el" x="546" y="471">KL</text><text class="el" x="530" y="530">LCL</text><text class="el" x="546" y="580">KL</text>
+              <g class="nd p"><circle cx="470" cy="490" r="22"/><text class="nt" x="470" y="492">s₁</text></g>
+              <g class="nd p"><circle cx="470" cy="588" r="22"/><text class="nt" x="470" y="590">s₂</text></g>
+              <g class="nd p"><circle cx="640" cy="470" r="20"/><text class="nt sm" x="640" y="472">s₃</text></g>
+              <g class="nd p"><circle cx="640" cy="522" r="20"/><text class="nt sm" x="640" y="524">s₄</text></g>
+              <g class="nd p"><circle cx="640" cy="584" r="20"/><text class="nt sm" x="640" y="586">s₅</text></g>
+              <text class="dots" x="700" y="476">…</text><text class="dots" x="700" y="590">…</text>
+              <text class="dl" x="290" y="446">depth 0</text><text class="dl" x="470" y="446">depth 1</text><text class="dl" x="640" y="446">depth 2</text><text class="dl" x="738" y="446">… <tspan font-style="italic" font-family="Cambria Math, serif">H</tspan></text>
+              <text class="el bad" x="672" y="616" style="font-size:13px">✕ not ensured</text>
+            </g>
+            <g data-step="5">
+              <circle class="ring" cx="470" cy="490" r="27"/><circle class="ring" cx="640" cy="522" r="25"/>
+              <text class="el am" x="680" y="514">LCR</text>
+            </g>
+          </g>
+          <g data-step="4">
+            <path class="w mg" d="M662 410 H712 V214 H754" marker-end="url(#arB-m)"/>
+            <path class="w mg" d="M1160 214 H1204" marker-end="url(#arB-m)"/>
+            <path class="w" d="M1250 74 V126" marker-end="url(#arB-n)"/>
+          </g>
+          <g data-step="5">
+            <path class="w" d="M1330 626 V656" marker-end="url(#arB-n)"/>
+            <path class="w" d="M1450 748 H1782" marker-end="url(#arB-n)"/>
+          </g>
+        </svg>
+        <div class="sig after" data-step="1" style="left:14px;top:498px"><i>s</i><sub>0</sub> / <i>b</i><sub>0</sub></div>
+        <div class="sig t after" data-step="1" style="left:14px;top:546px">from C</div>
+        <div class="sig" data-step="2" style="left:104px;top:349px;width:150px;text-align:right">Query with state <i>s<sub>i</sub></i></div>
+        <div class="sig" data-step="2" style="left:532px;top:347px"><i>A</i><sub>ens</sub>(<i>s<sub>i</sub></i>)</div>
+        <div class="sig" data-step="3" style="left:668px;top:440px"><i>s<sub>i</sub></i>, <i>A</i><sub>ens</sub>(<i>s<sub>i</sub></i>)</div>
+        <div class="sig" data-step="3" style="left:672px;top:597px">(<i>s<sub>i</sub></i>, <i>a</i>, <i>s′</i>)</div>
+        <div class="sig" data-step="4" style="left:1262px;top:84px">Route plan <i>𝓡</i> from D</div>
+        <div class="sig" data-step="5" style="left:1342px;top:630px">policy <i>π</i></div>
+        <div class="sig" data-step="5" style="left:1490px;top:714px"><i>a<sub>t</sub></i> = (<i>m<sub>t</sub></i>, <i>θ<sub>t</sub></i>)</div>
+        <div class="sig t" data-step="5" style="left:1470px;top:758px;line-height:1.2">current action, to the<br>ADAS features selector (F1)</div>
+        </div>
+      </div>`;
+  // the architecture in its final state (all steps shown), for the later zoom and recap slides
+  let archN = 0;
+  const archFinal = (over = "") => { const n = ++archN; return ARCH
+    .replace('class="ar zm" data-dim="6"', 'class="ar zm dim"')
+    .replace('class="ov" data-dim="1"', 'class="ov dim"')
+    .replace(/ data-step="\d+"/g, "")
+    .replace(/ data-until="1"/g, ' style="display:none"')
+    .replace(/(id="|#)ar([A-Z])-([a-z])/g, `$1ar$2-$3${n}`)
+    .replace(/<\/div>\s*$/, over + "</div>"); };
   const fig = (src, alt, h) => `<div class="fig" style="${h ? `height:${h}px` : "flex:1 1 0"}"><img src="${F}${src}" alt="${alt}"></div>`;
   const go = (id, text) => `<a class="go" data-go="${id}" href="#/${id}">${text}</a>`;
   const Uens = (s = "S") => `<i>U</i><sub>ens</sub>(<i>${s}</i>)`;
@@ -259,148 +410,7 @@
     { id: "architecture", sec: "c1", kicker: "Our answer: ODD-aptive", time: 170, steps: 6,
       title: "The ODD-aptive architecture, and its tactical layer",
       notes: "The ODD-aptive architecture, read as a loop. On the left, input preparation: the context sources (perception, V2X, map) feed the world model, which gives the tactical state s = OD × ego × surrounding vehicles. The decision follows Michon's three levels. The strategic layer plans the route from the map and the ego pose, and passes the route plan R. The tactical layer, our contribution, receives the current state s0 and the route plan, and decides which maneuver and when. Its current action a_t = (m_t, θ_t) goes to the operational layer: the ADAS features selector activates ACC, LCA, SALC or the MRM with its parameters, the trajectory planner gives the reference trajectory T, and low-level control sends the commands u_t to the vehicle. The measurements close the loop. (1) Zoom into the tactical layer. The current state, or belief, becomes the root s0 of the planning horizon builder. (2) For each state, the builder queries the MCE, which monitors the Sense, Think and Act skills each maneuver requires, and returns the ensured maneuvers A_ens(s). Here the lane change to the right is not ensured, so it is never expanded. (3) The state predictor computes the next state of each ensured maneuver, using the electronic horizon for the conditions ahead; query and prediction repeat up to the horizon H. (4) The result is an MDP, or a POMDP, whose actions are only ensured maneuvers: capability enters the model before the policy planner chooses. The reward combines safety, legal, progress, route and operability; the solver applies Bellman restricted to A_ens. (5) The output is a sequence of maneuvers, here keep lane, change left, then change right. Only the first one is executed, as an ADAS feature with its parameters; then the plan is rebuilt from the new state. (6) Back to the whole architecture, now with the tactical layer filled: the capability estimator, the horizon builder, the state predictor, the MDP or POMDP and the policy planner, between the state from the world model and the action sent to the operational layer.",
-      html: `<div class="ar zm" data-dim="6">
-        <div class="ov" data-dim="1">
-        <div class="frm" style="left:0;top:0;width:340px;height:712px"><span class="frt">Input preparation</span></div>
-        <div class="pn" style="left:14px;top:40px;width:312px;height:160px"><div class="ph"><span class="k">A</span>Context sources</div>
-          <div class="pb"><div><b>Perception &amp; localization</b><div class="t">cameras · LiDAR · radar · GNSS</div></div><div><b>V2X</b> <span class="t">vehicles, infrastructure</span></div><div><b>Digital map</b> <span class="t">road topology</span></div></div></div>
-        <div class="pn" style="left:14px;top:238px;width:312px;height:92px"><div class="ph"><span class="k">B</span>World model</div><div class="pb">Fusion, tracking, context update</div></div>
-        <div class="pn" style="left:14px;top:368px;width:312px;height:334px"><div class="ph"><span class="k">C</span>State representation</div>
-          <div class="pb ctr"><div class="eqs"><i>𝒮</i> = OD × <i>p</i><sub>ego</sub> × {<i>p<sub>i</sub></i>}</div><div class="t">Operational domain (OD)</div><img src="${F}arch_od.jpg" alt="Operational domain: weather, road type, speed limit" style="width:270px"><div class="t">Dynamic scenario, ego and other vehicles</div><img src="${F}arch_scen.jpg" alt="Ego vehicle and surrounding vehicles" style="width:228px"></div></div>
-        <div class="pn" style="left:0;top:752px;width:340px;height:100px"><div class="ph"><span class="k">G</span>Input environment</div><img class="cover" src="${F}arch_env.jpg" alt="Highway traffic"></div>
-
-        <div class="pn" style="left:430px;top:0;width:940px;height:196px"><div class="ph"><span class="k">D</span>Strategic layer<span class="s">Mission and route planning at the road-network level</span></div>
-          <div class="pb row"><img src="${F}arch_city.jpg" alt="Route on a city map" style="width:640px;height:107px;border-radius:8px"><div class="rp"><b>Route plan <i>𝓡</i></b><ul><li>Road segments</li><li>Upcoming exit</li><li>Destination</li></ul></div></div></div>
-
-        <div class="pn tac" style="left:430px;top:262px;width:940px;height:447px"><div class="ph"><span class="k">E</span>Tactical layer<span class="s">Maneuver decisions with ensured maneuver capabilities</span><span class="tag">Contribution</span></div></div>
-
-        <div class="pn" style="left:1460px;top:262px;width:332px;height:447px"><div class="ph"><span class="k">F</span>Operational layer</div></div>
-        <div class="pn sb" style="left:1474px;top:304px;width:304px;height:164px"><div class="ph"><span class="k">F1</span>ADAS features selector</div><img src="${F}arch_adas.png" alt="ACC, LCA, SALC and MRM execution" style="width:288px;margin:6px 6px 0"></div>
-        <div class="pn sb" style="left:1474px;top:498px;width:304px;height:96px"><div class="ph"><span class="k">F2</span>Trajectory planner</div><img src="${F}arch_traj.jpg" alt="Reference trajectory" style="width:288px;margin:2px 6px 0"></div>
-        <div class="pn sb" style="left:1474px;top:622px;width:304px;height:78px"><div class="ph"><span class="k">F3</span>Low-level control</div><div class="pb ctr" style="justify-content:center;flex:1;padding:4px 8px">Lateral and longitudinal control</div></div>
-
-        <svg class="wires" viewBox="0 0 1792 852" aria-hidden="true">
-          <defs><marker id="arA-n" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#063669"/></marker></defs>
-          <g marker-end="url(#arA-n)">
-            <path class="w" d="M170 200 V234"/><path class="w" d="M170 330 V364"/>
-            <path class="w" d="M326 284 H392 V100 H426"/>
-            <path class="w" d="M326 520 H426"/><path class="w" d="M900 196 V258"/>
-            <path class="w" d="M1370 380 H1470"/>
-            <path class="w" d="M1626 468 V494"/><path class="w" d="M1626 594 V618"/>
-            <path class="w" d="M1626 700 V806 H344"/><path class="w" d="M170 752 V716"/>
-          </g>
-          <text class="vl" transform="translate(381 192) rotate(-90)" text-anchor="middle">Map + ego pose</text>
-        </svg>
-        <div class="sig" style="left:182px;top:207px">Observations</div>
-        <div class="sig" style="left:182px;top:331px;font-size:13.5px;line-height:1.15">Integrated world<br>representation</div>
-        <div class="sig" style="left:346px;top:466px">Current<br>state <i>s</i><sub>0</sub></div>
-        <div class="sig" style="left:914px;top:214px">Route plan <i>𝓡</i></div>
-        <div class="sig zh" style="left:1080px;top:344px;width:282px;text-align:right">Current action <i>a<sub>t</sub></i> = (<i>m<sub>t</sub></i>, <i>θ<sub>t</sub></i>)</div>
-        <div class="sig" style="left:1634px;top:471px;font-size:13.5px">Selected feature + <i>θ<sub>t</sub></i></div>
-        <div class="sig" style="left:1634px;top:597px;font-size:13.5px">Reference trajectory <i>T</i></div>
-        <div class="sig" style="left:1180px;top:778px">Control commands <i>u<sub>t</sub></i></div>
-        <div class="sig" style="left:182px;top:722px">Measurements</div>
-        </div>
-        <div class="q" data-until="1" style="left:430px;top:372px;width:940px"><div class="qm">?</div><div class="qt">Which maneuver, and when?</div></div>
-
-        <div class="dt">
-        <div class="pn after" data-step="1" style="left:110px;top:386px;width:552px;height:240px"><div class="ph"><span class="k">E2</span>Planning horizon builder<span class="s">states (MDP) · beliefs (POMDP)</span></div></div>
-
-        <div class="pn" data-step="2" style="left:110px;top:96px;width:552px;height:240px"><div class="ph"><span class="k">E1</span>Maneuver Capability Estimator<span class="tag cap">Monitoring</span></div>
-          <div class="mce">
-            <div><h5>Sense</h5><span class="sk l">Sense skill 1</span><span class="sk b">Sense skill 2</span><span class="sk k">Sense skill 3</span></div>
-            <div><h5>Think</h5><span class="sk l">Think skill 1</span><span class="sk b">Think skill 2</span><span class="sk k">Think skill 3</span></div>
-            <div><h5>Act</h5><span class="sk b">Act skill 1</span><span class="sk l">Act skill 2</span><span class="sk k">Act skill 3</span></div>
-          </div>
-          <div class="lg"><span class="sk k sw"></span>KL requires <span class="sk l sw"></span>LCL requires · ensured if all its skills hold in <i>s<sub>i</sub></i></div></div>
-
-        <div class="pn mg" data-step="4" style="left:760px;top:96px;width:400px;height:240px"><div class="ph"><span class="k"><i>𝓜</i></span>MDP / POMDP with ensured maneuvers</div>
-          <div class="pb"><ul class="ls"><li>States <i>s<sub>i</sub></i>, or beliefs <i>b<sub>i</sub></i>, up to horizon <i>H</i></li><li>Actions restricted to <i>A</i><sub>ens</sub>(<i>s<sub>i</sub></i>)</li><li>Predicted transitions (<i>s<sub>i</sub></i>, <i>a</i>, <i>s′</i>)</li></ul><div class="t" style="margin-top:4px"><b class="mgt">Capability enters the model</b> before the policy is optimized</div></div></div>
-
-        <div class="pn" data-step="3" style="left:760px;top:430px;width:400px;height:196px"><div class="ph"><span class="k">E3</span>State predictor<span class="s">+ electronic horizon (V2X)</span></div>
-          <div class="e3"><figure><img src="${F}arch_e3in.jpg" alt="Input state and lane change to the left"><figcaption>state <i>s<sub>i</sub></i> + maneuver <i>a</i></figcaption></figure><span class="ar1">→</span><figure><img src="${F}arch_e3out.jpg" alt="Predicted state"><figcaption>predicted state <i>s′</i></figcaption></figure></div>
-          <div class="eqs" style="text-align:center;font-size:19px"><i>s′</i> = <i>f</i>(<i>s<sub>i</sub></i>, <i>a</i>), &nbsp;<i>a</i> ∈ <i>A</i><sub>ens</sub>(<i>s<sub>i</sub></i>)</div></div>
-
-        <div class="pn" data-step="4" style="left:1210px;top:130px;width:566px;height:496px"><div class="ph"><span class="k">E4</span>Policy planner<span class="tag cho">Choice</span></div>
-          <div class="e4">
-            <div class="blk"><div class="sh"><span class="k">E4.1</span>Reward evaluation</div>
-              <table class="rw"><tr><td>Safety</td><td>collision, TTC / TIV risk</td><td><i>R</i><sub>col</sub>, <i>R</i><sub>risk</sub></td></tr>
-                <tr><td>Legal</td><td>speed limit</td><td><i>R</i><sub>legal</sub></td></tr>
-                <tr><td>Progress</td><td>driving speed</td><td><i>R</i><sub>speed</sub></td></tr>
-                <tr><td>Route</td><td>itinerary lane, next exit</td><td><i>R</i><sub>route</sub></td></tr>
-                <tr><td>Operability</td><td>ensured maneuvers, MRM</td><td><i>R</i><sub>op</sub>, <i>R</i><sub>time</sub></td></tr></table>
-              <div class="eqs" style="text-align:center;margin-top:6px"><i>R</i>(<i>s</i>) = Σ<sub><i>k</i></sub> <i>W<sub>k</sub></i> <i>R<sub>k</sub></i>(<i>s</i>)</div></div>
-            <div class="blk"><div class="sh"><span class="k">E4.2</span>Solver</div>
-              <div class="eqs" style="font-size:20px;text-align:center"><i>V</i>(<i>s</i>) = max<sub><i>a</i> ∈ <i>A</i><sub>ens</sub>(<i>s</i>)</sub> [ <i>R</i>(<i>s</i>, <i>a</i>) + <i>γ</i> Σ<sub><i>s′</i></sub> <i>P</i>(<i>s′</i> | <i>s</i>, <i>a</i>) <i>V</i>(<i>s′</i>) ]</div>
-              <div class="t" style="text-align:center">value iteration (MDP) · Monte Carlo tree search (POMDP)</div>
-              <div class="cpc1">max over <i>A</i><sub>ens</sub>(<i>s</i>) only, <b>capability precedes choice</b></div></div>
-            <div class="po">Policy <i>π</i></div>
-          </div></div>
-
-        <div class="outc" data-step="5" style="left:110px;top:660px;width:1340px;height:176px">
-          <div class="o1"><div class="ot">A sequence of maneuvers</div><div class="eqs big"><i>π</i>(<i>s</i><sub>0</sub>) = <i>A</i><sub>1</sub> → <i>A</i><sub>2</sub> → <i>A</i><sub>3</sub></div><div class="t">here keep lane → change left → change right</div></div>
-          <img src="${F}arch_pol.jpg" alt="Sequence KL, LCL, LCR" style="width:540px;border-radius:8px">
-          <div class="o3"><b>Only <i>A</i><sub>1</sub> is executed</b><div class="t">then the plan is rebuilt from the new state (receding horizon)</div></div></div>
-
-        <svg class="wires" viewBox="0 0 1792 852" aria-hidden="true">
-          <defs><marker id="arB-n" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#063669"/></marker>
-          <marker id="arB-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10z" fill="#a8237e"/></marker></defs>
-          <g transform="translate(-118 0)">
-            <g data-step="5"><path class="w am" d="M290 535 L470 490 L640 522 L724 522"/></g>
-            <g class="after" data-step="1"><path class="w" d="M124 535 H258" marker-end="url(#arB-n)"/>
-              <g class="nd"><circle cx="290" cy="535" r="28"/><text class="nt" x="290" y="537">s₀</text></g></g>
-            <g data-step="2">
-              <path class="w" d="M380 384 V340" marker-end="url(#arB-n)"/>
-              <path class="w" d="M640 338 V382" marker-end="url(#arB-n)"/>
-              <path class="w" d="M317 528 L444 497" marker-end="url(#arB-n)"/>
-              <path class="w" d="M316 546 L444 581" marker-end="url(#arB-n)"/>
-              <path class="w bad" d="M300 562 L321 603"/><text class="xx" x="325" y="613">✕</text>
-              <text class="el" x="366" y="503">KL</text><text class="el" x="384" y="586">LCL</text><text class="el bad" x="250" y="606">LCR</text>
-            </g>
-            <g data-step="3">
-              <path class="w" d="M780 470 H874" marker-end="url(#arB-n)"/>
-              <path class="w" d="M878 590 H784" marker-end="url(#arB-n)"/>
-              <path class="w" d="M492 486 L616 472" marker-end="url(#arB-n)"/>
-              <path class="w" d="M491 497 L617 517" marker-end="url(#arB-n)"/>
-              <path class="w" d="M492 588 L616 584" marker-end="url(#arB-n)"/>
-              <path class="w bad" d="M486 603 L540 613"/><text class="xx" x="546" y="620">✕</text>
-              <text class="el" x="546" y="471">KL</text><text class="el" x="530" y="530">LCL</text><text class="el" x="546" y="580">KL</text>
-              <g class="nd p"><circle cx="470" cy="490" r="22"/><text class="nt" x="470" y="492">s₁</text></g>
-              <g class="nd p"><circle cx="470" cy="588" r="22"/><text class="nt" x="470" y="590">s₂</text></g>
-              <g class="nd p"><circle cx="640" cy="470" r="20"/><text class="nt sm" x="640" y="472">s₃</text></g>
-              <g class="nd p"><circle cx="640" cy="522" r="20"/><text class="nt sm" x="640" y="524">s₄</text></g>
-              <g class="nd p"><circle cx="640" cy="584" r="20"/><text class="nt sm" x="640" y="586">s₅</text></g>
-              <text class="dots" x="700" y="476">…</text><text class="dots" x="700" y="590">…</text>
-              <text class="dl" x="290" y="446">depth 0</text><text class="dl" x="470" y="446">depth 1</text><text class="dl" x="640" y="446">depth 2</text><text class="dl" x="738" y="446">… <tspan font-style="italic" font-family="Cambria Math, serif">H</tspan></text>
-              <text class="el bad" x="672" y="616" style="font-size:13px">✕ not ensured</text>
-            </g>
-            <g data-step="5">
-              <circle class="ring" cx="470" cy="490" r="27"/><circle class="ring" cx="640" cy="522" r="25"/>
-              <text class="el am" x="680" y="514">LCR</text>
-            </g>
-          </g>
-          <g data-step="4">
-            <path class="w mg" d="M662 410 H712 V214 H754" marker-end="url(#arB-m)"/>
-            <path class="w mg" d="M1160 214 H1204" marker-end="url(#arB-m)"/>
-            <path class="w" d="M1250 74 V126" marker-end="url(#arB-n)"/>
-          </g>
-          <g data-step="5">
-            <path class="w" d="M1330 626 V656" marker-end="url(#arB-n)"/>
-            <path class="w" d="M1450 748 H1782" marker-end="url(#arB-n)"/>
-          </g>
-        </svg>
-        <div class="sig after" data-step="1" style="left:14px;top:498px"><i>s</i><sub>0</sub> / <i>b</i><sub>0</sub></div>
-        <div class="sig t after" data-step="1" style="left:14px;top:546px">from C</div>
-        <div class="sig" data-step="2" style="left:104px;top:349px;width:150px;text-align:right">Query with state <i>s<sub>i</sub></i></div>
-        <div class="sig" data-step="2" style="left:532px;top:347px"><i>A</i><sub>ens</sub>(<i>s<sub>i</sub></i>)</div>
-        <div class="sig" data-step="3" style="left:668px;top:440px"><i>s<sub>i</sub></i>, <i>A</i><sub>ens</sub>(<i>s<sub>i</sub></i>)</div>
-        <div class="sig" data-step="3" style="left:672px;top:597px">(<i>s<sub>i</sub></i>, <i>a</i>, <i>s′</i>)</div>
-        <div class="sig" data-step="4" style="left:1262px;top:84px">Route plan <i>𝓡</i> from D</div>
-        <div class="sig" data-step="5" style="left:1342px;top:630px">policy <i>π</i></div>
-        <div class="sig" data-step="5" style="left:1490px;top:714px"><i>a<sub>t</sub></i> = (<i>m<sub>t</sub></i>, <i>θ<sub>t</sub></i>)</div>
-        <div class="sig t" data-step="5" style="left:1470px;top:758px;line-height:1.2">current action, to the<br>ADAS features selector (F1)</div>
-        </div>
-      </div>` },
+      html: ARCH },
 
     { id: "maneuvers", cite: ["AVSC2021BehavioralCompetencies"], sec: "c1", c: ["C1"], kicker: "Maneuvers and operability", time: 90, steps: 1,
       title: "The driving task splits into maneuvers, each with its own limits",
@@ -436,12 +446,12 @@
         </div></div>` },
 
     { id: "arch-mce", sec: "c1", c: ["C1"], kicker: "In the architecture", time: 15, steps: 1,
-      title: "The Maneuver Capability Estimator",
+      title: "The Maneuver Capability Estimator (MCE)",
       notes: "Where does this happen? Back to the architecture: (1) the Maneuver Capability Estimator, in the tactical layer. A maneuver is made of several skills, which the following animation shows.",
-      html: `<div class="azm grow"><i class="zk" data-step="1"></i><div class="in" style="--ox:35.4%;--oy:44%;--zs:2.4"><img src="${F}arch_full.jpg" alt="ODD-aptive architecture"><span class="hl" style="left:27.3%;top:36.7%;width:16.2%;height:14.7%"></span></div></div>` },
+      html: `<div class="arz" data-dim="1" style="--zt:translate(-1003px,-699px) scale(3)"><i data-step="1" style="display:none"></i>${archFinal('<span class="hz" style="left:482px;top:307px;width:300px;height:136px"></span>')}</div>` },
 
     { id: "v-mce", type: "video", sec: "c1", c: ["C1"], time: 60,
-      title: "The Maneuver Capability Estimator",
+      title: "The Maneuver Capability Estimator (MCE)",
       notes: "Skill graphs per maneuver, evaluation in S_i, one skill lost (partial operability), a shared skill lost (MRM required), traceability back to the context.",
       video: { src: A + "mce.mp4", parts: [[0.0, "Each maneuver relies on its own skill graph"], [12.5, "A maneuver is ensured when all its skills are fulfilled"], [21.0, "A change of context affects only the maneuvers that need the skill"], [32.5, "A shared skill is lost: every maneuver that needs it is lost"], [44.5, "Every loss is traced back to a change of context"]] } },
 
@@ -499,7 +509,7 @@
     { id: "arch-recap", sec: "c2", c: ["C2"], kicker: "Recap", time: 20, steps: 1,
       title: "From capability to decision",
       notes: "A recap of the architecture before the decision. We have the Maneuver Capability Estimator, which tells which maneuvers are ensured in any state. (1) Now we use it to take a decision: the planning horizon, the model and the policy planner. For that, we use a Markov decision process.",
-      html: `<div class="azm grow"><i class="zk" data-step="1"></i><div class="in"><img src="${F}arch_full.jpg" alt="ODD-aptive architecture"><span class="hl" style="left:27.3%;top:36.7%;width:16.2%;height:14.7%"></span><span class="hl b" data-step="1" style="left:45.6%;top:35.8%;width:31%;height:34%"></span><span class="tg" style="left:27.3%;top:31.2%">Done · ensured maneuvers</span><span class="tg b" data-step="1" style="left:46.2%;top:31.2%">Next · decide, with an MDP</span></div></div>` },
+      html: `<div class="arz">${archFinal('<span class="hz" style="left:482px;top:307px;width:300px;height:136px"></span><span class="tz" style="left:482px;top:256px">Done · ensured maneuvers</span><span class="hz b" data-step="1" style="left:822px;top:305px;width:546px;height:292px"></span><span class="tz b" data-step="1" style="left:1080px;top:256px">Next · decide, with an MDP</span>')}</div>` },
 
     { id: "odd-mdp", cite: ["bellman1957MDP", "11097482"], sec: "c2", c: ["C2"], kicker: "Formalism", time: 80, steps: 1,
       title: "In the ODD-MDP, capability enters the Bellman equation",
@@ -703,7 +713,7 @@
     { id: "arch-belief", sec: "c3", c: ["C3"], kicker: "Back to the architecture", time: 20, steps: 1,
       title: "The state is no longer known, it is observed",
       notes: "Back to the architecture. Until now, the tactical layer received the current state s0 from the world model, as if it were known exactly. (1) Now it receives observations, noisy and incomplete, and keeps a belief: a set of possible states. The capability estimator, the horizon builder and the planner work on this belief.",
-      html: `<div class="azm grow"><div class="in"><img src="${F}arch_full.jpg" alt="ODD-aptive architecture"><span class="hl" style="left:0.9%;top:43.3%;width:17.4%;height:38.6%"></span><span class="tg" data-until="1" style="left:0.9%;top:43.3%">Before · the state <i>s</i><sub>0</sub>, known</span><span class="hl b" data-step="1" style="left:18.6%;top:53%;width:9.4%;height:14%"></span><span class="tg b" data-step="1" style="left:18.6%;top:53%">Now · observations <i>o<sub>t</sub></i> and a belief <i>b<sub>t</sub></i></span></div></div>` },
+      html: `<div class="arz">${archFinal('<span class="hz" style="left:8px;top:362px;width:324px;height:346px"></span><span class="tz" data-until="1" style="left:8px;top:362px">Before · the state <i>s</i><sub>0</sub>, known</span><span class="hz b" data-step="1" style="left:330px;top:440px;width:100px;height:130px"></span><span class="tz b" data-step="1" style="left:330px;top:440px">Now · observations <i>o<sub>t</sub></i> and a belief <i>b<sub>t</sub></i></span>')}</div>` },
 
     { id: "pomdp", cite: ["silver_monte-carlo_2010"], sec: "c3", c: ["C3"], kicker: "Formalism", time: 75, steps: 1,
       title: "In the ODD-POMDP, a belief replaces the state",
