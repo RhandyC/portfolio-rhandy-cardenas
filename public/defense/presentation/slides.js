@@ -855,6 +855,16 @@ const archFinal = (over = "") => { const n = ++archN; return ARCH
       notes: "Thank you. I am ready for your questions.",
       html: `<video class="bg" muted playsinline preload="none" data-src="${V}fog.mp4" data-start="81" aria-hidden="true"></video><div class="stand"><div class="big">Thank you</div><div class="rule"></div><div class="sub">Questions and discussion</div>
         <div class="links"><a data-go="agenda">Outline</a><a data-go="evidence">Contributions</a><a data-go="bindex">Appendix</a></div></div>` },
+
+    { id: "oath", nocount: true, sec: "concl", kicker: "Le serment", time: 60,
+      title: "Serment doctoral",
+      notes: "Read after the deliberation of the jury, standing, in French.",
+      html: `<div class="col grow" style="justify-content:center;gap:24px">
+        <div class="card" style="padding:30px 40px;font-size:29px;line-height:1.5;color:var(--navy)"><p style="margin:0 0 12px;font-weight:700">« En présence de mes pairs.</p>
+          <p style="margin:0">Parvenu à l’issue de mon doctorat en automatique et robotique, et ayant ainsi pratiqué, dans ma quête du savoir, l’exercice d’une recherche scientifique exigeante, en cultivant la rigueur intellectuelle, la réflexivité éthique et dans le respect des principes de l’intégrité scientifique, je m’engage, pour ce qui dépendra de moi, dans la suite de ma carrière professionnelle quel qu’en soit le secteur ou le domaine d’activité, à maintenir une conduite intègre dans mon rapport au savoir, mes méthodes et mes résultats. »</p></div>
+        <div class="card" style="padding:22px 40px;font-size:21px;line-height:1.45;font-style:italic" ><p style="margin:0 0 6px">“In the presence of my peers.</p>
+          <p style="margin:0">With the completion of my doctorate in automatic control and robotics, in my quest for knowledge, I have carried out demanding research, demonstrated intellectual rigour, ethical reflection, and respect for the principles of research integrity. As I pursue my professional career, whatever my chosen field, I pledge, to the greatest of my ability, to continue to maintain integrity in my relationship to knowledge, to my methods and to my results.”</p></div>
+        </div>` },
   ];
 
   // ================================================================ appendix
