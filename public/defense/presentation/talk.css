@@ -1130,3 +1130,5 @@ ul.chk b { color: var(--navy); }
 .fbo p { text-align: center; font-size: 24px; } .fbo video { object-position: center; }
 .staico { width: 56px; height: 56px; flex: none; }
 .sbt { height: 72px; } .sbars { gap: 18px; }
+ul.chk.big { font-size: 35px; gap: 24px; }
+ul.chk.big ul { font-size: 30px; }

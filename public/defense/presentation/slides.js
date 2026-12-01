@@ -264,7 +264,7 @@ const archFinal = (over = "") => { const n = ++archN; return ARCH
       sub: "How is the decision taken today, and where is the ODD?" },
     // ODD-aptive is the whole framework; it follows capability, then choice
     { id: "c1", short: "ODD-aptive", n: 3, page: "sec-c1", kicker: "ODD-aptive", title: "Decisional capability", toc: "Decisional capability",
-      ch: "ODD-aptive", c: ["C1"], pubs: ["IFAC IAV 2025"], pubk: "CARDENAS2025162",
+      ch: "ODD-aptive", c: ["C1"],
       grp: "ODD-aptive", blk: "Capability", part: "Decisional capability",
       sub: "What is the vehicle capable of doing?" },
     { id: "c2", short: "ODD-MDP", n: 3, page: "sec-c2", kicker: "ODD-aptive · Decision-making", title: "ODD-MDP", toc: "Decision-making · ODD-MDP",
@@ -348,7 +348,7 @@ const archFinal = (over = "") => { const n = ++archN; return ARCH
           <div class="card bad tight" data-step="1"><h3 style="margin:0">Today: Monitor, then react ${R("charmet2024monitoring")}</h3></div>
           <div class="card ok tight fbneed" data-step="2"><h3 style="margin:0">Needed: Anticipate the fallback strategies</h3></div>
           <div class="fbs" data-step="3">
-            <div class="fbo mrm" data-dim="4"><span class="fba">⬇</span><div class="fbv"><video src="${V}fb_mrm_anim.mp4?v=2" autoplay muted loop playsinline></video></div><p><b>Minimal risk maneuver</b></p><span class="pill ok fbp">Considered in this work</span></div>
+            <div class="fbo mrm" data-dim="4"><span class="fba">⬇</span><div class="fbv"><video src="${V}fb_mrm_anim.mp4?v=2" autoplay muted loop playsinline></video></div><p><b>Minimal risk maneuver (MRM)</b></p><span class="pill ok fbp">Considered in this work</span></div>
             <div class="fbo tko" data-dim="4"><span class="fba">⬇</span><div class="fbv"><video src="${V}fb_takeover_real.mp4" autoplay muted loop playsinline></video><span class="fbsrc">Source: Mercedes-Benz DRIVE PILOT, Planet Car News</span></div><p><b>Takeover</b></p></div>
           </div>
         </div></div>` },
@@ -454,7 +454,7 @@ const archFinal = (over = "") => { const n = ++archN; return ARCH
       html: `<div class="card row" style="gap:40px;align-items:center;padding:20px 36px">
           <div class="eq" style="font-size:40px;white-space:nowrap"><i>X</i><sub>ODD</sub> = <i>C</i><sub>1</sub> × <i>C</i><sub>2</sub> × ⋯ × <i>C<sub>n</sub></i></div>
           <div class="col" style="gap:6px"><p style="margin:0;font-size:25px">Each condition <i class="m">C<sub>i</sub></i> comes from the ODD taxonomy ${R("iso2023iso34503")}</p>
-            <p style="margin:0;font-size:25px"><b>Boolean</b>, lane markings present or not · <b>continuous</b>, the visibility</p></div></div>
+            <p style="margin:0;font-size:25px"><b>Boolean</b> e.g., lane markings present or not · <b>Continuous</b> e.g., the visibility</p></div></div>
         <div class="card navy rq" data-step="1" style="padding:22px 54px"><span class="xs" style="opacity:.8;letter-spacing:.08em;text-transform:uppercase">Our proposal · decisional capability</span>
           <div class="quote" style="font-size:36px;margin-top:6px">Is the vehicle able to <b>decide correctly</b> in this operational domain?</div></div>
         <div class="col" data-step="2" style="gap:14px"><h4 style="margin:0">Sense, Think, Act · each maneuver splits into skills</h4>
@@ -513,7 +513,7 @@ const archFinal = (over = "") => { const n = ++archN; return ARCH
       title: "From the zones to the margin",
       notes: "Three quick steps. (1) The lane change is ensured when the perception envelope covers the three zones A, B and C; their length comes from the RSS-based requirement. (2) The perception envelope is reduced by the context, for example rain or fog. Zones A and B are no longer covered, the lane change is lost; Keep Lane, which only needs zone C, remains ensured at a lower speed. (3) Zoom on the operating point: it is ensured, but on the edge, m equal to 1. Slowing down moves it away from the boundary: the available range becomes larger than the required one by a factor m1, then m2. This is the strategic margin m, d_PE at least m times d_req of v_ego, set by the designer; the largest value is reached when stopped. There are other skills, not shown here.",
       backups: ["smargin"],
-      video: { src: A + "window_short.mp4?v=4", parts: [[0.0, "Three zones must be covered"], [5.0, "Less perception, fewer ensured maneuvers"], [10.5, "Ensured, but how far from the boundary?"]], end: 18.0 } },
+      video: { src: A + "window_short.mp4?v=5", parts: [[0.0, "Three zones must be covered"], [5.0, "Less perception, fewer ensured maneuvers"], [10.5, "Ensured, but how far from the boundary?"]], end: 18.0 } },
 
     { id: "lc-recap", sec: "c1", c: ["C1"], kicker: "Recap", time: 25, steps: 2,
       title: "Every skill holds, the lane change is ensured",
@@ -654,7 +654,7 @@ const archFinal = (over = "") => { const n = ++archN; return ARCH
       video: { src: V + "vil_fog.mp4?v=5", parts: [[20.0, "Anticipating fog on the prototype vehicle"]] } },
 
     { id: "fog-a", sec: "c2", c: ["C2", "C4"], kicker: "Scenario 1: reduced visibility · configuration A", time: 60,
-      title: "With four steps, no MRM before the fog in 100 of 100 runs",
+      title: "With four steps, no MRM before the fog in 100% of runs",
       notes: "Configuration A, without traffic: the fog is about 2.5 km ahead and the perception range drops from 200 to 50 m. The reference planner looks one step ahead, 3.5 s; ODD-aptive four steps, 14 s. With one step, the set speed stays at 130 km/h until about 170 m before the fog and every run ends with an MRM. With four steps, the deceleration starts more than 450 m before the fog: the vehicle reacts to the forecast degradation, not to the observed one. With 50 m of visibility, the boundary allows at most about 95 km/h inside the fog: with m equal to 1 the vehicle enters at 94, just below it; the strategic margin lowers the entry speed, 79 with m equal to 1.2 and 70 with 1.5. No collision in the 400 runs. Values are the mean and, in brackets, the range over the 100 runs.",
       backups: ["b-margin", "b-conf"],
       html: `<div class="col grow" style="gap:18px">
@@ -721,7 +721,7 @@ const archFinal = (over = "") => { const n = ++archN; return ARCH
           <tr><td><b>Choice</b></td><td>Value iteration</td><td>Monte Carlo search (POMCP) among the ensured actions</td></tr></table>
         <div class="row" data-step="3" style="gap:20px;align-items:stretch">
           <div class="card tight row tauex" style="flex:1.25 1 0;gap:22px;align-items:center"><svg class="tausvg2" viewBox="0 0 230 140" data-dim="3" aria-hidden="true"><rect x="2" y="2" width="226" height="136" rx="12" fill="#f6f8fb"/><path d="M2,2 H152 M152.4,6 L154.5,12 L156.3,18 L157.5,24 L158.0,30 L157.8,36 L156.9,42 L155.4,48 L153.4,54 L151.1,60 L148.7,66 L146.5,72 L144.5,78 L143.0,84 L142.2,90 L142.0,96 L142.6,102 L143.8,108 L145.6,114 L147.8,120 L150.1,126 L152.5,132 V138 H14 a12,12 0 0 1 -12,-12 Z" class="capz"/><path d="M152.4,6 L154.5,12 L156.3,18 L157.5,24 L158.0,30 L157.8,36 L156.9,42 L155.4,48 L153.4,54 L151.1,60 L148.7,66 L146.5,72 L144.5,78 L143.0,84 L142.2,90 L142.0,96 L142.6,102 L143.8,108 L145.6,114 L147.8,120 L150.1,126 L152.5,132" class="capb"/><text x="12" y="20" class="capl">capability of <tspan font-style="italic">a</tspan></text><g class="pts" data-dim="4"><circle class="pout" cx="157.5" cy="57.6" r="4.6" style="transition-delay:0.00s"/><circle class="pin" cx="114.0" cy="71.8" r="4.6" style="transition-delay:0.04s"/><circle class="pin" cx="140.9" cy="96.9" r="4.6" style="transition-delay:0.08s"/><circle class="pin" cx="123.0" cy="69.9" r="4.6" style="transition-delay:0.12s"/><circle class="pout" cx="155.2" cy="85.0" r="4.6" style="transition-delay:0.16s"/><circle class="pin" cx="112.3" cy="97.0" r="4.6" style="transition-delay:0.20s"/><circle class="pin" cx="109.0" cy="38.2" r="4.6" style="transition-delay:0.24s"/><circle class="pout" cx="153.4" cy="75.6" r="4.6" style="transition-delay:0.28s"/><circle class="pin" cx="81.4" cy="23.2" r="4.6" style="transition-delay:0.32s"/><circle class="pin" cx="118.5" cy="65.8" r="4.6" style="transition-delay:0.36s"/><circle class="pin" cx="122.2" cy="69.6" r="4.6" style="transition-delay:0.40s"/><circle class="pin" cx="129.0" cy="71.2" r="4.6" style="transition-delay:0.44s"/><circle class="pin" cx="133.0" cy="71.1" r="4.6" style="transition-delay:0.48s"/><circle class="pin" cx="104.8" cy="73.4" r="4.6" style="transition-delay:0.52s"/><circle class="pin" cx="71.9" cy="65.3" r="4.6" style="transition-delay:0.56s"/><circle class="pin" cx="111.7" cy="58.0" r="4.6" style="transition-delay:0.60s"/><circle class="pin" cx="82.5" cy="78.6" r="4.6" style="transition-delay:0.64s"/><circle class="pin" cx="125.0" cy="70.0" r="4.6" style="transition-delay:0.68s"/><circle class="pout" cx="178.0" cy="8.5" r="4.6" style="transition-delay:0.72s"/><circle class="pin" cx="124.6" cy="69.0" r="4.6" style="transition-delay:0.76s"/><circle class="pin" cx="122.9" cy="76.2" r="4.6" style="transition-delay:0.80s"/><circle class="pin" cx="142.9" cy="76.3" r="4.6" style="transition-delay:0.84s"/><circle class="pin" cx="126.8" cy="68.1" r="4.6" style="transition-delay:0.88s"/><circle class="pin" cx="102.2" cy="84.5" r="4.6" style="transition-delay:0.92s"/><circle class="pout" cx="181.0" cy="70.1" r="4.6" style="transition-delay:0.96s"/><circle class="pin" cx="128.8" cy="80.8" r="4.6" style="transition-delay:1.00s"/><circle class="pout" cx="153.3" cy="67.4" r="4.6" style="transition-delay:1.04s"/><circle class="pin" cx="110.6" cy="78.0" r="4.6" style="transition-delay:1.08s"/><circle class="pin" cx="131.7" cy="42.5" r="4.6" style="transition-delay:1.12s"/><circle class="pin" cx="122.7" cy="83.7" r="4.6" style="transition-delay:1.16s"/><circle class="pin" cx="147.4" cy="66.2" r="4.6" style="transition-delay:1.20s"/><circle class="pin" cx="125.7" cy="59.7" r="4.6" style="transition-delay:1.24s"/><circle class="pin" cx="138.4" cy="77.3" r="4.6" style="transition-delay:1.28s"/><circle class="pin" cx="139.1" cy="74.1" r="4.6" style="transition-delay:1.32s"/></g></svg><div class="col" style="gap:8px"><h4 style="margin:0;text-transform:none">An ensured maneuver inside a belief</h4>
-            <p style="margin:0;font-size:23px">Each particle is a possible state, in which the MCE checks the maneuver <i class="m">a</i></p>
+            <p style="margin:0;font-size:23px">Each particle is a possible state, in which the MCE (Maneuver Capability Estimator) checks the maneuver <i class="m">a</i></p>
             <p data-step="4" style="margin:0;font-size:23px"><i class="m">a</i> is ensured on the belief when the share of <b class="okt">green</b> particles reaches <i class="m">τ</i></p></div></div>
           <div class="card tight col" data-step="4" style="flex:0.75 1 0;gap:8px;justify-content:center"><p style="margin:0;font-size:24px"><i class="m">τ</i> ∈ (0, 1], set by the designer, how sure we want to be</p>
             <p style="margin:0;font-size:22px" class="mute"><i class="m">τ</i> = 1 means ensured in every hypothesis, the most cautious choice</p></div>
@@ -744,7 +744,7 @@ const archFinal = (over = "") => { const n = ++archN; return ARCH
       video: { src: V + "intentions_sim.mp4", parts: [[0.0, "A cut-in, and a vehicle entering the highway"]] } },
 
     { id: "r-forecast", sec: "c3", c: ["C3", "C4"], kicker: "Example · wrong fog forecast", time: 90, steps: 2,
-      title: "With a wrong forecast, the ODD-POMDP passes the fog in 93 of 100 runs",
+      title: "With a wrong forecast, the ODD-POMDP passes the fog in 93% of runs",
       notes: "The situation. The electronic horizon announces a fog bank, but the real fog starts earlier, or is denser, than announced. The ODD-MDP takes the forecast as exact. The ODD-POMDP keeps 32 hypotheses on where the fog starts and how dense it is, corrected on board with the measured visibility. (1) The threshold tau sets how cautious the planner is: the highest speed at which Keep Lane stays ensured, before the announced fog. With tau equal to 0.5, almost as the exact forecast; with 0.9, the slowdown starts earlier; with 1, earlier still and lower, too conservative. We chose 0.9. (2) Results over 100 runs per planner, same seeds. The ODD-MDP arrives too fast in half of the runs and ends with an MRM: it drives through the fog in 47 runs. The ODD-POMDP slows down earlier and drives through the fog in 93. No collision for either planner. Why: the ODD-MDP enters the real fog at about 90 km/h whatever its density, since it trusts the forecast. The ODD-POMDP adapts: about 68 km/h when the fog is denser than announced, 86 when it is lighter. Almost all the difference comes from the denser fogs: the ODD-MDP crosses 4 of 54, the ODD-POMDP 54 of 54. The ODD-POMDP starts slowing down 500 to 700 m before the real fog, the ODD-MDP only about 300 m before. And the MCE makes the belief search affordable: before the fog it prunes almost nothing, in the visibility ramp it removes about half of the tree, and inside the fog about two thirds of the states are never built, because the actions that are not ensured for 90 percent of the particles are never expanded.",
       backups: ["r-forecast-tau", "b-conf"],
       html: `<div class="row grow" style="gap:22px;align-items:stretch">
@@ -776,16 +776,16 @@ const archFinal = (over = "") => { const n = ++archN; return ARCH
     { id: "evidence", sec: "concl", kicker: "Conclusion", time: 75,
       title: "Contributions of this thesis",
       notes: "To conclude, the contributions of this thesis. First, the ODD-aptive architecture, a tactical decision-making framework for fail-operational vehicles, built on one principle: capability precedes choice. Second, the Maneuver Capability Estimator: a definition of the decisional capability of a maneuver, assessed with Sense, Think and Act skills, in the current state and in the predicted ones. Third, the ODD-constrained MDP, where only ensured maneuvers are considered, with a reward function oriented to operability, keeping margins and a fallback within reach. Fourth, its extension to partial observability, the ODD-constrained POMDP, solved online with an ODD-constrained POMCP: an action is ensured for a share tau of the particles. Fifth, a validation methodology, with the scenarios of reduced visibility, highway exit and forecast errors, in simulation and on a prototype vehicle in the loop.",
-      html: `<ul class="chk grow">
-          <li>Proposition of the <b>ODD-aptive architecture</b> for fail-operational tactical decision-making,</li>
-          <li>Proposition of the <b>Maneuver Capability Estimator (MCE)</b>,
-            <ul><li>definition of the decisional capability of a maneuver,</li>
-              <li>assessment through Sense, Think and Act skills, in current and predicted states,</li></ul></li>
-          <li>Formulation of the <b>ODD-constrained MDP</b>, with an operability-oriented reward function,</li>
-          <li>Extension to partial observability with the <b>ODD-constrained POMDP</b>, solved online,</li>
-          <li>Proposition of a <b>validation methodology</b> for ODD-aptive decision-making,
-            <ul><li>simulation scenarios: reduced visibility, highway exit, uncertain forecast,</li>
-              <li>experimentation on a prototype vehicle, in the loop.</li></ul></li>
+      html: `<ul class="chk grow big">
+          <li>Proposition of the <b>ODD-aptive architecture</b> for fail-operational tactical decision-making</li>
+          <li>Proposition of the <b>Maneuver Capability Estimator (MCE)</b>
+            <ul><li>definition of the decisional capability of a maneuver</li>
+              <li>assessment through Sense, Think and Act skills, in current and predicted states</li></ul></li>
+          <li>Formulation of the <b>ODD-constrained MDP</b>, with an operability-oriented reward function</li>
+          <li>Extension to partial observability with the <b>ODD-constrained POMDP</b>, solved online</li>
+          <li>Proposition of a <b>validation methodology</b> for ODD-aptive decision-making
+            <ul><li>simulation scenarios: reduced visibility, highway exit, uncertain forecast</li>
+              <li>several experiments on a prototype vehicle</li></ul></li>
         </ul>` },
 
     { id: "perspectives", cite: ["kuhn2021introspective", "rabiee2023introspective", "alshiekh2018shielding", "krasowski2020safe", "kuehn2017takeover", "krajewski2018highd"], sec: "concl", kicker: "Perspectives", time: 60,
