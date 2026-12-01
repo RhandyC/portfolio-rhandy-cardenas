@@ -472,7 +472,7 @@ const archFinal = (over = "") => { const n = ++archN; return ARCH
     { id: "v-mce", type: "video", sec: "c1", c: ["C1"], time: 60,
       title: "The Maneuver Capability Estimator (MCE)",
       notes: "Skill graphs per maneuver, evaluation in S_i, one skill lost (partial operability), a shared skill lost (MRM required), traceability back to the context.",
-      video: { src: A + "mce.mp4", parts: [[0.0, "Each maneuver relies on its own skill graph"], [12.5, "A maneuver is ensured when all its skills are fulfilled"], [21.0, "A change of context affects only the maneuvers that need the skill"], [32.5, "A shared skill is lost: every maneuver that needs it is lost"]], end: 44.5 } },
+      video: { src: A + "mce.mp4?v=2", parts: [[0.0, "Each maneuver relies on its own skill graph"], [12.5, "A maneuver is ensured when all its skills are fulfilled"], [21.0, "A change of context affects only the maneuvers that need the skill"], [32.5, "A shared skill is lost: every maneuver that needs it is lost"]], end: 44.5 } },
 
     { id: "lc-example", cite: ["CARDENAS2025162"], sec: "c1", c: ["C1"], kicker: "Practical case", time: 50,
       title: "Let's apply it to a practical case, the lane change",
@@ -553,7 +553,7 @@ const archFinal = (over = "") => { const n = ++archN; return ARCH
       title: "The search tree of the ODD-MDP, solved by value iteration",
       notes: "Deciding means exploring possible futures as a tree. (1) Every action leads to a predicted state, and the MCE checks that state. Inside the ODD it is ensured, and the search expands it. Beyond the barrier, outside the ODD, it is not ensured: it is not expanded, and none of its own futures is ever computed. (2) Level after level, up to the horizon, only the ensured states are expanded. (3) What we gain: everything in red is what would have hung from those states, explored for nothing without the MCE. With it, that time is never spent: the search narrows like a funnel. (4) Among the ensured futures, the best sequence, found by value iteration on the tree: the whole tree is known, so the values are exact, and the maximum runs over ensured actions only. (5) Only the first action is executed, and the search starts again.",
       // two parts: the whole search in one go, then a pause before the receding horizon (the process repeats)
-      video: { src: A + "search.mp4?v=3", parts: [[0.0, "The search tree, solved by value iteration"], [38.6, "Execute the first action, then explore again"]] } },
+      video: { src: A + "search.mp4?v=4", parts: [[0.0, "The search tree, solved by value iteration"], [38.6, "Execute the first action, then explore again"]] } },
 
     { id: "reward", sec: "c2", c: ["C2"], kicker: "Reward function", time: 120,
       title: "Among the ensured maneuvers, the reward ranks the options",
@@ -651,7 +651,7 @@ const archFinal = (over = "") => { const n = ++archN; return ARCH
       title: "Anticipating fog on the prototype vehicle",
       notes: "The same anticipation, now on the real prototype on the CTA2 track, with a virtual fog zone. The electronic horizon announces the fog; the question is when to slow down. ODD-aptive adapts before reaching the fog, while the lane change is still ensured, instead of reacting at the boundary. The message is qualitative: the decision anticipates the loss of capability on a real vehicle.",
       // v3, without pauses: one part; the presenter pauses it (K or the scene bar) where wanted
-      video: { src: V + "vil_fog.mp4?v=4", parts: [[20.0, "Anticipating fog on the prototype vehicle"]] } },
+      video: { src: V + "vil_fog.mp4?v=5", parts: [[20.0, "Anticipating fog on the prototype vehicle"]] } },
 
     { id: "fog-a", sec: "c2", c: ["C2", "C4"], kicker: "Scenario 1: reduced visibility · configuration A", time: 60,
       title: "With four steps, no MRM before the fog in 100 of 100 runs",
