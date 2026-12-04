@@ -28,7 +28,7 @@ export const siteConfig = {
     github: "https://github.com/RhandyC",
     googleScholar: "https://scholar.google.com/citations?user=wUvoYLYAAAAJ&hl=es",
   },
-  aboutMe: "Industrial PhD researcher in Control and Robotics at Renault Group and UTC/Heudiasyc, specializing in AI for autonomous-driving decision-making, planning under uncertainty, and safe autonomous systems under Operational Design Domain (ODD) constraints. I develop, integrate, and validate algorithms in Python, C++, and ROS 2, from simulation to SIL/VIL and prototype-vehicle testing. My work draws on machine learning, deep learning, and reinforcement learning. Originally from Peru, I am based in Compiègne, France. My PhD defense is scheduled for December 2026.",
+  aboutMe: "Industrial PhD researcher in Control and Robotics at Renault Group and UTC/Heudiasyc, specializing in AI for autonomous-driving decision-making, planning under uncertainty, and safe autonomous systems under Operational Design Domain (ODD) constraints. I develop, integrate, and validate algorithms in Python, C++, and ROS 2, from simulation to SIL/VIL and prototype-vehicle testing. My work draws on machine learning, deep learning, and reinforcement learning. Originally from Peru, I am based in Compiègne, France. I defended my PhD on 1 December 2026.",
   skills: [
   "Python",
   "C++",
@@ -55,6 +55,17 @@ export const siteConfig = {
   "Arduino"
 ],
   publications: [
+    {
+      title: "PhD defense slides · Fail-operational decision-making for intelligent vehicles",
+      authors: "R. P. Cardenas Curo",
+      venue: "PhD defense, Université de technologie de Compiègne, Heudiasyc and Renault Group, 1 December 2026. The final slides with their animations, as presented to the jury.",
+      link: "/defense/presentation/",
+      slides: true,
+      thumbnail: "/images/publications/phd-defense-title.jpg",
+      thumbnailAlt: "Title slide of the PhD defense: Fail-operational decision-making for intelligent vehicles, with the jury.",
+      figureLabel: "Title slide · PhD defense, 1 December 2026",
+      keywords: ["PhD defense", "ODD", "MDP", "POMDP", "Fail-operational"],
+    },
     {
       title: "Context-Aware and Reliable Long-Term Decision-Making for Safe Intelligent Vehicles: A Survey",
       authors: "R. P. Cardenas, L. Adouane, C. Zinoune and M. A. Benloucif",
@@ -208,7 +219,7 @@ export const siteConfig = {
       achievements: [
         "Industrial research partnership with Renault Group",
         "Focus: Decision-making for intelligent vehicles",
-        "PhD defense scheduled for December 2026",
+        "PhD defended on 1 December 2026",
         "Published in IEEE Transactions on Intelligent Vehicles",
       ],
     },

@@ -3,12 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex">
 <title>PhD defense · Rhandy Pablo Cardenas Curo</title>
 <meta name="description" content="Fail-operational decision-making for intelligent vehicles: the PhD defense of Rhandy Pablo Cardenas Curo.">
 <link rel="icon" type="image/png" href="../../favicon.png">
-<link rel="stylesheet" href="talk.css?v=20261201zi">
-<script src="../gate.js"></script>
+<link rel="stylesheet" href="talk.css?v=20261204a">
 </head>
 <body>
 <div id="stage" aria-live="polite"></div>
@@ -22,20 +20,17 @@
 <tr><td>number + <kbd>Enter</kbd></td><td>go to a slide</td></tr>
 <tr><td><kbd>K</kbd> or the scene bar</td><td>video: pause and play; on the validation videos, move the mouse to show the bar, drag it or click a scene dot</td></tr>
 <tr><td><kbd>J</kbd><kbd>L</kbd></td><td>video: five seconds back, forward</td></tr>
-<tr><td><kbd>R</kbd></td><td>return after following a link (appendix)</td></tr>
 <tr><td><kbd>P</kbd></td><td>presenter view in a second window: next slide, notes, timer</td></tr>
 <tr><td><kbd>F</kbd></td><td>full screen</td></tr>
 <tr><td><kbd>B</kbd><kbd>.</kbd></td><td>black screen</td></tr>
 <tr><td><kbd>Home</kbd><kbd>End</kbd></td><td>first slide, last main slide</td></tr>
-<tr><td><kbd>C</kbd> or 💬</td><td>comment mode: click to comment a point, drag to circle an area, select text and right-click to highlight and comment it; comments are listed on the right</td></tr>
 </table></div></div>
 <script>
-  // the slides load only once the password has been entered
-  window.defenseGate.whenUnlocked(function () {
-    var load = function (src, next) { var e = document.createElement("script"); e.src = src; e.onload = next; document.body.appendChild(e); };
-    var v = "?v=20261201zi";  // bump to refresh the browser caches after a change
-    load("slides.js" + v, function () { load("talk.js" + v, function () { load("review.js" + v); }); });
-  });
+  (function () {
+    var load = function (src, next) { var e = document.createElement("script"); e.src = src; if (next) e.onload = next; document.body.appendChild(e); };
+    var v = "?v=20261204a";  // bump to refresh the browser caches after a change
+    load("slides.js" + v, function () { load("talk.js" + v); });
+  })();
 </script>
 </body>
 </html>

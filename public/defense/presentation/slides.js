@@ -562,7 +562,7 @@ const archFinal = (over = "") => { const n = ++archN; return ARCH
       html: `<div class="card eqbox" style="padding:18px 24px 12px"><div class="eq" style="font-size:38px">${REQ}</div>
           <p class="small mute" style="margin:6px 0 0;text-align:center"><i class="m">W</i>, the weight of each term, set by the designer</p></div>
         <div class="row" style="gap:24px;align-items:stretch">
-          <div class="card col" style="flex:1 1 0;gap:10px"><h4>Classical terms ${go("b-reward", "formulas in the appendix →")}</h4>
+          <div class="card col" style="flex:1 1 0;gap:10px"><h4>Classical terms</h4>
             <div class="col" style="gap:12px">
               <div class="tprow"><span class="pill mpill sf"><i>R</i><sub>collision</sub></span><span>penalises when a collision occurs</span></div>
               <div class="tprow"><span class="pill mpill sf"><i>R</i><sub>risk</sub></span><span>penalises critical situations, from the time to collision and the time headway</span></div>
@@ -585,7 +585,7 @@ const archFinal = (over = "") => { const n = ++archN; return ARCH
             <em>${Aens()}</em><span>actions ensured in the state <i>s</i></span>
             <em><i>w<sub>a</sub></i>(<i>s</i>) ∈ [0, 1]</em><span>margin of the action <i>a</i>, from its most constrained skill</span></div>
           <div class="row" style="gap:16px">
-            <div class="card tight col" style="flex:1;gap:4px;text-align:center"><div class="eq" style="font-size:30px"><i>w<sub>a</sub></i> = 1</div><p class="small" style="margin:0">every skill in its preferred region (${go("smargin", "m")})</p></div>
+            <div class="card tight col" style="flex:1;gap:4px;text-align:center"><div class="eq" style="font-size:30px"><i>w<sub>a</sub></i> = 1</div><p class="small" style="margin:0">every skill in its preferred region (<i>m</i>)</p></div>
             <div class="card tight col" style="flex:1;gap:4px;text-align:center"><div class="eq" style="font-size:30px"><i>w<sub>a</sub></i> → 0</div><p class="small" style="margin:0">a skill close to its boundary</p></div></div></div>
         <div class="col" data-step="1" style="flex:0.85 1 0;gap:16px;justify-content:center">
           <div class="card ok col" style="gap:6px"><span class="pill ok" style="align-self:flex-start">Full operability, with margin</span><div class="eq" style="font-size:36px"><i>R</i><sub>op</sub> = 0</div></div>
@@ -854,7 +854,7 @@ const archFinal = (over = "") => { const n = ++archN; return ARCH
     { id: "thanks", nocount: true, type: "thanks", sec: "concl", dark: true, title: "Thank you", time: 0,
       notes: "Thank you. I am ready for your questions.",
       html: `<video class="bg" muted playsinline preload="none" data-src="${V}fog.mp4" data-start="81" aria-hidden="true"></video><div class="stand"><div class="big">Thank you</div><div class="rule"></div><div class="sub">Questions and discussion</div>
-        <div class="links"><a data-go="agenda">Outline</a><a data-go="evidence">Contributions</a><a data-go="bindex">Appendix</a></div></div>` },
+        <div class="links"><a data-go="agenda">Outline</a><a data-go="evidence">Contributions</a></div></div>` },
 
     { id: "oath", nocount: true, sec: "concl", kicker: "Le serment", time: 60,
       title: "Serment doctoral",
@@ -1377,6 +1377,7 @@ const archFinal = (over = "") => { const n = ++archN; return ARCH
 
   window.TALK = {
     footer: "Rhandy Pablo Cardenas Curo  ·  Fail-operational decision-making for intelligent vehicles",
-    sections, slides, backups, bib: BIB, bibnum: NUM, refpage,
+    // public version: the appendix is not published
+    sections, slides, backups: [], bib: BIB, bibnum: NUM, refpage: {},
   };
 })();

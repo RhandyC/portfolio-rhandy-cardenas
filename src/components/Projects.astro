@@ -18,6 +18,8 @@ const hasPublications = siteConfig.publications && siteConfig.publications.lengt
         <!-- Publications list -->
         <div class="space-y-6">
           {siteConfig.publications.map((pub) => {
+            const hasVideo = 'videoUrl' in pub && !!pub.videoUrl;
+            const isSlides = 'slides' in pub && !!pub.slides;
             return (
               <article
                 class={`group relative p-5 sm:p-6 bg-[#141824] border border-[#334155] rounded-xl transition-all duration-300 ${
@@ -49,8 +51,8 @@ const hasPublications = siteConfig.publications && siteConfig.publications.lengt
 
                 <div class="grid sm:grid-cols-[220px_minmax(0,1fr)] lg:grid-cols-[280px_minmax(0,1fr)] gap-6 lg:gap-8 items-center">
                   <figure class="w-full max-w-[320px] sm:max-w-none">
-                    <a href={'videoUrl' in pub && pub.videoUrl ? pub.videoUrl : pub.thumbnail} target="_blank" rel="noopener noreferrer" aria-label={'videoUrl' in pub && pub.videoUrl ? `Watch video: ${pub.title}` : `Enlarge figure: ${pub.title}`} class:list={["relative block focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#60a5fa]", 'videoUrl' in pub && pub.videoUrl ? 'overflow-hidden rounded-lg border border-[#334155]' : 'py-2']}>
-                      <img src={pub.thumbnail} alt={pub.thumbnailAlt} loading="lazy" class:list={["w-full h-auto", 'videoUrl' in pub && pub.videoUrl ? 'aspect-video object-contain' : 'max-h-[240px] object-contain']} />
+                    <a href={isSlides ? pub.link : hasVideo ? pub.videoUrl : pub.thumbnail} target="_blank" rel="noopener noreferrer" aria-label={isSlides ? `View slides: ${pub.title}` : hasVideo ? `Watch video: ${pub.title}` : `Enlarge figure: ${pub.title}`} class:list={["relative block focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#60a5fa]", hasVideo || isSlides ? 'overflow-hidden rounded-lg border border-[#334155]' : 'py-2']}>
+                      <img src={pub.thumbnail} alt={pub.thumbnailAlt} loading="lazy" class:list={["w-full h-auto", hasVideo || isSlides ? 'aspect-video object-contain' : 'max-h-[240px] object-contain']} />
                       {'videoUrl' in pub && pub.videoUrl && <span class="absolute inset-0 flex items-center justify-center bg-black/20"><span class="flex h-11 w-11 items-center justify-center rounded-full bg-[#0a0f1e]/90 text-white"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z" /></svg></span></span>}
                     </a>
                     <figcaption class="mt-3 text-xs leading-relaxed text-[#94a3b8]">{pub.figureLabel}</figcaption>
@@ -78,7 +80,7 @@ const hasPublications = siteConfig.publications && siteConfig.publications.lengt
                     </div>
                   )}
                   <div class="flex flex-wrap gap-3 pt-2">
-                    <a href={pub.link} target="_blank" rel="noopener noreferrer" aria-label={`Read paper: ${pub.title}`} class="inline-flex items-center rounded-md border border-[#334155] px-4 py-2 text-sm text-[#cbd5e1] hover:border-[#60a5fa] hover:text-[#60a5fa] transition-colors">Read paper ↗</a>
+                    <a href={pub.link} target="_blank" rel="noopener noreferrer" aria-label={isSlides ? `View slides: ${pub.title}` : `Read paper: ${pub.title}`} class="inline-flex items-center rounded-md border border-[#334155] px-4 py-2 text-sm text-[#cbd5e1] hover:border-[#60a5fa] hover:text-[#60a5fa] transition-colors">{isSlides ? "View slides ↗" : "Read paper ↗"}</a>
                     {'videoUrl' in pub && pub.videoUrl && (
                       <a href={pub.videoUrl} target="_blank" rel="noopener noreferrer" aria-label={`Watch video: ${pub.title}`} class="inline-flex items-center gap-2 rounded-md border border-[#3b82f6]/50 bg-[#3b82f6]/10 px-4 py-2 text-sm text-[#60a5fa] hover:bg-[#3b82f6]/20 transition-colors">
                         <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z" /></svg>

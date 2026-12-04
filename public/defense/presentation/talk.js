@@ -71,14 +71,14 @@
   function footer(s) {
     const secs = T.sections.map((x) =>
       `<button type="button" data-go="${x.page}" class="${x.id === s.sec ? "on" : ""}" title="${esc(x.toc || x.title)}">${esc(x.short || x.n)}</button>`).join("") +
-      `<button type="button" class="part apx ${s.main ? "" : "on"}" data-go="bindex" title="Appendix" aria-label="Appendix"></button>`;
+      (BACK.length ? `<button type="button" class="part apx ${s.main ? "" : "on"}" data-go="bindex" title="Appendix" aria-label="Appendix"></button>` : "");
     const num = s.type === "title" ? "" : fullLabel(s);
     return `<div class="ftr"><div class="secs">${secs}</div>` +
       `<div class="nav"><button type="button" class="ret" data-ret hidden title="Return (R)"></button>` +
       `<button type="button" data-cmd="prev" title="Previous (←)" aria-label="Previous">${ICON.prev}</button>` +
       `<button type="button" data-cmd="overview" title="All slides (O)" aria-label="All slides">${ICON.grid}</button>` +
       `<button type="button" data-cmd="next" title="Next (→)" aria-label="Next">${ICON.next}</button>` +
-      `<button type="button" class="cmtbtn" data-cmd="comments" title="Comments (C)" aria-label="Comments">${ICON.cmt}<span class="cnt"></span></button>` +
+      (window.TALKREVIEW_ON ? `<button type="button" class="cmtbtn" data-cmd="comments" title="Comments (C)" aria-label="Comments">${ICON.cmt}<span class="cnt"></span></button>` : "") +
       `<span class="num">${num}</span></div></div>` +
       (s.main ? `<div class="progress"><i style="width:${(Math.min(1, (s.i + 1) / NCOUNT) * 100).toFixed(2)}%"></i></div>` : "");
   }
@@ -114,7 +114,7 @@
     const ks = (s.refs || []).filter((k) => T.bib && T.bib[k]);
     if (!ks.length || s.type === "video" || s.dark) return "";
     return `<div class="cites${ks.length > 2 ? " two" : ""}">` +
-      ks.map((k) => `<p><a data-go="${T.refpage[k]}">[${T.bibnum[k]}]</a> ${T.bib[k][0]}</p>`).join("") + `</div>`;
+      ks.map((k) => `<p><a${T.refpage[k] ? ` data-go="${T.refpage[k]}"` : ""}>[${T.bibnum[k]}]</a> ${T.bib[k][0]}</p>`).join("") + `</div>`;
   }
 
   // in-text citations: each marker gets its numbers, [3] or [3, 7], and opens the References
@@ -124,7 +124,7 @@
       if (!ks.length) { c.remove(); return; }
       c.textContent = `[${ks.map((k) => T.bibnum[k]).join(", ")}]`;
       c.title = ks.map((k) => `[${T.bibnum[k]}] ` + T.bib[k][1].replace(/<[^>]+>/g, "")).join(" · ");
-      c.dataset.go = T.refpage[ks[0]];
+      if (T.refpage[ks[0]]) c.dataset.go = T.refpage[ks[0]];
     });
   }
 
