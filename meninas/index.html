@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Meninas Madrid 2025</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: alegre, práctico, de bolsillo
+   IDEA: un plano de bolsillo de Madrid con tu hotel, las zonas y el metro
+   PICTURE: el plano interactivo arriba, rutas debajo
+   COLOUR and TYPE: granate Madrid, papel claro de plano, un color por zona; Fraunces + Inter
+   LAYOUT: una columna; plano, ficha del punto tocado, rutas */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#16110f);--ink:light-dark(#1d1512,#f4ece8);--mute:light-dark(#6b5d57,#b9aaa3);--card:light-dark(#f7f1ee,#241c19);--paper:light-dark(#f4efe6,#1f1a17);--street:light-dark(#d9cfc2,#3a322d);--red:#b3122e;--l4:#b26300}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(18px,3.5vw,48px) max(4vw,14px);max-width:880px;margin:auto}
+h1,h2{font-family:Fraunces,Georgia,serif;line-height:1.05;text-wrap:balance;margin:0}
+button{font:inherit;color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{background:var(--red);color:#fff}
+header h1{font-size:clamp(30px,7vw,48px)}
+header p{margin:8px 0 0;max-width:62ch;opacity:.93}
+</style>
+<header><div class="band"><h1>Meninas Madrid 2025</h1><p>34 Meninas, 5 zonas a pie. Tu hotel arriba a la derecha, el metro L4 te deja en todas.</p></div></header>
+<style>
+.mapwrap{background:var(--paper);border-radius:18px;overflow:hidden;position:relative}
+#map{display:block;width:100%;aspect-ratio:1000/720;touch-action:manipulation}@media(max-width:600px){#map{aspect-ratio:1/1.1}}
+.views{display:flex;flex-wrap:wrap;gap:8px;padding:12px}
+.views button,.chip{min-height:44px;padding:0 14px;border-radius:22px;border:1.5px solid var(--street);background:var(--bg);cursor:pointer;font-size:15px}
+.views button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}
+.chip{display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink)}
+.chip i{width:14px;height:14px;border-radius:50%;background:var(--c);flex:none}
+.info{margin-top:12px;background:var(--card);border-radius:16px;padding:14px 16px;min-height:72px}
+.info b{font-size:17px}.info p{margin:4px 0 0;color:var(--mute);font-size:14px}
+.info .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:12px;background:var(--c,var(--red));color:#fff;font-weight:600;text-decoration:none}
+.btn.ghost{background:none;color:var(--ink);border:1.5px solid var(--street)}
+svg text{font-family:Inter,sans-serif}
+#map .pin{cursor:pointer}
+#map .pin:focus{outline:none}#map .pin:focus circle{stroke:var(--ink);stroke-width:3}
+.small{font-size:13px;color:var(--mute);margin:8px 0 0}
+</style>
+<section class="band">
+ <div class="mapwrap">
+  <svg id="map" viewBox="0 0 1000 720" role="img" aria-label="Plano de las Meninas con tu hotel y el metro L4"></svg>
+  <div class="views" role="group" aria-label="Encuadre del plano">
+   <button data-v="all" aria-pressed="true">Todo Madrid</button>
+   <button data-v="sal">Salamanca y Colón</button>
+   <button data-v="ser">Serrano de cerca</button>
+   <button data-v="cen">Centro</button>
+  </div>
+ </div>
+ <div class="legend" id="legend"></div>
+ <div class="info" id="info"><b>Toca un punto del plano</b><p>Verás qué Menina es, la dirección y un botón para abrirla en Google Maps.</p></div>
+ <p class="small">Posiciones de todoestaenmadrid.com. Las calles y el metro del plano son esquemáticos. Cinco cruces van marcados como aproximados.</p>
+</section>
+<style>
+.how{background:var(--card);border-radius:18px;padding:16px 18px}
+.how h2{font-size:22px;margin-bottom:6px}.how p{margin:6px 0}
+</style>
+<section class="band" style="padding-top:0"><div class="how"><h2>Desde tu hotel</h2><p>Ilunion Suites está a 50 m del metro <b>Alfonso XIII</b>, en la línea 4 (marrón). Sin transbordos llegas a <b>Colón</b> (zona 1), <b>Serrano</b> (zonas 2 a 4) y <b>Argüelles</b>, a unos 10 minutos a pie del Templo de Debod (zona 5).</p><a class="btn" style="--c:var(--l4)" id="hotelBtn" target="_blank" rel="noopener">Ir del hotel a Colón en Maps</a></div></section>
+<style>
+.route{border-radius:18px;background:var(--card);margin:0 0 16px;overflow:hidden;border-left:8px solid var(--c);scroll-margin-top:12px}
+.route .top{padding:16px 18px 6px}.route h2{font-size:23px}
+.route .meta{color:var(--mute);font-size:14px;margin-top:4px}
+.route .acts{display:flex;flex-wrap:wrap;gap:8px;padding:8px 18px 12px}
+ol.st{list-style:none;margin:0;padding:0 18px 14px}
+ol.st li{display:flex;gap:12px;align-items:center;padding:8px 0;border-top:1px solid light-dark(#e6dbd6,#352a26)}
+.n{flex:none;width:34px;height:34px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font-weight:700;font-size:14px}
+.tx{flex:1}.tx b{display:block;font-weight:600}.tx span{color:var(--mute);font-size:14px}
+.pinl{flex:none;min-width:44px;min-height:44px;display:grid;place-items:center;border-radius:10px;text-decoration:none;font-size:14px;font-weight:600;color:var(--c);border:1.5px solid var(--c);padding:0 10px}
+.btn:focus-visible,.pinl:focus-visible,.chip:focus-visible,.views button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+</style>
+<main class="band" style="padding-top:0" id="routes"></main>
+<section class="band" style="padding-top:0"><div class="how"><h2>Guardarlas en una lista de Google Maps</h2><p>Toca <b>Ver</b> en una Menina, luego <b>Guardar</b> y elige <b>Nueva lista</b> (por ejemplo "Meninas Madrid"). Las siguientes van a la misma lista, y esa lista la puedes compartir.</p></div></section>
+<script>{
+const G="https://www.google.com/maps/";
+const HOTEL=[40.447697,-3.668935];
+const P=(la,ln)=>[(ln+3.722)*0.761*21900,(40.451-la)*21900];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ll=s=>s[0]+","+s[1];
+// zona: [titulo,color,[ [lat,lng,direccion,aprox,[[num,titulo,autor,nota]]] ]]
+const Z=[
+ ["Recoletos y Colón","#b3122e",[
+  [40.420429,-3.693829,"Paseo de Recoletos 1",0,[[4,"Buenos Días Javi y Mar","Javi y Mar","a la altura de C. Prim"]]],
+  [40.4232,-3.6914,"Paseo de Recoletos con C. Villanueva",1,[[21,"Menina ACOTEX","ACOTEX",""]]],
+  [40.4243,-3.6910,"Paseo de Recoletos con C. Armada Española",1,[[6,"Día de la Gestión Sanitaria","Azzato · SEDISA",""]]],
+  [40.425125,-3.690238,"Plaza de Colón",0,[[8,"El Arte se Toca (Menina Braille)","Azzato","frente al Centro Cultural"],[15,"Hablemos el Mismo Idioma: La Música","Gloria Estefan",""],[20,"Macarena","Los del Río",""],[29,"SAMUR Protección Civil","Azzato",""]]],
+  [40.4243,-3.6890,"C. Serrano con C. Armada Española",1,[[31,"Sostenibilidad","Azzato · Volvo","del lado de Plaza de Colón"]]],
+  [40.425202,-3.689489,"C. Goya 2",0,[[12,"Frutas de Dominicana","Madeline Díaz","con Jardines del Descubrimiento"]]]]],
+ ["Serrano, de Jorge Juan a Hermosilla","#1f6feb",[
+  [40.423746,-3.685353,"C. Jorge Juan 18",0,[[33,"Violet Mirror","Azzato","con Lagasca"]]],
+  [40.423772,-3.687892,"C. Serrano 24",0,[[1,"100 Años de Moda","Azzato · Alfaro","esquina Jorge Juan"]]],
+  [40.424223,-3.687862,"C. Serrano 26",0,[[7,"Eclipse","Susana de Villa","frente a Prada"]]],
+  [40.425168,-3.687646,"C. Serrano 34",0,[[13,"Gold Mirror","Azzato","con Goya, frente a Loewe"]]],
+  [40.425625,-3.687517,"C. Serrano 36",0,[[26,"Nuga Castellana","Nuga","con Goya"]]],
+  [40.425746,-3.688017,"C. Serrano 17",0,[[25,"NFL","Azzato","con Goya"]]],
+  [40.426343,-3.687978,"C. Serrano 23",0,[[11,"Farma Menina","COFM","con Hermosilla"]]],
+  [40.4262,-3.6874,"C. Serrano con C. Hermosilla",1,[[2,"Alexa","Azzato",""]]]]],
+ ["Serrano, Ayala y Ortega y Gasset","#0e8a5f",[
+  [40.428148,-3.687511,"C. Serrano 35",0,[[24,"Miami Dolphins","Azzato",""]]],
+  [40.427743,-3.687086,"C. Serrano 52",0,[[23,"Menina Hospiten","Nayid Olaya Álvarez","entrada El Corte Inglés"]]],
+  [40.427669,-3.684285,"C. Ayala 42",0,[[16,"La Costurera de Espacios","Mausha Marsá","con Velázquez"]]],
+  [40.430172,-3.684446,"C. José Ortega y Gasset 16",0,[[18,"La Reinvención","Erika de la Vega","con Lagasca, frente a Chanel"]]],
+  [40.430484,-3.683924,"C. José Ortega y Gasset 29",0,[[3,"Beatriz","Azzato · Edificio Beatriz","frente a Cristina Oria"]]]]],
+ ["Serrano norte","#8a3ffc",[
+  [40.4302,-3.6870,"C. Ortega y Gasset con C. Claudio Coello",1,[[9,"Enfermera Gestora, Líder de Cuidados","Azzato · ANDE",""]]],
+  [40.431956,-3.686606,"C. Serrano 86",0,[[5,"COCEM (comercio local)","Guadalupe García",""]]],
+  [40.432478,-3.687076,"C. Serrano 63",0,[[34,"Washington Commanders","Azzato",""]]],
+  [40.432734,-3.686464,"C. Serrano 94",0,[[27,"Paula Echevarría","Paula Echevarría","esquina Juan Bravo, frente a Fulham"]]]]],
+ ["Centro: Gran Vía a Debod","#d9480f",[
+  [40.419896,-3.699722,"Gran Vía 18",0,[[32,"Ticket Master Menina","Azzato","frente a tienda WOW"]]],
+  [40.419911,-3.705911,"Plaza del Callao",0,[[19,"Lo que Llevamos en la Maleta","Plus Ultra",""],[28,"Pioneras","All for One F.C.",""]]],
+  [40.422832,-3.711445,"Plaza de España 3",0,[[30,"Silver Mirror","Azzato","con Leganitos, frente al hotel Riu"]]],
+  [40.424035,-3.717769,"C. Ferraz 1",0,[[17,"La Menina Infinita","Autism Friendly & CEIPSO","frente al Templo de Debod"]]]]],
+ ["Sueltas","#6b5d57",[
+  [40.432673,-3.698001,"C. Santa Engracia 43, Plaza de Chamberí",0,[[14,"Hábitos","Eduardo Valenciano",""]]],
+  [40.489515,-3.564276,"Aeropuerto Madrid-Barajas, T2",0,[[10,"Enjoy AENA","Enjoy AENA","T2 planta 1, zona de embarque; requiere tarjeta de embarque"]]],
+  [40.489515,-3.564276,"Aeropuerto Madrid-Barajas, T4",0,[[22,"Menina Club Avolta","Avolta España","T4, El Mercado Duty Free; requiere tarjeta de embarque"]]]],1]
+];
+const dir=(st,mode)=>G+"dir/?api=1&origin="+ll(st[0])+"&destination="+ll(st[st.length-1])+(st.length>2?"&waypoints="+st.slice(1,-1).map(ll).join("%7C"):"")+"&travelmode="+mode;
+const fromHotel=s=>G+"dir/?api=1&origin="+ll(HOTEL)+"&destination="+ll(s)+"&travelmode=transit";
+const see=s=>G+"search/?api=1&query="+ll(s);
+document.getElementById("hotelBtn").href=fromHotel([40.425125,-3.690238]);
+
+/* leyenda */
+document.getElementById("legend").innerHTML=Z.map((z,i)=>`<a class="chip" style="--c:${z[1]}" href="#z${i}"><i></i>${z[3]?"":(i+1)+". "}${esc(z[0])}</a>`).join("");
+
+/* rutas */
+document.getElementById("routes").innerHTML=Z.map((z,i)=>{
+ const n=z[2].reduce((k,s)=>k+s[4].length,0);
+ return `<article class="route" id="z${i}" style="--c:${z[1]}"><div class="top"><h2>${z[3]?"":"Zona "+(i+1)+". "}${esc(z[0])}</h2><div class="meta">${n} Meninas${z[3]?", cada una por su cuenta":", "+z[2].length+" paradas a pie"}</div></div>`+
+ (z[3]?"":`<div class="acts"><a class="btn" href="${dir(z[2],"walking")}" target="_blank" rel="noopener">Ruta a pie en Maps</a><a class="btn ghost" href="${fromHotel(z[2][0])}" target="_blank" rel="noopener">Cómo llegar desde el hotel</a></div>`)+
+ `<ol class="st">${z[2].map(s=>s[4].map(m=>`<li><span class="n">${m[0]}</span><span class="tx"><b>${esc(m[1])}</b><span>${esc(m[2])} · ${esc(s[2])}${m[3]?", "+esc(m[3]):""}${s[3]?" (aprox.)":""}</span></span><a class="pinl" href="${see(s)}" target="_blank" rel="noopener">Ver</a></li>`).join("")).join("")}</ol></article>`}).join("");
+
+/* plano */
+const svg=document.getElementById("map");
+const VIEWS={all:[30,40,950,670],sal:[440,400,310,290],ser:[548,528,72,78],cen:[40,545,390,165]};
+let cur="all",vb=VIEWS.all;
+function fit(b){const A=(svg.clientWidth||1000)/(svg.clientHeight||720);let[x,y,w,h]=b;if(w/h<A){const nw=h*A;x-=(nw-w)/2;w=nw}else{const nh=w/A;y-=(nh-h)/2;h=nh}return[x,y,w,h]}
+const line=(pts,cls)=>"M"+pts.map(p=>P(p[0],p[1]).map(v=>v.toFixed(1)).join(" ")).join("L");
+const STREETS=[
+ ["Castellana · Recoletos",[[40.4193,-3.6931],[40.4251,-3.6907],[40.4335,-3.6898],[40.4378,-3.6915],[40.4470,-3.6918]]],
+ ["Gran Vía",[[40.4195,-3.6965],[40.4201,-3.7059],[40.4235,-3.7120]]],
+ ["Serrano",[[40.4200,-3.6884],[40.4330,-3.6865],[40.4420,-3.6842]]],
+ ["Goya",[[40.4252,-3.6895],[40.4243,-3.6720]]],
+ ["Ortega y Gasset",[[40.4305,-3.6905],[40.4298,-3.6700]]],
+ ["López de Hoyos",[[40.4385,-3.6852],[40.4440,-3.6750],[40.4490,-3.6660]]]];
+const L4=[["Argüelles",40.4302,-3.7160,1],["San Bernardo",40.4299,-3.7071],["Bilbao",40.4290,-3.7023],["Alonso Martínez",40.4277,-3.6955],["Colón",40.4247,-3.6919,1],["Serrano",40.4253,-3.6880,1],["Velázquez",40.4247,-3.6840],["Goya",40.4243,-3.6757],["Lista",40.4302,-3.6760],["Diego de León",40.4347,-3.6773],["Avenida de América",40.4380,-3.6770],["Prosperidad",40.4440,-3.6740],["Alfonso XIII",40.4478,-3.6693,1]];
+const pad=12;
+function hull(z){const pts=z[2].filter(s=>s[1]<-3.6).map(s=>P(s[0],s[1]));const xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]);return [Math.min(...xs)-pad,Math.min(...ys)-pad,Math.max(...xs)-Math.min(...xs)+2*pad,Math.max(...ys)-Math.min(...ys)+2*pad]}
+function draw(){
+ vb=fit(VIEWS[cur]);const k=vb[2]/(svg.clientWidth||1000), big=cur!="all", r=(cur=="sal"?10:big?12:8)*k, fs=12*k, showSt=big||svg.clientWidth>600;
+ let h=`<rect x="-50" y="-50" width="1100" height="820" style="fill:var(--paper)"/>`;
+ // Retiro
+ const rt=P(40.4185,-3.6850);h+=`<ellipse cx="${rt[0]}" cy="${rt[1]+18}" rx="70" ry="30" style="fill:light-dark(#cfe3c2,#24331f)"/><text x="${rt[0]}" y="${rt[1]+22}" font-size="${fs}" text-anchor="middle" style="fill:var(--mute)">Retiro</text>`;
+ STREETS.forEach(s=>{h+=`<path d="${line(s[1])}" fill="none" style="stroke:var(--street)" stroke-width="${6*k}" stroke-linecap="round" stroke-linejoin="round"/>`;const e=P(...s[1][s[1].length-1]);if(showSt)h+=`<text x="${e[0]+4*k}" y="${e[1]-6*k}" font-size="${fs*.9}" style="fill:var(--mute)">${s[0]}</text>`});
+ // zonas
+ Z.forEach((z,i)=>{if(z[3])return;const b=hull(z);h+=`<rect x="${b[0]}" y="${b[1]}" width="${b[2]}" height="${b[3]}" rx="${10*k}" fill="${z[1]}" fill-opacity=".13" stroke="${z[1]}" stroke-opacity=".55" stroke-dasharray="${5*k} ${4*k}" stroke-width="${1.5*k}"/><text x="${b[0]+4}" y="${b[1]-5*k}" font-size="${fs*1.05}" font-weight="700" fill="${z[1]}">Zona ${i+1}</text>`});
+ // metro L4
+ h+=`<path d="${line(L4.map(s=>[s[1],s[2]]))}" fill="none" style="stroke:var(--l4)" stroke-width="${3.5*k}" stroke-dasharray="${9*k} ${5*k}" stroke-linejoin="round"/>`;
+ L4.forEach(s=>{const p=P(s[1],s[2]);h+=`<circle cx="${p[0]}" cy="${p[1]}" r="${(s[3]?5:3)*k}" fill="#fff" style="stroke:var(--l4)" stroke-width="${2*k}"/>`;if(s[3]&&s[0]!="Alfonso XIII")h+=`<text x="${p[0]}" y="${p[1]+(s[0]=="Argüelles"?-9:20)*k}" font-size="${fs*.95}" font-weight="600" text-anchor="middle" style="fill:var(--l4)">M ${s[0]}</text>`});
+ // hotel
+ const ht=P(...HOTEL);h+=`<g class="pin" tabindex="0" data-h="1"><circle cx="${ht[0]}" cy="${ht[1]}" r="${15*k}" style="fill:var(--ink)"/><path d="M${ht[0]-7*k} ${ht[1]+5*k}v${-7*k}l${7*k} ${-6*k}l${7*k} ${6*k}v${7*k}z" style="fill:var(--bg)"/><text x="${ht[0]-20*k}" y="${ht[1]+5*k}" font-size="${fs*1.1}" font-weight="700" text-anchor="end" style="fill:var(--ink)">Tu hotel</text><text x="${ht[0]-20*k}" y="${ht[1]+20*k}" font-size="${fs*.9}" text-anchor="end" style="fill:var(--mute)">M Alfonso XIII · L4</text></g>`;
+ // pines
+ Z.forEach((z,i)=>z[2].forEach((s,j)=>{if(s[1]>-3.6)return;const p=P(s[0],s[1]);const lab=s[4].length>1?"×"+s[4].length:s[4][0][0];h+=`<g class="pin" tabindex="0" role="button" aria-label="${esc(s[2])}" data-z="${i}" data-s="${j}"><circle cx="${p[0]}" cy="${p[1]}" r="${(s[4].length>1?r*1.25:r)}" fill="${z[1]}" stroke="#fff" stroke-width="${1.6*k}"/><text x="${p[0]}" y="${p[1]+(big?4.2:3.2)*k}" font-size="${(big?(String(lab).length>1?10.5:12):(String(lab).length>1?8:9))*k}" font-weight="700" text-anchor="middle" fill="#fff">${lab}</text></g>`}));
+ // aeropuerto
+ h+=`<g class="pin" tabindex="0" role="button" aria-label="Aeropuerto" data-z="5" data-s="1"><text x="${vb[0]+vb[2]-12*k}" y="${vb[1]+vb[3]-12*k}" font-size="${fs*1.05}" font-weight="700" text-anchor="end" fill="#6b5d57">Aeropuerto T2 y T4, 12 km ↗</text></g>`;
+ svg.setAttribute("viewBox",vb.join(" "));svg.innerHTML=h;
+}
+draw();
+new ResizeObserver(draw).observe(svg);
+const info=document.getElementById("info");
+function show(zi,si){const z=Z[zi],s=z[2][si];info.style.setProperty("--c",z[1]);
+ info.innerHTML=`<b>${esc(s[2])}${s[3]?" (aprox.)":""}</b>`+s[4].map(m=>`<p><b style="font-size:15px;color:var(--ink)">${m[0]}. ${esc(m[1])}</b> · ${esc(m[2])}${m[3]?", "+esc(m[3]):""}</p>`).join("")+
+ `<div class="acts"><a class="btn" href="${see(s)}" target="_blank" rel="noopener">Abrir en Google Maps</a><a class="btn ghost" href="${fromHotel(s)}" target="_blank" rel="noopener">Cómo llegar desde el hotel</a><a class="btn ghost" href="#z${zi}">Ver ${z[3]?"lista":"zona "+(zi+1)}</a></div>`}
+function pick(e){const g=e.target.closest(".pin");if(!g)return;
+ if(g.dataset.h){info.style.setProperty("--c","var(--ink)");info.innerHTML=`<b>Ilunion Suites Madrid</b><p>C. López de Hoyos 143, Chamartín. Metro Alfonso XIII (línea 4) a 50 m.</p><div class="acts"><a class="btn" href="${see(HOTEL)}" target="_blank" rel="noopener">Abrir en Google Maps</a></div>`;return}
+ show(+g.dataset.z,+g.dataset.s)}
+svg.addEventListener("click",pick);
+svg.addEventListener("keydown",e=>{if(e.key=="Enter"||e.key==" "){e.preventDefault();pick(e)}});
+document.querySelectorAll(".views button").forEach(b=>b.addEventListener("click",()=>{cur=b.dataset.v;document.querySelectorAll(".views button").forEach(x=>x.setAttribute("aria-pressed",x===b));draw()}));
+}</script>
+</body></html>
