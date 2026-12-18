@@ -590,12 +590,30 @@
     const bd = e.target.closest("button.bkdot");
     document.querySelectorAll(".bk.open").forEach((b) => { if (!bd || b !== bd.parentElement) b.classList.remove("open"); });
     if (bd) { bd.blur(); bd.parentElement.classList.toggle("open"); return; }
+    // the agenda rows and tables of contents cover much of their slide: a click there moves forward, like elsewhere
+    if (e.target.closest(".slide .ag-row, .slide .ob, .slide .side a") && mouseNav(e, true)) { e.preventDefault(); command("next"); return; }
     const g = e.target.closest("[data-go]");
     if (g) { e.preventDefault(); g.blur && g.blur(); command("go:" + g.dataset.go); return; }
     const c = e.target.closest("[data-cmd]");
     if (c) { c.blur(); command(c.dataset.cmd); return; }
     if (e.target.closest("[data-ret]")) { command("back"); return; }
-    if (e.target.tagName === "VIDEO") command("next");
+    if (mouseNav(e)) command("next");
+  });
+
+  // mouse as a presenter remote: left click on the slide moves forward, middle click moves back
+  const NOCLICK = "a, button, input, textarea, select, label, [data-go], [data-cmd], [data-ret], .scrub, .nav, .secs, .bk, .cref, #overview, #pv, #lang, #goto, #help, #cmt-panel, #cmt-layer";
+  function mouseNav(e, big) {
+    if (PRESENTER || e.defaultPrevented || e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return false;
+    if (document.body.classList.contains("cmt-on") || overview.classList.contains("open")) return false;
+    if (!e.target.closest || !e.target.closest("#stage") || (!big && e.target.closest(NOCLICK))) return false;
+    const sel = window.getSelection && window.getSelection();
+    return !(sel && String(sel).length);
+  }
+  document.addEventListener("mousedown", (e) => { if (e.button === 1 && !PRESENTER && e.target.closest && e.target.closest("#stage")) e.preventDefault(); });
+  document.addEventListener("auxclick", (e) => {
+    if (e.button !== 1 || PRESENTER || !e.target.closest || !e.target.closest("#stage")) return;
+    if (document.body.classList.contains("cmt-on") || overview.classList.contains("open")) return;
+    e.preventDefault(); command("prev");
   });
 
   document.addEventListener("keydown", (e) => {
