@@ -277,7 +277,7 @@ const archFinal = (over = "") => { const n = ++archN; return ARCH
       sub: "And when the information is uncertain?" },
     { id: "concl", short: "Conclusion", n: 4, page: "sec-concl", kicker: "Conclusion", title: "Conclusions and perspectives", toc: "Conclusions and perspectives",
       ch: "Conclusion",
-      sub: "Contributions, evidence, limitations and future directions" },
+      sub: "Key takeaways and future directions" },
   ];
 
   const jury = [   // as on the official defense poster (Affiche, UTC doctoral school)
@@ -435,8 +435,8 @@ const archFinal = (over = "") => { const n = ++archN; return ARCH
 
     { id: "v-mce", type: "video", sec: "c1", c: ["C1"], time: 60,
       title: "The Maneuver Capability Estimator (MCE)",
-      notes: "Skill graphs per maneuver, evaluation in S_i, one skill lost (partial operability), a shared skill lost (MRM required), traceability back to the context.",
-      video: { src: A + "mce.mp4?v=2", parts: [[0.0, "Each maneuver relies on its own skill graph"], [12.5, "A maneuver is ensured when all its skills are fulfilled"], [21.0, "A change of context affects only the maneuvers that need the skill"], [32.5, "A shared skill is lost: every maneuver that needs it is lost"]], end: 44.5 } },
+      notes: "This is the MCE, the Maneuver Capability Estimator; we use it in everything that follows. Skill graphs per maneuver, evaluation in S_i, one skill lost (partial operability), a shared skill lost (MRM required), traceability back to the context.",
+      video: { src: A + "mce.mp4?v=2", overlay: `<span class="vov" style="left:886px;top:163px;font:700 26px/32px Montserrat,sans-serif;color:var(--amber)">(MCE)</span>`, parts: [[0.0, "Each maneuver relies on its own skill graph"], [12.5, "A maneuver is ensured when all its skills are fulfilled"], [21.0, "A change of context affects only the maneuvers that need the skill"], [32.5, "A shared skill is lost: every maneuver that needs it is lost"]], end: 44.5 } },
 
     { id: "lc-example", cite: ["CARDENAS2025162"], sec: "c1", c: ["C1"], kicker: "Practical case", time: 50,
       title: "Let's apply it to a practical case, the lane change",
@@ -710,19 +710,15 @@ const archFinal = (over = "") => { const n = ++archN; return ARCH
 
     { id: "sec-concl", type: "section", sec: "concl", dark: true, title: "Conclusion and perspectives", time: 10 },
 
-    { id: "evidence", sec: "concl", kicker: "Conclusion", time: 75,
-      title: "Contributions of this thesis",
-      notes: "To conclude, the contributions of this thesis. First, the ODD-aptive architecture, a tactical decision-making framework for fail-operational vehicles, built on one principle: capability precedes choice. Second, the Maneuver Capability Estimator: a definition of the decisional capability of a maneuver, assessed with Sense, Think and Act skills, in the current state and in the predicted ones. Third, the ODD-constrained MDP, where only ensured maneuvers are considered, with a reward function oriented to operability, keeping margins and a fallback within reach. Fourth, its extension to partial observability, the ODD-constrained POMDP, solved online with an ODD-constrained POMCP: an action is ensured for a share tau of the particles. Fifth, a validation methodology, with the scenarios of reduced visibility, highway exit and forecast errors, in simulation and on a prototype vehicle in the loop.",
-      html: `<ul class="chk grow big">
-          <li>Proposition of the <b>ODD-aptive architecture</b> for fail-operational tactical decision-making</li>
-          <li>Proposition of the <b>Maneuver Capability Estimator (MCE)</b>
-            <ul><li>definition of the decisional capability of a maneuver</li>
-              <li>assessment through Sense, Think and Act skills, in current and predicted states</li></ul></li>
-          <li>Formulation of the <b>ODD-constrained MDP</b>, with an operability-oriented reward function</li>
-          <li>Extension to partial observability with the <b>ODD-constrained POMDP</b>, solved online</li>
-          <li>Proposition of a <b>validation methodology</b> for ODD-aptive decision-making
-            <ul><li>simulation scenarios: reduced visibility, highway exit, uncertain forecast</li>
-              <li>several experiments on a prototype vehicle</li></ul></li>
+    { id: "evidence", sec: "concl", kicker: "Conclusion", time: 60,
+      title: "Key takeaways",
+      notes: "To close, five takeaways. First, capability precedes choice: before deciding, the vehicle checks which maneuvers are ensured. Second, that capability is assessed per maneuver, with the MCE, from Sense, Think and Act skills, in the current and in the predicted states. Third, the decision only considers ensured maneuvers, with the ODD-MDP and an operability-oriented reward that keeps margins and the minimal risk maneuver always within reach. Fourth, when information is uncertain, the ODD-POMDP reasons over beliefs. Fifth, all of this was validated in simulation and on a prototype vehicle.",
+      html: `<ul class="chk grow big" style="font-size:38px;gap:34px;justify-content:center">
+          <li><b>Capability precedes choice</b>, ensured maneuvers first, then the decision</li>
+          <li><b>Per-maneuver capability</b> with the MCE, through Sense, Think and Act skills</li>
+          <li><b>Only ensured maneuvers</b> in the ODD-MDP, with the fallback always within reach</li>
+          <li><b>Uncertain information</b>, the ODD-POMDP reasons over beliefs</li>
+          <li><b>Validated</b> in simulation and on a prototype vehicle</li>
         </ul>` },
 
     { id: "perspectives", cite: ["kuhn2021introspective", "rabiee2023introspective", "alshiekh2018shielding", "krasowski2020safe", "kuehn2017takeover", "krajewski2018highd"], sec: "concl", kicker: "Perspectives", time: 60,
@@ -775,17 +771,6 @@ const archFinal = (over = "") => { const n = ++archN; return ARCH
   <rect x="43.0" y="149.0" width="34" height="18" rx="5" fill="#063669"/><rect x="153.0" y="109.0" width="34" height="18" rx="5" fill="#a5afb7"/><rect x="233.0" y="53.0" width="34" height="18" rx="5" fill="#a5afb7"/>
   <path d="M78 158 C120 158 130 118 150 118" fill="none" stroke="#1e8c3c" stroke-width="3" stroke-dasharray="6 5"/>
   <text x="170" y="24" text-anchor="middle" class="ps mu">interactions, reaction to the ego maneuver</text></svg><p>Richer traffic models, naturalistic data, then tests in real traffic on open roads ${R("krajewski2018highd")}</p></div></div>
-        </div>` },
-
-    { id: "publications", nocount: true, sec: "concl", kicker: "Publications", time: 15,
-      title: "Publications",
-      notes: "The publications of this work.",
-      html: `<div class="col grow" style="justify-content:center;gap:26px">
-        ${[["Journal", "Context-Aware and Reliable Long-Term Decision-Making for Safe Intelligent Vehicles: A Survey", "IEEE Transactions on Intelligent Vehicles, 10(12), pp. 5288–5307, 2025", "State of the art"],
-           ["Conference", "ODD-Based Long-Term Decision-Making for Intelligent Vehicles", "IEEE Intelligent Vehicles Symposium (IV), pp. 1215–1221, Cluj-Napoca, Romania, 2025", "C2"],
-           ["Conference", "Assessing the Decisional Capability for an ODD-Compliant Automatic Lane Change System via Sense-Think-Act Paradigm", "12th IFAC Symposium on Intelligent Autonomous Vehicles (IAV), IFAC-PapersOnLine 59(3), pp. 162–167, Phoenix, USA, 2025", "C1"]]
-          .map(([k, t, v, c]) => `<div class="card row" style="align-items:center;gap:28px"><span class="pill ${k === "Journal" ? "" : "line"}" style="min-width:150px;justify-content:center">${k}</span>
-            <div class="grow"><div style="font-weight:700;color:var(--navy);font-size:26px;line-height:1.3">${t}</div><div class="small mute">R. Cardenas, L. Adouane, C. Zinoune, M.-A. Benloucif · ${v}</div></div><span class="pill gray">${c}</span></div>`).join("")}
         </div>` },
 
     { id: "thanks", nocount: true, type: "thanks", sec: "concl", dark: true, title: "Questions", time: 0,

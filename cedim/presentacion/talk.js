@@ -184,7 +184,7 @@
         `${pubs ? `<div class="cs">${pubs}</div>` : ""}</div>` +
         `<div class="side">${tocHTML(s.sec)}</div></div>` + footer(s);
     } else if (s.type === "video") {
-      inner = `<video muted playsinline preload="none" data-src="${esc(s.video.src)}" aria-label="${esc(s.title)}"></video>` +
+      inner = `<video muted playsinline preload="none" data-src="${esc(s.video.src)}" aria-label="${esc(s.title)}"></video>` + (s.video.overlay || "") +
         `<div class="vstep"></div><div class="scrub"><button type="button" class="pp" data-cmd="vtoggle" title="Pausa o reproducir (K)" aria-label="Pausa o reproducir">${ICON.play}${ICON.pause}</button>` +
         `<span class="tc now">0:00</span><div class="track"><div class="rail"></div><div class="fill"></div>` +
         s.video.parts.map((p, k) => `<button type="button" class="dot" data-part="${k}" aria-label="${esc(`Scene ${k + 1}: ${p[1]}`)}"></button>`).join("") +
