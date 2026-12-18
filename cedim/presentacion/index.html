@@ -6,13 +6,15 @@
 <title>Seminario CEDIM · Rhandy Pablo Cardenas Curo</title>
 <meta name="description" content="Fail-operational decision-making for intelligent vehicles: a CEDIM seminar by Rhandy Pablo Cardenas Curo.">
 <link rel="icon" type="image/png" href="../../favicon.png">
-<link rel="stylesheet" href="talk.css?v=20261218es6">
+<link rel="stylesheet" href="talk.css?v=20261218es7">
 </head>
 <body>
 <div id="stage" aria-live="polite"></div>
 <div id="pv"></div>
 <div id="overview" role="dialog" aria-label="All slides"></div>
 <div id="goto"></div>
+<nav id="lang" aria-label="Idioma"><a href="../presentation/" hreflang="en" lang="en" title="English version">EN</a><span aria-current="true">ES</span></nav>
+<script>document.querySelector("#lang a").addEventListener("click",function(e){e.preventDefault();location.href=this.getAttribute("href")+location.hash;});</script>
 <div id="help" role="dialog" aria-label="Keyboard shortcuts"><div class="box"><h2>Presenting</h2><table>
 <tr><td><kbd>→</kbd><kbd>Space</kbd><kbd>PgDn</kbd> click</td><td>next step: next scene of a video, next element, next slide</td></tr>
 <tr><td><kbd>←</kbd><kbd>PgUp</kbd></td><td>previous step</td></tr>
@@ -28,7 +30,7 @@
 <script>
   (function () {
     var load = function (src, next) { var e = document.createElement("script"); e.src = src; if (next) e.onload = next; document.body.appendChild(e); };
-    var v = "?v=20261218es6";  // bump to refresh the browser caches after a change
+    var v = "?v=20261218es7";  // bump to refresh the browser caches after a change
     load("slides.js" + v, function () { load("talk.js" + v); });
   })();
 </script>

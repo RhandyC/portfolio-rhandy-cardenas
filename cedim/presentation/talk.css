@@ -1162,3 +1162,13 @@ ul.chk.big ul { font-size: 30px; }
 .slide ol.bcl li b { flex: none; width: 26px; text-align: right; color: var(--mute); font-weight: 700; }
 .slide ol.bcl li.hl { background: #fff3d1; box-shadow: inset 4px 0 0 var(--amber); }
 .slide ol.bcl li.hl b { color: var(--navy); }
+
+/* language switch, outside the slide */
+#lang { position: fixed; top: 12px; right: 14px; z-index: 50; display: flex; gap: 2px; padding: 3px; border-radius: 999px; background: rgba(17,21,28,.55); font: 700 12px/1 "Montserrat", "Segoe UI", Arial, sans-serif; letter-spacing: .06em; opacity: .55; transition: opacity .2s; }
+#lang:hover, #lang:focus-within { opacity: 1; }
+#lang a, #lang span { padding: 6px 10px; border-radius: 999px; text-decoration: none; }
+#lang a { color: #cbd5e1; }
+#lang a:hover { background: rgba(255,255,255,.12); color: #fff; }
+#lang span { background: var(--amber); color: var(--navy); }
+html:fullscreen #lang, body.presenter #lang, body.idle #lang { display: none; }
+@media print { #lang { display: none; } }
