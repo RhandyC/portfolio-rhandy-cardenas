@@ -259,9 +259,9 @@ const archFinal = (over = "") => { const n = ++archN; return ARCH
       ch: "Introducción",
       thread: ["El ODD", "Monitoreado, no decidido", "El problema", "La idea", "El objetivo"],
       sub: "Si las condiciones cambian, ¿puede el vehículo seguir decidiendo con seguridad?" },
-    { id: "sota", short: "Estado del arte", n: 2, page: "sec-sota", kicker: "Estado del arte", title: "Estado del arte", toc: "Estado del arte",
-      ch: "Estado del arte",
-      sub: "¿Cómo se decide hoy y dónde está el ODD?" },
+    { id: "sota", short: "Conceptos clave", n: 2, page: "sec-sota", kicker: "Conceptos clave", title: "Conceptos clave", toc: "Conceptos clave",
+      ch: "Conceptos clave",
+      sub: "¿Qué significa fail-operational y en qué nivel se decide?" },
     // ODD-aptive is the whole framework; it follows capability, then choice
     { id: "c1", short: "ODD-aptive", n: 3, page: "sec-c1", kicker: "ODD-aptive", title: "Capacidad decisional", toc: "Capacidad decisional",
       ch: "ODD-aptive", c: ["C1"],
@@ -307,7 +307,7 @@ const archFinal = (over = "") => { const n = ++archN; return ARCH
 
     { id: "agenda", type: "agenda", kicker: "Estructura de la presentación", time: 40,
       title: "Agenda",
-      notes: "La agenda. Después de la introducción vienen los fundamentos y el estado del arte. Luego, las tres contribuciones del método. Primero, la capacidad del vehículo; después, la elección, con un MDP y luego con un POMDP. Cada paso se ilustra con sus animaciones. La validación, en simulación y en el vehículo prototipo, llega al final, antes de las conclusiones y perspectivas. Cada línea enlaza con su parte." },
+      notes: "La agenda. Después de la introducción vienen algunos conceptos clave. Luego, las tres contribuciones del método. Primero, la capacidad del vehículo; después, la elección, con un MDP y luego con un POMDP. Cada paso se ilustra con sus animaciones. La validación, en simulación y en el vehículo prototipo, llega al final, antes de las conclusiones y perspectivas. Cada línea enlaza con su parte." },
 
     // ================================================================ 1. introduction: the ODD, monitored but not decided, the problem, the idea and the question, the aim, the contributions
     { id: "sec-intro", type: "section", sec: "intro", dark: true, title: "Introducción", time: 10 },
@@ -381,7 +381,7 @@ const archFinal = (over = "") => { const n = ++archN; return ARCH
       video: { src: A + "problem.mp4?v=8", parts: [[16.0, "Anticipar y luego decidir"], [22.8, "Toma de decisiones fail-operational"]] } },
 
     // ================================================================ 2. fundamentals and state of the art
-    { id: "sec-sota", type: "section", sec: "sota", dark: true, title: "Fundamentos y estado del arte", time: 10 },
+    { id: "sec-sota", type: "section", sec: "sota", dark: true, title: "Conceptos clave", time: 10 },
 
     { id: "failop", cite: ["avizienis2004taxonomy", "iso2018iso26262", "fail2022Stolte"], sec: "sota", kicker: "Fail-operational", time: 60, steps: 2,
       title: "El fail-safe se detiene, el fail-operational sigue con menos capacidades",
@@ -396,7 +396,7 @@ const archFinal = (over = "") => { const n = ++archN; return ARCH
             <p style="margin:0;font-size:30px"><b>Sigue conduciendo</b>, con menos capacidades</p></div>
         </div>` },
 
-    { id: "levels", cite: ["michon1985critical", "donges2015behaviormodels"], sec: "sota", kicker: "Estado del arte · niveles de decisión", time: 50,
+    { id: "levels", cite: ["michon1985critical", "donges2015behaviormodels"], sec: "sota", kicker: "Conceptos clave · niveles de decisión", time: 50,
       title: "Decidimos en el nivel táctico, qué maniobra y cuándo",
       notes: "Tres niveles de decisión, según Michon. Estratégico, la ruta, en una escala de horas a minutos. Táctico, qué maniobra y cuándo, de un minuto a un segundo. Operacional, la trayectoria y su control, por debajo del segundo. Nosotros trabajamos en el nivel táctico, sobre funciones ADAS ya validadas.",
       html: `<div class="row grow" style="align-items:stretch">
