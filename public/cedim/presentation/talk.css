@@ -1155,3 +1155,10 @@ ul.chk.big ul { font-size: 30px; }
 .slide.thanks .contact { margin-top: 46px; display: flex; flex-direction: column; align-items: center; gap: 16px; font-size: 32px; font-weight: 600; color: #fff; }
 .slide.thanks .contact span { display: inline-flex; align-items: center; gap: 18px; }
 .slide.thanks .contact b { display: inline-grid; place-items: center; width: 50px; height: 50px; border-radius: 12px; background: var(--amber); color: var(--navy); font-size: 26px; font-weight: 800; }
+
+/* CEDIM appendix: behavioral competencies */
+.slide ol.bcl { list-style: none; margin: 0; padding: 0; columns: 3; column-gap: 26px; font-size: 20px; line-height: 1.25; flex: 1; }
+.slide ol.bcl li { display: flex; gap: 10px; align-items: baseline; break-inside: avoid; padding: 5px 8px; margin-bottom: 4px; border-radius: 6px; color: var(--ink); }
+.slide ol.bcl li b { flex: none; width: 26px; text-align: right; color: var(--mute); font-weight: 700; }
+.slide ol.bcl li.hl { background: #fff3d1; box-shadow: inset 4px 0 0 var(--amber); }
+.slide ol.bcl li.hl b { color: var(--navy); }
