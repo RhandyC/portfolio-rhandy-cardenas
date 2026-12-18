@@ -788,9 +788,9 @@ const archFinal = (over = "") => { const n = ++archN; return ARCH
             <div class="grow"><div style="font-weight:700;color:var(--navy);font-size:26px;line-height:1.3">${t}</div><div class="small mute">R. Cardenas, L. Adouane, C. Zinoune, M.-A. Benloucif · ${v}</div></div><span class="pill gray">${c}</span></div>`).join("")}
         </div>` },
 
-    { id: "thanks", nocount: true, type: "thanks", sec: "concl", dark: true, title: "Gracias", time: 0,
-      notes: "Muchas gracias. Con gusto respondo sus preguntas. También pueden escribirme, o encontrarme en LinkedIn.",
-      html: `<video class="bg" muted playsinline preload="none" data-src="${V}fog.mp4" data-start="81" aria-hidden="true"></video><div class="stand"><div class="big">Gracias</div><div class="rule"></div><div class="sub">Preguntas y discusión</div>
+    { id: "thanks", nocount: true, type: "thanks", sec: "concl", dark: true, title: "Preguntas", time: 0,
+      notes: "Abro la discusión. También pueden escribirme, o encontrarme en LinkedIn.",
+      html: `<div class="stand"><div class="big">¿Preguntas?</div><div class="rule"></div>
         <div class="contact"><span><b>✉</b>rhandy.cardenas-curo@hds.utc.fr</span><span><b>in</b>linkedin.com/in/rhandy-cardenas</span></div></div>` },
 
   ];
