@@ -1133,6 +1133,17 @@ ul.chk b { color: var(--navy); }
 ul.chk.big { font-size: 35px; gap: 24px; }
 ul.chk.big ul { font-size: 30px; }
 
-/* CEDIM cover: the futures of the vehicle inside its ODD, in place of the jury */
-.ttl .cvside { background: var(--navy); overflow: hidden; }
-.ttl .cvside .cvart { width: 100%; height: 100%; display: block; }
+/* CEDIM cover: full-bleed image, title on the right over the sky */
+.cvhero { position: absolute; inset: 0; overflow: hidden; background: #0a1f4a; }
+.cvhero .bg { position: absolute; top: 0; left: -110px; width: 100%; height: 100%; object-fit: cover; }
+.cvhero .shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(4,20,52,0) 56%, rgba(4,20,52,.7) 68%, rgba(6,24,60,.94) 100%); }
+.cvhero .txt { position: absolute; right: 50px; top: 120px; width: 590px; color: #fff; }
+.cvhero .lbl { font-size: 22px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--amber); }
+.cvhero h1 { margin: 22px 0 0; font-size: 62px; line-height: 1.08; font-weight: 700; color: #fff; text-shadow: 0 4px 24px rgba(0,0,0,.35); }
+.cvhero .rule { width: 140px; height: 6px; background: var(--amber); border-radius: 3px; margin: 36px 0 30px; }
+.cvhero .author { font-size: 31px; font-weight: 700; white-space: nowrap; }
+.cvhero .aff { margin-top: 12px; font-size: 20px; line-height: 1.55; color: #c9d7ea; font-weight: 500; }
+.cvhero .date { margin-top: 22px; font-size: 22px; font-weight: 600; color: #fff; }
+.cvhero .logos { position: absolute; left: 48px; bottom: 40px; display: flex; align-items: center; gap: 34px; padding: 16px 30px; background: rgba(255,255,255,.94); border-radius: 16px; box-shadow: 0 10px 30px rgba(0,0,0,.3); }
+.cvhero .logos img { display: block; width: auto; }
+.cvhero .logos .hds { height: 48px; } .cvhero .logos .utc { height: 40px; } .cvhero .logos .cnrs { height: 58px; } .cvhero .logos .rg { height: 42px; }
