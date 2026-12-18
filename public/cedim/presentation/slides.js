@@ -301,7 +301,7 @@ const archFinal = (over = "") => { const n = ++archN; return ARCH
         <div class="aff">Heudiasyc, UMR CNRS 7253 · Université de technologie de Compiègne<br>Renault Group, Ampère</div>
         <div class="date">18 December 2026 · CEDIM</div></div>
         <div class="logos"><img class="hds" src="${F}logo_heudiasyc.png" alt="Heudiasyc"><img class="utc" src="${F}logo_utc.png" alt="Université de technologie de Compiègne"><img class="cnrs" src="${F}logo_cnrs.png" alt="CNRS"><img class="rg" src="${F}logo_renault.png" alt="Renault Group"></div></div>
-        <div class="cvside"><img src="${F}prototype_megane.png" alt="Prototype vehicle on a test road"><div class="cap">Validated in simulation and on a prototype vehicle</div></div></div>` },
+        <div class="cvside"><div class="card"><img src="${F}context_changes.png" alt="One route from start to goal, along which the driving conditions change"></div></div></div>` },
 
     { id: "agenda", type: "agenda", kicker: "Outline of the defense", time: 40,
       title: "Agenda",
