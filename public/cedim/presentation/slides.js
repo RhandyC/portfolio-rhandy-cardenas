@@ -300,9 +300,10 @@ const archFinal = (over = "") => { const n = ++archN; return ARCH
         <div class="txt"><div class="lbl">CEDIM seminar</div>
         <h1>Fail-operational decision-making for intelligent vehicles</h1><div class="rule"></div>
         <div class="author">Dr. Rhandy Pablo Cardenas Curo</div>
+        <div class="deg">PhD in Engineering, Robotics and Control</div>
         <div class="aff">Heudiasyc, UMR CNRS 7253<br>Université de technologie de Compiègne<br>Renault Group, Ampère</div>
         <div class="date">18 December 2026 · CEDIM</div></div>
-        <div class="logos"><img class="hds" src="${F}logo_heudiasyc.png" alt="Heudiasyc"><img class="utc" src="${F}logo_utc.png" alt="Université de technologie de Compiègne"><img class="cnrs" src="${F}logo_cnrs.png" alt="CNRS"><img class="rg" src="${F}logo_renault.png" alt="Renault Group"></div></div>` },
+        <div class="logos${/[?&]logos=round/.test(location.search) ? " round" : ""}"><img class="hds" src="${F}logo_heudiasyc.png" alt="Heudiasyc"><img class="utc" src="${F}logo_utc.png" alt="Université de technologie de Compiègne"><img class="cnrs" src="${F}logo_cnrs.png" alt="CNRS"><img class="rg" src="${F}logo_renault.png" alt="Renault Group"></div></div>` },
 
     { id: "agenda", type: "agenda", kicker: "Outline of the defense", time: 40,
       title: "Agenda",
