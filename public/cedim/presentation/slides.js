@@ -259,9 +259,9 @@ const archFinal = (over = "") => { const n = ++archN; return ARCH
       ch: "Introduction",
       thread: ["The ODD", "Monitored, not decided", "The problem", "The idea", "The aim"],
       sub: "As conditions change, can the vehicle keep deciding safely?" },
-    { id: "sota", short: "State of the art", n: 2, page: "sec-sota", kicker: "State of the art", title: "State of the art", toc: "State of the art",
-      ch: "State of the art",
-      sub: "How is the decision taken today, and where is the ODD?" },
+    { id: "sota", short: "Key concepts", n: 2, page: "sec-sota", kicker: "Key concepts", title: "Key concepts", toc: "Key concepts",
+      ch: "Key concepts",
+      sub: "What does fail-operational mean, and at which level is the decision taken?" },
     // ODD-aptive is the whole framework; it follows capability, then choice
     { id: "c1", short: "ODD-aptive", n: 3, page: "sec-c1", kicker: "ODD-aptive", title: "Decisional capability", toc: "Decisional capability",
       ch: "ODD-aptive", c: ["C1"],
@@ -307,7 +307,7 @@ const archFinal = (over = "") => { const n = ++archN; return ARCH
 
     { id: "agenda", type: "agenda", kicker: "Outline of the defense", time: 40,
       title: "Agenda",
-      notes: "The agenda. After the introduction come the fundamentals and the state of the art. Then the three contributions of the method: first the capability of the vehicle, then the choice, with an MDP and then a POMDP; each step is illustrated with its animations. The validation, in simulation and on the prototype vehicle, comes at the end, before the conclusions and perspectives. Each line links to its part." },
+      notes: "The agenda. After the introduction come a few key concepts. Then the three contributions of the method: first the capability of the vehicle, then the choice, with an MDP and then a POMDP; each step is illustrated with its animations. The validation, in simulation and on the prototype vehicle, comes at the end, before the conclusions and perspectives. Each line links to its part." },
 
     // ================================================================ 1. introduction: the ODD, monitored but not decided, the problem, the idea and the question, the aim, the contributions
     { id: "sec-intro", type: "section", sec: "intro", dark: true, title: "Introduction", time: 10 },
@@ -381,7 +381,7 @@ const archFinal = (over = "") => { const n = ++archN; return ARCH
       video: { src: A + "problem.mp4?v=8", parts: [[16.0, "Anticipate, then decide"], [22.8, "Fail-operational decision-making"]] } },
 
     // ================================================================ 2. fundamentals and state of the art
-    { id: "sec-sota", type: "section", sec: "sota", dark: true, title: "Fundamentals and state of the art", time: 10 },
+    { id: "sec-sota", type: "section", sec: "sota", dark: true, title: "Key concepts", time: 10 },
 
     { id: "failop", cite: ["avizienis2004taxonomy", "iso2018iso26262", "fail2022Stolte"], sec: "sota", kicker: "Fail-operational", time: 60, steps: 2,
       title: "Fail-safe stops, fail-operational drives on with fewer capabilities",
@@ -396,7 +396,7 @@ const archFinal = (over = "") => { const n = ++archN; return ARCH
             <p style="margin:0;font-size:30px"><b>Drives on</b>, with fewer capabilities</p></div>
         </div>` },
 
-    { id: "levels", cite: ["michon1985critical", "donges2015behaviormodels"], sec: "sota", kicker: "State of the art · decision levels", time: 50,
+    { id: "levels", cite: ["michon1985critical", "donges2015behaviormodels"], sec: "sota", kicker: "Key concepts · decision levels", time: 50,
       title: "We decide at the tactical level, which maneuver and when",
       notes: "Three decision levels after Michon. Strategic: the route, over hours to minutes. Tactical: which maneuver, and when, from a minute to a second. Operational: the trajectory and its control, below the second. We work at the tactical level, over ADAS features already validated.",
       html: `<div class="row grow" style="align-items:stretch">
