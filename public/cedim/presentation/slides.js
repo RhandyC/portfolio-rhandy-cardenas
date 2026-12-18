@@ -383,21 +383,17 @@ const archFinal = (over = "") => { const n = ++archN; return ARCH
     // ================================================================ 2. fundamentals and state of the art
     { id: "sec-sota", type: "section", sec: "sota", dark: true, title: "Fundamentals and state of the art", time: 10 },
 
-    { id: "sota-need", sec: "sota", kicker: "State of the art · the need", time: 70, steps: 3,
-      title: "What does a fail-operational system need?",
-      notes: "Two properties. A fail-safe system, upon a failure that prevents the continuation of its function, transitions to a minimal risk condition: the mission stops, it reacts, it does not anticipate. This is what most systems do today. A fail-operational system, as defined in this thesis, sustains safe and coherent operation under degraded conditions or partial ODD violations: rather than stopping at once, it re-evaluates the available maneuvers and accounts for its reduced capabilities, while always seeking to keep a fail-safe outcome within reach. For that it needs three things. (1) Understand the context. (2) Know how the context affects its capabilities. (3) Take it into its decisions, not only now, but also ahead. So I looked at the literature in two parts: how vehicles decide, and how they assess their capability.",
-      html: `<div class="g2" style="gap:24px">
-          <div class="card bad col" style="gap:10px;padding:18px 26px"><h4 style="margin:0">Fail-safe</h4>
-            <img src="${F}failop_e.png" alt="Fail-safe, the vehicle stops on the hard shoulder" style="width:100%;border-radius:10px">
-            <p style="margin:0;font-size:25px">Upon a failure, <b>transitions to a minimal risk condition</b>, the mission is aborted, a reaction without anticipation</p></div>
-          <div class="card ok col" style="gap:10px;padding:18px 26px"><h4 style="margin:0;display:flex;align-items:center;gap:10px"><svg class="fsicon" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 6 L54 14 V30 C54 44 44 54 32 58 C20 54 10 44 10 30 V14 Z" fill="#e9f4ec" stroke="#1e8c3c" stroke-width="3"/><path d="M22 32 L29 39 L43 25" fill="none" stroke="#1e8c3c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>Fail-operational</h4>
-            <img src="${F}failop_f.png" alt="Fail-operational, the vehicle drives on at a reduced speed, with fewer capabilities" style="width:100%;border-radius:10px">
-            <p style="margin:0;font-size:25px"><b>Sustains safe and coherent operation</b> under degraded conditions or partial ODD violations, with a fail-safe outcome kept within reach</p></div>
-        </div>
-        <div class="chain need3">
-          <div class="st" data-step="1"><span class="n">1</span><span><b>Understand</b> the context</span></div><div class="ar2" data-step="2">→</div>
-          <div class="st" data-step="2"><span class="n">2</span><span>Know how it affects the vehicle's <b>capabilities</b></span></div><div class="ar2" data-step="3">→</div>
-          <div class="st" data-step="3"><span class="n">3</span><span>Take it into the <b>decision</b>, now and ahead</span></div>
+    { id: "failop", cite: ["avizienis2004taxonomy", "iso2018iso26262", "fail2022Stolte"], sec: "sota", kicker: "Fail-operational", time: 60, steps: 2,
+      title: "Fail-safe stops, fail-operational drives on with fewer capabilities",
+      notes: "First, what fail-operational means, on a simple example: on a highway at 130 km/h, the primary LiDAR loses range, so the perception horizon is reduced. (1) A fail-safe system reaches a minimal risk condition: it stops on the hard shoulder, and the mission is aborted. (2) A fail-operational system updates its capabilities and replans: it continues at a reduced speed, without the lane change that is no longer ensured, while a minimal risk maneuver remains reachable.",
+      html: `<div class="card row" style="gap:30px;align-items:center;padding:18px 28px">
+          <img src="${F}failop_a.png" alt="The LiDAR range is reduced; the nominal range is dashed" style="width:640px;border-radius:10px">
+          <h3 style="margin:0">The LiDAR loses range<br>What now?</h3></div>
+        <div class="g2 grow">
+          <div class="card col" data-step="1" style="gap:12px"><h3 style="margin:0">Fail-safe ${R("avizienis2004taxonomy", "iso2018iso26262")}</h3><img src="${F}failop_e.png" alt="Fail-safe: the vehicle stops on the hard shoulder" style="width:100%;border-radius:10px">
+            <p style="margin:0;font-size:30px"><b>Stops</b></p></div>
+          <div class="card col ok" data-step="2" style="gap:12px"><h3 style="margin:0">Fail-operational ${R("fail2022Stolte")}</h3><img src="${F}failop_f.png" alt="Fail-operational: the vehicle continues at a reduced speed, the lane change is no longer ensured" style="width:100%;border-radius:10px">
+            <p style="margin:0;font-size:30px"><b>Drives on</b>, with fewer capabilities</p></div>
         </div>` },
 
     { id: "levels", cite: ["michon1985critical", "donges2015behaviormodels"], sec: "sota", kicker: "State of the art · decision levels", time: 50,
@@ -411,19 +407,6 @@ const archFinal = (over = "") => { const n = ++archN; return ARCH
           <div class="card tight"><h3 style="margin:0;color:var(--mute)">Operational · the control</h3></div>
         </div></div>` },
 
-    { id: "methods", cite: ["olsson2016BT", "Hwang2022RLhsm", "hubmann2018uncertainty", "reschka2015ability", "colwell_automated_2018"], sec: "sota", kicker: "State of the art · decision and capability", time: 90, steps: 3,
-      title: "How do vehicles decide, and know what they can do?",
-      notes: "First, how the vehicle decides. Rule-based approaches, behavior trees or state machines like this one for a highway merge, are explicit but limited to the cases that were encoded. Probabilistic approaches, MDPs and POMDPs, plan over a horizon and represent the uncertainty, here the unknown intentions at an intersection. (1) Second, how the vehicle knows what it can do. Ability and skill graphs decompose a behavior into skills with a level of performance. The restricted operational domain removes the maneuvers that a lost capability no longer supports. (2) What we take for a fail-operational decision. From the probabilistic family: a long-term, model-based decision that is aware of uncertainty. (3) From the capability side: a modular representation, built bottom-up, skill by skill, so it can be extended. A learning-based family exists too; why we do not use it is in the appendix.",
-      backups: ["b-learning"],
-      html: `<div class="mth m5 grow">
-          <div class="mh d">How it decides</div><div class="mh c" data-step="1">How it knows its capability</div>
-          <div class="mcol"><h4>Rule-based</h4><div class="card tight col"><div class="mimg"><img src="${F}sota_rule_fsm_left.png" alt="State machine for a highway merge"></div><p>Behavior trees ${R("olsson2016BT")}, state machines ${R("Hwang2022RLhsm")}</p></div></div>
-          <div class="mcol" data-dim="2"><h4>Probabilistic</h4><div class="card tight col"><div class="mimg"><img src="${F}sota_prob_pomdp_left.png" alt="POMDP at an intersection with unknown intentions"></div><p>MDP, POMDP ${R("hubmann2018uncertainty")}</p></div></div>
-          <div class="mcol capc" data-step="1" data-dim="3"><h4>Ability and skills</h4><div class="card tight col"><div class="mimg"><img src="${F}rw_ability_graph.png" alt="Ability graph for an ACC behavior"></div><p>Ability and skill graphs ${R("reschka2015ability")}</p></div></div>
-          <div class="mcol capc" data-step="1" data-dim="3"><h4>Restricted domain</h4><div class="card tight col"><div class="mimg"><img src="${F}rw_rod.png" alt="Restricted operational domain"></div><p>Restricted operational domain ${R("colwell_automated_2018")}</p></div></div>
-          <div class="mres2 d" data-step="2"><span>✓ Long-term</span><span>✓ Model-based</span><span>✓ Uncertainty-aware</span></div>
-          <div class="mres2 c" data-step="3"><span>✓ Modular</span><span>✓ Bottom-up</span></div>
-        </div>` },
 
     // ================================================================ 3. C1 · capability: the architecture and the MCE, illustrated by its animations
     { id: "sec-c1", type: "section", sec: "c1", dark: true, title: "Decisional capability", time: 10 },
@@ -450,27 +433,6 @@ const archFinal = (over = "") => { const n = ++archN; return ARCH
           <p class="small mute" style="margin:0"><i>U</i><sub>ens</sub>(<i>S</i>), the maneuvers ensured in the state <i>S</i></p>
         </div></div>` },
 
-    { id: "dcap", sec: "c1", c: ["C1"], kicker: "Decisional capability", time: 60, steps: 2, cite: ["iso2023iso34503"],
-      title: "How are the conditions evaluated?",
-      notes: "The ODD is a space of conditions: the Cartesian product of the operational constraints C1 to Cn, each one given by the ODD taxonomy. A condition can be Boolean, for instance lane markings present or not, or continuous, for instance the visibility. How are they evaluated? Today, against the taxonomy: inside its admissible values, or not. We want to go further: whether a visibility is acceptable depends on the maneuver, the speed and the traffic. (1) Our proposal is the decisional capability: is the vehicle able to decide correctly, for a maneuver, in a given operational domain? It is assessed before the choice. (2) To answer it, we use the Sense, Think, Act paradigm, and each maneuver is split into skills. Sense skills: do I perceive everything I need? Think skills: can I interpret everything I need? Act skills: do I have everything I need to execute the action?",
-      html: `<div class="card row" style="gap:40px;align-items:center;padding:20px 36px">
-          <div class="eq" style="font-size:40px;white-space:nowrap"><i>X</i><sub>ODD</sub> = <i>C</i><sub>1</sub> × <i>C</i><sub>2</sub> × ⋯ × <i>C<sub>n</sub></i></div>
-          <div class="col" style="gap:6px"><p style="margin:0;font-size:25px">Each condition <i class="m">C<sub>i</sub></i> comes from the ODD taxonomy ${R("iso2023iso34503")}</p>
-            <p style="margin:0;font-size:25px"><b>Boolean</b> e.g., lane markings present or not · <b>Continuous</b> e.g., the visibility</p></div></div>
-        <div class="card navy rq" data-step="1" style="padding:22px 54px"><span class="xs" style="opacity:.8;letter-spacing:.08em;text-transform:uppercase">Our proposal · decisional capability</span>
-          <div class="quote" style="font-size:36px;margin-top:6px">Is the vehicle able to <b>decide correctly</b> in this operational domain?</div></div>
-        <div class="col" data-step="2" style="gap:14px"><h4 style="margin:0">Sense, Think, Act · each maneuver splits into skills</h4>
-          <div class="g3">
-          <div class="card col" style="justify-content:center;gap:8px"><div class="row" style="gap:14px;align-items:center"><svg class="staico" viewBox="0 0 48 48"><path d="M4 24 C12 12 36 12 44 24 C36 36 12 36 4 24 Z" fill="none" stroke="#063669" stroke-width="3.5"/><circle cx="24" cy="24" r="7" fill="#063669"/></svg><span class="pill" style="font-size:22px">Sense</span></div><p style="margin:0;font-size:28px">Do I <b>perceive</b> everything needed?</p></div>
-          <div class="card col" style="justify-content:center;gap:8px"><div class="row" style="gap:14px;align-items:center"><svg class="staico" viewBox="0 0 48 48"><rect x="12" y="12" width="24" height="24" rx="4" fill="none" stroke="#063669" stroke-width="3.5"/><rect x="19" y="19" width="10" height="10" rx="1.5" fill="#063669"/><line x1="18" y1="5" x2="18" y2="12" stroke="#063669" stroke-width="3"/><line x1="18" y1="36" x2="18" y2="43" stroke="#063669" stroke-width="3"/><line x1="5" y1="18" x2="12" y2="18" stroke="#063669" stroke-width="3"/><line x1="36" y1="18" x2="43" y2="18" stroke="#063669" stroke-width="3"/><line x1="24" y1="5" x2="24" y2="12" stroke="#063669" stroke-width="3"/><line x1="24" y1="36" x2="24" y2="43" stroke="#063669" stroke-width="3"/><line x1="5" y1="24" x2="12" y2="24" stroke="#063669" stroke-width="3"/><line x1="36" y1="24" x2="43" y2="24" stroke="#063669" stroke-width="3"/><line x1="30" y1="5" x2="30" y2="12" stroke="#063669" stroke-width="3"/><line x1="30" y1="36" x2="30" y2="43" stroke="#063669" stroke-width="3"/><line x1="5" y1="30" x2="12" y2="30" stroke="#063669" stroke-width="3"/><line x1="36" y1="30" x2="43" y2="30" stroke="#063669" stroke-width="3"/></svg><span class="pill" style="font-size:22px">Think</span></div><p style="margin:0;font-size:28px">Can I <b>interpret</b> everything needed?</p></div>
-          <div class="card col" style="justify-content:center;gap:8px"><div class="row" style="gap:14px;align-items:center"><svg class="staico" viewBox="0 0 48 48"><circle cx="24" cy="24" r="18" fill="none" stroke="#063669" stroke-width="4"/><circle cx="24" cy="24" r="5" fill="#063669"/><line x1="8" y1="22" x2="19" y2="24" stroke="#063669" stroke-width="4"/><line x1="40" y1="22" x2="29" y2="24" stroke="#063669" stroke-width="4"/><line x1="24" y1="29" x2="24" y2="42" stroke="#063669" stroke-width="4"/></svg><span class="pill" style="font-size:22px">Act</span></div><p style="margin:0;font-size:28px">Do I have everything needed to <b>execute</b>?</p></div>
-        </div></div>` },
-
-    { id: "arch-mce", sec: "c1", c: ["C1"], kicker: "In the architecture", time: 15, steps: 1,
-      title: "The Maneuver Capability Estimator (MCE)",
-      notes: "Where does this happen? Back to the architecture: (1) the Maneuver Capability Estimator, in the tactical layer. A maneuver is made of several skills, which the following animation shows.",
-      html: `<div class="arz" data-dim="1" style="--zt:translate(-1003px,-699px) scale(3)"><i data-step="1" style="display:none"></i>${archFinal('<span class="hz" style="left:482px;top:307px;width:300px;height:136px"></span>')}</div>` },
-
     { id: "v-mce", type: "video", sec: "c1", c: ["C1"], time: 60,
       title: "The Maneuver Capability Estimator (MCE)",
       notes: "Skill graphs per maneuver, evaluation in S_i, one skill lost (partial operability), a shared skill lost (MRM required), traceability back to the context.",
@@ -492,39 +454,12 @@ const archFinal = (over = "") => { const n = ++archN; return ARCH
         </div></div>` },
 
 
-    { id: "rss", cite: ["shwartz2017RSS", "CARDENAS2025162"], sec: "c1", c: ["C1"], kicker: "Sense skill · required perception range", time: 90, steps: 2,
-      title: "How far must the vehicle see?",
-      notes: "To evaluate this Sense skill, we need how far the vehicle must see in each zone. Why RSS, Responsibility-Sensitive Safety, from Mobileye: it is a measure, a formal and interpretable safe distance between a rear and a front vehicle, whose parameters can follow the context. It guarantees that the rear vehicle never hits the front one, even if the front one brakes as hard as it can until it stops. v_r and v_f are the speeds of the rear and front vehicles, rho the response time of the rear vehicle, a_max its maximum acceleration during that time, b_min its minimum braking afterwards, b_max the maximum braking of the front vehicle. It is a worst case, an emergency handled by the minimal risk maneuver, too restrictive to regulate or to change lane. (1) Our adaptation, from the IFAC paper: the front vehicle does not stop, it slows down to a fraction R of its speed; the rear vehicle reacts as in RSS and then keeps a time gap T_IV, 2 seconds as in the French road code. If the rear vehicle never closes in, only its own time gap remains. The braking parameters can follow the OD, with rain or road friction. (2) In zones B and C the ego vehicle is the rear vehicle; in zone A, the car behind is. The skill holds when the available perception range covers the required one in the three zones.",
-      backups: ["v-rss", "b-rss"],
-      html: `<div class="row grow" style="gap:22px;align-items:stretch">
-        <div class="card col" style="flex:1 1 0;gap:12px"><h4 style="margin:0">RSS, a measure of a safe distance ${R("shwartz2017RSS")}</h4>
-          <p style="margin:0;font-size:25px">The rear vehicle never hits the front one, even if it <b>brakes until it stops</b></p>
-          <div class="eq" style="font-size:32px;text-align:center;margin:6px 0"><i>d</i><sub>min</sub><sup>RSS</sup>(<i>v<sub>r</sub></i>&thinsp;, <i>v<sub>f</sub></i>&thinsp;) = [ <i>v<sub>r</sub> ρ</i> + ½ <i>a</i><sub>max</sub><i>ρ</i><sup>2</sup> + <span class="fr"><span>(<i>v<sub>r</sub></i> + <i>ρ a</i><sub>max</sub>)<sup>2</sup></span><span>2 <i>b</i><sub>min</sub></span></span> − <span class="fr"><span><i>v<sub>f</sub></i><sup>2</sup></span><span>2 <i>b</i><sub>max</sub></span></span> ]<sub>+</sub></div>
-          <div class="lgd one"><span class="s"><i>v<sub>r</sub></i>, <i>v<sub>f</sub></i></span><span>speeds of the rear and front vehicles</span><span class="s"><i>ρ</i></span><span>response time of the rear vehicle</span><span class="s"><i>a</i><sub>max</sub></span><span>its maximum acceleration while responding</span><span class="s"><i>b</i><sub>min</sub></span><span>its minimum braking afterwards</span><span class="s"><i>b</i><sub>max</sub></span><span>maximum braking of the front vehicle</span><span class="s">[ · ]<sub>+</sub></span><span>never negative</span></div>
-          <div style="margin-top:auto">${rssFig(false)}</div>
-          <p class="small" style="margin:0;color:var(--bad)">A worst case, too restrictive to regulate or to change lane</p></div>
-        <div class="card ok col" data-step="1" style="flex:1.1 1 0;gap:12px"><h4 style="margin:0">Our adaptation, the required range ${R("CARDENAS2025162")}</h4>
-          <p style="margin:0;font-size:25px">The front vehicle <b>slows down</b>, then a <b>time gap</b> remains</p>
-          <div class="eq" style="font-size:28px;margin:6px 0"><i>d</i><sub>req</sub>(<i>v<sub>r</sub></i>&thinsp;, <i>v<sub>f</sub></i>&thinsp;) = <span class="cases"><span><i>T</i><sub>IV</sub> <i>R v<sub>f</sub></i> + <i>d</i><sub>min</sub><sup>RSS</sup>(<i>v<sub>r</sub></i> − <i>R v<sub>f</sub></i>&thinsp;, (1 − <i>R</i>) <i>v<sub>f</sub></i>&thinsp;)<small>if <i>v<sub>r</sub></i> + <i>ρ a</i><sub>max</sub> ≥ <i>R v<sub>f</sub></i></small></span><span><i>T</i><sub>IV</sub> (<i>v<sub>r</sub></i> + <i>ρ a</i><sub>max</sub>)<small>otherwise</small></span></span></div>
-          <div class="lgd one"><span class="s"><i>R</i></span><span>fraction of its speed the front vehicle keeps</span><span class="s"><i>T</i><sub>IV</sub></span><span>time gap kept at the end</span><span class="s"><i>d</i><sub>min</sub><sup>RSS</sup>(·,·)</span><span>RSS with speeds relative to <i>R v<sub>f</sub></i></span></div>
-          ${rssFig(true)}
-          <div class="card navy tight" data-step="2" style="margin-top:auto"><p style="margin:0;font-size:24px">The skill holds when the <b>available</b> perception range covers <i class="m">d</i><sub>req</sub> in zones A, B and C</p></div></div>
-        </div>` },
-
     { id: "v-window", type: "video", sec: "c1", c: ["C1"], time: 45,
       title: "From the zones to the margin",
       notes: "Three quick steps. (1) The lane change is ensured when the perception envelope covers the three zones A, B and C; their length comes from the RSS-based requirement. (2) The perception envelope is reduced by the context, for example rain or fog. Zones A and B are no longer covered, the lane change is lost; Keep Lane, which only needs zone C, remains ensured at a lower speed. (3) Zoom on the operating point: it is ensured, but on the edge, m equal to 1. Slowing down moves it away from the boundary: the available range becomes larger than the required one by a factor m1, then m2. This is the strategic margin m, d_PE at least m times d_req of v_ego, set by the designer; the largest value is reached when stopped. There are other skills, not shown here.",
       backups: ["smargin"],
       video: { src: A + "window_short.mp4?v=5", parts: [[0.0, "Three zones must be covered"], [5.0, "Less perception, fewer ensured maneuvers"], [10.5, "Ensured, but how far from the boundary?"]], end: 18.0 } },
 
-    { id: "lc-recap", sec: "c1", c: ["C1"], kicker: "Recap", time: 25, steps: 2,
-      title: "Every skill holds, the lane change is ensured",
-      notes: "A short recap. We have just seen one Sense skill of the lane change, the vehicles in zones A, B and C. (1) The other skills, the lane markings, the prediction, the interaction, are evaluated the same way, each with its own condition. (2) When all of them hold, the lane change is ensured. If one fails, it is not. Now, which maneuver to choose, and when: the ODD-MDP.",
-      html: `<div class="row grow" style="gap:40px;align-items:center">
-        <div class="col grow" style="gap:14px;justify-content:center"><div class="card tight lcsk skr"><span class="pill">Sense</span><span><b>Vehicles</b> in zones A, B and C</span> <span class="pill amber nx">just seen</span><span class="ck">✓</span></div><div class="card tight lcsk skr"><span class="pill">Sense</span><span><b>Lane markings</b> of the target lane</span><span class="ck" data-step="1">✓</span></div><div class="card tight lcsk skr"><span class="pill">Think</span><span><b>Prediction</b> of every vehicle</span><span class="ck" data-step="1">✓</span></div><div class="card tight lcsk skr"><span class="pill">Think</span><span><b>Interaction</b> in fluid traffic</span><span class="ck" data-step="1">✓</span></div><div class="card tight lcsk skr"><span class="pill">Act</span><span>Assumed fulfilled</span><span class="ck" data-step="1">✓</span></div></div>
-        <div class="skar" data-step="2">⇒</div>
-        <div class="card ok skres" data-step="2"><span class="ck big">✓</span><b>Lane change</b><span>ensured</span></div>
-        </div>` },
 
     // ================================================================ 4. C2 · choice: ODD-constrained MDP
     { id: "sec-c2", type: "section", sec: "c2", dark: true, title: "ODD-MDP", time: 10 },
@@ -854,19 +789,10 @@ const archFinal = (over = "") => { const n = ++archN; return ARCH
         </div>` },
 
     { id: "thanks", nocount: true, type: "thanks", sec: "concl", dark: true, title: "Thank you", time: 0,
-      notes: "Thank you. I am ready for your questions.",
+      notes: "Thank you. I am happy to take your questions. You can also write to me, or find me on LinkedIn.",
       html: `<video class="bg" muted playsinline preload="none" data-src="${V}fog.mp4" data-start="81" aria-hidden="true"></video><div class="stand"><div class="big">Thank you</div><div class="rule"></div><div class="sub">Questions and discussion</div>
-        <div class="links"><a data-go="agenda">Outline</a><a data-go="evidence">Contributions</a></div></div>` },
+        <div class="contact"><span><b>✉</b>rhandy.cardenas-curo@hds.utc.fr</span><span><b>in</b>linkedin.com/in/rhandy-cardenas</span></div></div>` },
 
-    { id: "oath", nocount: true, sec: "concl", kicker: "Le serment", time: 60,
-      title: "Serment doctoral",
-      notes: "Read after the deliberation of the jury, standing, in French.",
-      html: `<div class="col grow" style="justify-content:center;gap:24px">
-        <div class="card" style="padding:30px 40px;font-size:29px;line-height:1.5;color:var(--navy)"><p style="margin:0 0 12px;font-weight:700">« En présence de mes pairs.</p>
-          <p style="margin:0">Parvenu à l’issue de mon doctorat en automatique et robotique, et ayant ainsi pratiqué, dans ma quête du savoir, l’exercice d’une recherche scientifique exigeante, en cultivant la rigueur intellectuelle, la réflexivité éthique et dans le respect des principes de l’intégrité scientifique, je m’engage, pour ce qui dépendra de moi, dans la suite de ma carrière professionnelle quel qu’en soit le secteur ou le domaine d’activité, à maintenir une conduite intègre dans mon rapport au savoir, mes méthodes et mes résultats. »</p></div>
-        <div class="card" style="padding:22px 40px;font-size:21px;line-height:1.45;font-style:italic" ><p style="margin:0 0 6px">“In the presence of my peers.</p>
-          <p style="margin:0">With the completion of my doctorate in automatic control and robotics, in my quest for knowledge, I have carried out demanding research, demonstrated intellectual rigour, ethical reflection, and respect for the principles of research integrity. As I pursue my professional career, whatever my chosen field, I pledge, to the greatest of my ability, to continue to maintain integrity in my relationship to knowledge, to my methods and to my results.”</p></div>
-        </div>` },
   ];
 
   // ================================================================ appendix
@@ -1153,19 +1079,6 @@ const archFinal = (over = "") => { const n = ++archN; return ARCH
             <div class="card tight accent"><h3 style="margin:0">Level 3 · the system drives ${R("kuehn2017takeover")}</h3></div>
             <div class="card tight ok"><h3 style="margin:0">Level 4 · nobody takes over</h3></div>
           </div></div>` },
-
-    { id: "failop", cite: ["avizienis2004taxonomy", "iso2018iso26262", "fail2022Stolte"], sec: "backup", kicker: "Appendix", time: 60, steps: 2,
-      title: "Fail-safe stops, fail-operational drives on with fewer capabilities",
-      notes: "First, what fail-operational means, on a simple example: on a highway at 130 km/h, the primary LiDAR loses range, so the perception horizon is reduced. (1) A fail-safe system reaches a minimal risk condition: it stops on the hard shoulder, and the mission is aborted. (2) A fail-operational system updates its capabilities and replans: it continues at a reduced speed, without the lane change that is no longer ensured, while a minimal risk maneuver remains reachable.",
-      html: `<div class="card row" style="gap:30px;align-items:center;padding:18px 28px">
-          <img src="${F}failop_a.png" alt="The LiDAR range is reduced; the nominal range is dashed" style="width:640px;border-radius:10px">
-          <h3 style="margin:0">The LiDAR loses range<br>What now?</h3></div>
-        <div class="g2 grow">
-          <div class="card col" data-step="1" style="gap:12px"><h3 style="margin:0">Fail-safe ${R("avizienis2004taxonomy", "iso2018iso26262")}</h3><img src="${F}failop_e.png" alt="Fail-safe: the vehicle stops on the hard shoulder" style="width:100%;border-radius:10px">
-            <p style="margin:0;font-size:30px"><b>Stops</b></p></div>
-          <div class="card col ok" data-step="2" style="gap:12px"><h3 style="margin:0">Fail-operational ${R("fail2022Stolte")}</h3><img src="${F}failop_f.png" alt="Fail-operational: the vehicle continues at a reduced speed, the lane change is no longer ensured" style="width:100%;border-radius:10px">
-            <p style="margin:0;font-size:30px"><b>Drives on</b>, with fewer capabilities</p></div>
-        </div>` },
 
     { id: "awareness", cite: ["armand2014ontology", "salvi2022fuzzy", "woerter2021enhanced", "schlatow2017selfawareness"], sec: "backup", kicker: "Appendix", time: 70, steps: 2,
       title: "What must the vehicle know about its context, and about itself?",
